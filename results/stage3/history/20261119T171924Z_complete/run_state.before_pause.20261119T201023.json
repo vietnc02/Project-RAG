@@ -1,0 +1,590 @@
+{
+  "pid": 1816,
+  "started_at_utc": "2026-11-19T12:18:05+00:00",
+  "phase": "all",
+  "testset_sha256": {
+    "testset.json": "f8d689f1150b1d96de877c965a1881466e01187f31a47bc0a1d428a3eefcddd7",
+    "singlehop_kg.json": "bd56d7e78dd32897f841ec291a00da986403a3e1aa7a1a95f50be3f461c29203",
+    "multihop.json": "0df8ee1bb89c5f698e4913fd916a09d0b8de1d85f526196cd885aa93bac64c11",
+    "multihop_kg.json": "258e467516aad4dc0523aef17793eadd7a6c54337cb98b7dbad2890ed55a6725",
+    "unanswerable.json": "f99f6edc31e567653039d862e6784e28655d2b44c65569b7b53553ed3355f803",
+    "singlehop_s3.json": "5efa901838919a90f5019dbc2b40c32cadb42b9cb3085e0385c83cec81c023d8",
+    "multihop_s3.json": "7086ef9e117f191df4952718e0ec3c04efb4e09d93919f693f0ac5ce7dc1f349"
+  },
+  "data": {
+    "total": 277,
+    "answerable": 254,
+    "single": 199,
+    "multihop": 55,
+    "unanswerable": 23,
+    "S10": 83,
+    "S20": 161,
+    "entity_bridge_reviewed": 0,
+    "near_topic_reviewed": 0,
+    "pending_raw": {
+      "multihop_s3_bridge_raw.json": 0,
+      "unanswerable_s3_near_raw.json": 1
+    },
+    "results_dir": "C:\\Users\\nguye\\Project-RAG\\results"
+  },
+  "status": "running",
+  "jobs": [
+    {
+      "name": "Y3_original_graphrag_answers",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag",
+        "--answers-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:18:05+00:00",
+      "status": "complete",
+      "pid": 22120,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:18:22+00:00"
+    },
+    {
+      "name": "Y3_original_vector_rag_answers",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag",
+        "--answers-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:18:22+00:00",
+      "status": "complete",
+      "pid": 26560,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:18:38+00:00"
+    },
+    {
+      "name": "Y3_o1_graphrag_answers",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag",
+        "--answers-only",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": "o1"
+      },
+      "started_at_utc": "2026-11-19T12:18:38+00:00",
+      "status": "complete",
+      "pid": 24728,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:18:50+00:00"
+    },
+    {
+      "name": "Y3_o1_vector_rag_answers",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag",
+        "--answers-only",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": "o1"
+      },
+      "started_at_utc": "2026-11-19T12:18:50+00:00",
+      "status": "complete",
+      "pid": 21184,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:19:01+00:00"
+    },
+    {
+      "name": "Y3_o2_graphrag_answers",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag",
+        "--answers-only",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": "o2"
+      },
+      "started_at_utc": "2026-11-19T12:19:01+00:00",
+      "status": "complete",
+      "pid": 4752,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:19:12+00:00"
+    },
+    {
+      "name": "Y3_o2_vector_rag_answers",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag",
+        "--answers-only",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": "o2"
+      },
+      "started_at_utc": "2026-11-19T12:19:12+00:00",
+      "status": "complete",
+      "pid": 5744,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:19:23+00:00"
+    },
+    {
+      "name": "Y4_answers",
+      "command": [
+        "evaluate_compression.py",
+        "--modes",
+        "base",
+        "kg",
+        "text",
+        "both",
+        "--answers-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:19:23+00:00",
+      "status": "complete",
+      "pid": 23292,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:19:30+00:00"
+    },
+    {
+      "name": "Y3_original_graphrag_p0",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:19:30+00:00",
+      "status": "complete",
+      "pid": 24492,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:19:48+00:00"
+    },
+    {
+      "name": "Y3_original_vector_rag_p0",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:19:48+00:00",
+      "status": "complete",
+      "pid": 22580,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:20:03+00:00"
+    },
+    {
+      "name": "Y3_o1_graphrag_p0",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": "o1"
+      },
+      "started_at_utc": "2026-11-19T12:20:03+00:00",
+      "status": "complete",
+      "pid": 16836,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:20:16+00:00"
+    },
+    {
+      "name": "Y3_o1_vector_rag_p0",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": "o1"
+      },
+      "started_at_utc": "2026-11-19T12:20:16+00:00",
+      "status": "complete",
+      "pid": 25568,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:20:27+00:00"
+    },
+    {
+      "name": "Y3_o2_graphrag_p0",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": "o2"
+      },
+      "started_at_utc": "2026-11-19T12:20:27+00:00",
+      "status": "complete",
+      "pid": 13804,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:20:40+00:00"
+    },
+    {
+      "name": "Y3_o2_vector_rag_p0",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": "o2"
+      },
+      "started_at_utc": "2026-11-19T12:20:40+00:00",
+      "status": "complete",
+      "pid": 21844,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:20:51+00:00"
+    },
+    {
+      "name": "Y4_p0",
+      "command": [
+        "evaluate_compression.py",
+        "--modes",
+        "base",
+        "kg",
+        "text",
+        "both"
+      ],
+      "env": {
+        "JUDGE_PASS": "0",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:20:51+00:00",
+      "status": "complete",
+      "pid": 7268,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:21:00+00:00"
+    },
+    {
+      "name": "Y3_original_graphrag_p1",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag"
+      ],
+      "env": {
+        "JUDGE_PASS": "1",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:21:00+00:00",
+      "status": "complete",
+      "pid": 24668,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:21:20+00:00"
+    },
+    {
+      "name": "Y3_original_vector_rag_p1",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag"
+      ],
+      "env": {
+        "JUDGE_PASS": "1",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:21:20+00:00",
+      "status": "complete",
+      "pid": 23580,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:21:35+00:00"
+    },
+    {
+      "name": "Y3_o1_graphrag_p1",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "1",
+        "KG_ORDER": "o1"
+      },
+      "started_at_utc": "2026-11-19T12:21:35+00:00",
+      "status": "complete",
+      "pid": 24244,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:21:47+00:00"
+    },
+    {
+      "name": "Y3_o1_vector_rag_p1",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "1",
+        "KG_ORDER": "o1"
+      },
+      "started_at_utc": "2026-11-19T12:21:47+00:00",
+      "status": "complete",
+      "pid": 18368,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:21:58+00:00"
+    },
+    {
+      "name": "Y3_o2_graphrag_p1",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "1",
+        "KG_ORDER": "o2"
+      },
+      "started_at_utc": "2026-11-19T12:21:58+00:00",
+      "status": "complete",
+      "pid": 3720,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:22:11+00:00"
+    },
+    {
+      "name": "Y3_o2_vector_rag_p1",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "1",
+        "KG_ORDER": "o2"
+      },
+      "started_at_utc": "2026-11-19T12:22:11+00:00",
+      "status": "complete",
+      "pid": 2936,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:22:22+00:00"
+    },
+    {
+      "name": "Y4_p1",
+      "command": [
+        "evaluate_compression.py",
+        "--modes",
+        "base",
+        "kg",
+        "text",
+        "both"
+      ],
+      "env": {
+        "JUDGE_PASS": "1",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:22:22+00:00",
+      "status": "complete",
+      "pid": 9696,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:22:30+00:00"
+    },
+    {
+      "name": "Y3_original_graphrag_p2",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag"
+      ],
+      "env": {
+        "JUDGE_PASS": "2",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:22:30+00:00",
+      "status": "complete",
+      "pid": 24536,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:22:47+00:00"
+    },
+    {
+      "name": "Y3_original_vector_rag_p2",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag"
+      ],
+      "env": {
+        "JUDGE_PASS": "2",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:22:47+00:00",
+      "status": "complete",
+      "pid": 12596,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:23:02+00:00"
+    },
+    {
+      "name": "Y3_o1_graphrag_p2",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "2",
+        "KG_ORDER": "o1"
+      },
+      "started_at_utc": "2026-11-19T12:23:02+00:00",
+      "status": "complete",
+      "pid": 26256,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:23:14+00:00"
+    },
+    {
+      "name": "Y3_o1_vector_rag_p2",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "2",
+        "KG_ORDER": "o1"
+      },
+      "started_at_utc": "2026-11-19T12:23:14+00:00",
+      "status": "complete",
+      "pid": 5892,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:23:25+00:00"
+    },
+    {
+      "name": "Y3_o2_graphrag_p2",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "graphrag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "2",
+        "KG_ORDER": "o2"
+      },
+      "started_at_utc": "2026-11-19T12:23:25+00:00",
+      "status": "complete",
+      "pid": 13900,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:23:37+00:00"
+    },
+    {
+      "name": "Y3_o2_vector_rag_p2",
+      "command": [
+        "evaluate_kg_scale.py",
+        "--system",
+        "vector_rag",
+        "--k",
+        "10",
+        "20",
+        "--in-scope-only"
+      ],
+      "env": {
+        "JUDGE_PASS": "2",
+        "KG_ORDER": "o2"
+      },
+      "started_at_utc": "2026-11-19T12:23:37+00:00",
+      "status": "complete",
+      "pid": 25712,
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-19T12:23:48+00:00"
+    },
+    {
+      "name": "Y4_p2",
+      "command": [
+        "evaluate_compression.py",
+        "--modes",
+        "base",
+        "kg",
+        "text",
+        "both"
+      ],
+      "env": {
+        "JUDGE_PASS": "2",
+        "KG_ORDER": ""
+      },
+      "started_at_utc": "2026-11-19T12:23:48+00:00",
+      "status": "running",
+      "pid": 22292
+    }
+  ]
+}

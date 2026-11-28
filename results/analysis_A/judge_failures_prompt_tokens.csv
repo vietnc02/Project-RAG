@@ -1,0 +1,5 @@
+﻿run,prompt,prompt_tokens lần JSON hỏng,trung vị mọi lần gọi,max mọi lần gọi,output_tokens lần JSON hỏng
+k4,extract_claims,173,138,331,1024
+k8,extract_claims,"159, 245",138,286,1024
+kg30,useful,993,993,1545,1024
+noise4,extract_claims,"145, 264",140,264,1024

@@ -1,0 +1,9 @@
+﻿điều kiện,giống nhau
+Bộ câu hỏi (hash single + multi-hop),có
+ID câu có đáp án trùng nhau,có
+Model sinh / judge / embedding (digest),có
+Ollama server,có
+Thư viện Python,có
+num_ctx,có
+Cấu hình Self-RAG,có
+Số lần chấm,KHÔNG

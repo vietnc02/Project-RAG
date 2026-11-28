@@ -1,15 +1,15 @@
 # Kết quả ý 4: context compression cho GraphRAG
 
-85 câu của ý 2 (62 câu có đáp án). LLM `qwen2.5:7b`, judge `llama3.1:8b`. Nén: KG_KEEP = 0.5, KG_ITEM_CHARS = 110, SENT_KEEP = 0.5. Version: `*/run_info.json`.
+Bộ đã duyệt có 277 câu (254 câu có đáp án đã có điểm). LLM `qwen2.5:7b`, judge `llama3.1:8b`. Nén: KG_KEEP = 0.5, KG_ITEM_CHARS = 110, SENT_KEEP = 0.5. Version: `*/run_info.json`.
 
 ## 1. Token reduction và chất lượng (câu có đáp án; token reduction tính trên mọi câu)
 
 | mode         |   n |   context_tokens |   token_reduction | token_reduction_ci95   |   prompt_reduction |   faithfulness | faithfulness_ci95   |   faithfulness_n |   hallucination |   answer_correctness |   context_recall |   answer_relevancy |   refusal_answerable | unanswerable_refused   |
 |:-------------|----:|-----------------:|------------------:|:-----------------------|-------------------:|---------------:|:--------------------|-----------------:|----------------:|---------------------:|-----------------:|-------------------:|---------------------:|:-----------------------|
-| base         |  62 |           1539.3 |            0      | [0.000, 0.000]         |             0      |         0.8557 | [0.817, 0.893]      |               57 |          0.4839 |               0.8065 |           0.6927 |             0.7512 |               0.0806 | 23/23                  |
-| kg           |  62 |           1190.2 |            0.2254 | [0.217, 0.234]         |             0.2126 |         0.8418 | [0.795, 0.886]      |               52 |          0.4839 |               0.7742 |           0.6859 |             0.6786 |               0.1613 | 23/23                  |
-| text         |  62 |           1150.8 |            0.2533 | [0.246, 0.260]         |             0.239  |         0.8326 | [0.787, 0.875]      |               55 |          0.5645 |               0.7903 |           0.6706 |             0.7398 |               0.1129 | 23/23                  |
-| both         |  62 |            801.7 |            0.4786 | [0.470, 0.487]         |             0.4516 |         0.8016 | [0.743, 0.860]      |               52 |          0.4839 |               0.7903 |           0.6603 |             0.6901 |               0.1613 | 23/23                  |
+| base         | 254 |           1526.6 |            0      | [0.000, 0.000]         |             0      |         0.8628 | [0.838, 0.886]      |              203 |          0.3543 |               0.7402 |           0.708  |             0.6629 |               0.2008 | 23/23                  |
+| kg           | 254 |           1180.5 |            0.2261 | [0.222, 0.231]         |             0.2133 |         0.8557 | [0.832, 0.880]      |              192 |          0.3701 |               0.7087 |           0.7218 |             0.6279 |               0.2441 | 23/23                  |
+| text         | 254 |           1142.6 |            0.2517 | [0.247, 0.256]         |             0.2375 |         0.8634 | [0.840, 0.885]      |              197 |          0.374  |               0.7047 |           0.6869 |             0.6497 |               0.2244 | 23/23                  |
+| both         | 254 |            796.5 |            0.4778 | [0.473, 0.483]         |             0.4509 |         0.8489 | [0.824, 0.874]      |              190 |          0.3543 |               0.689  |           0.6986 |             0.6227 |               0.252  | 23/23                  |
 | rand_both    |  62 |            793.9 |            0.4833 | [0.475, 0.492]         |             0.4561 |         0.806  | [0.752, 0.856]      |               49 |          0.4839 |               0.7097 |           0.638  |             0.6563 |               0.2097 | 23/23                  |
 | rand_both_s1 |  62 |            791   |            0.4852 | [0.477, 0.494]         |             0.4578 |         0.8428 | [0.804, 0.879]      |               47 |          0.5    |               0.6935 |           0.6055 |             0.6205 |               0.2419 | 23/23                  |
 | rand_both_s2 |  62 |            788.5 |            0.487  | [0.478, 0.496]         |             0.4595 |         0.8392 | [0.797, 0.881]      |               47 |          0.4677 |               0.7097 |           0.5926 |             0.6115 |               0.2419 | 23/23                  |
@@ -27,9 +27,9 @@
 
 | mode         |   n_pairs |    diff | ci95             |   margin | non_inferior   |
 |:-------------|----------:|--------:|:-----------------|---------:|:---------------|
-| kg           |        52 | -0.0257 | [-0.070, 0.018]  |    -0.05 | False          |
-| text         |        55 | -0.0252 | [-0.074, 0.020]  |    -0.05 | False          |
-| both         |        52 | -0.0659 | [-0.120, -0.016] |    -0.05 | False          |
+| kg           |       191 | -0.0153 | [-0.038, 0.007]  |    -0.05 | True           |
+| text         |       195 |  0.0011 | [-0.024, 0.026]  |    -0.05 | True           |
+| both         |       187 | -0.0232 | [-0.052, 0.005]  |    -0.05 | False          |
 | rand_both    |        49 | -0.0644 | [-0.117, -0.014] |    -0.05 | False          |
 | rand_both_s1 |        47 | -0.0266 | [-0.067, 0.013]  |    -0.05 | False          |
 | rand_both_s2 |        47 | -0.032  | [-0.079, 0.016]  |    -0.05 | False          |
@@ -45,108 +45,110 @@
 
 ## 3. Chênh lệch ghép cặp so với base (câu có đáp án)
 
-| mode         | metric             |   n_pairs |    diff | ci95             | significant   |
-|:-------------|:-------------------|----------:|--------:|:-----------------|:--------------|
-| kg           | faithfulness       |        52 | -0.0257 | [-0.070, 0.018]  | False         |
-| kg           | hallucination      |        62 |  0      | [-0.129, 0.129]  | False         |
-| kg           | answer_correctness |        62 | -0.0323 | [-0.113, 0.048]  | False         |
-| kg           | context_recall     |        62 | -0.0068 | [-0.037, 0.023]  | False         |
-| kg           | answer_relevancy   |        62 | -0.0727 | [-0.143, -0.018] | True          |
-| kg           | faithfulness_full  |        52 | -0.032  | [-0.079, 0.011]  | False         |
-| kg           | refusal            |        62 |  0.0806 | [0.016, 0.161]   | True          |
-| text         | faithfulness       |        55 | -0.0252 | [-0.074, 0.020]  | False         |
-| text         | hallucination      |        62 |  0.0806 | [-0.048, 0.210]  | False         |
-| text         | answer_correctness |        62 | -0.0161 | [-0.081, 0.032]  | False         |
-| text         | context_recall     |        62 | -0.0221 | [-0.057, 0.012]  | False         |
-| text         | answer_relevancy   |        62 | -0.0114 | [-0.054, 0.019]  | False         |
-| text         | faithfulness_full  |        55 | -0.0243 | [-0.068, 0.016]  | False         |
-| text         | refusal            |        62 |  0.0323 | [0.000, 0.081]   | False         |
-| both         | faithfulness       |        52 | -0.0659 | [-0.120, -0.016] | True          |
-| both         | hallucination      |        62 |  0      | [-0.113, 0.113]  | False         |
-| both         | answer_correctness |        62 | -0.0161 | [-0.097, 0.065]  | False         |
-| both         | context_recall     |        62 | -0.0324 | [-0.066, 0.003]  | False         |
-| both         | answer_relevancy   |        62 | -0.0611 | [-0.127, -0.011] | True          |
-| both         | faithfulness_full  |        52 | -0.0378 | [-0.093, 0.012]  | False         |
-| both         | refusal            |        62 |  0.0806 | [0.016, 0.161]   | True          |
-| rand_both    | faithfulness       |        49 | -0.0644 | [-0.117, -0.014] | True          |
-| rand_both    | hallucination      |        62 |  0      | [-0.145, 0.145]  | False         |
-| rand_both    | answer_correctness |        62 | -0.0968 | [-0.194, 0.000]  | False         |
-| rand_both    | context_recall     |        61 | -0.0551 | [-0.092, -0.019] | True          |
-| rand_both    | answer_relevancy   |        62 | -0.0949 | [-0.174, -0.025] | True          |
-| rand_both    | faithfulness_full  |        49 | -0.0598 | [-0.105, -0.017] | True          |
-| rand_both    | refusal            |        62 |  0.129  | [0.048, 0.210]   | True          |
-| rand_both_s1 | faithfulness       |        47 | -0.0266 | [-0.067, 0.013]  | False         |
-| rand_both_s1 | hallucination      |        62 |  0.0161 | [-0.129, 0.161]  | False         |
-| rand_both_s1 | answer_correctness |        62 | -0.1129 | [-0.226, 0.000]  | False         |
-| rand_both_s1 | context_recall     |        62 | -0.0872 | [-0.128, -0.047] | True          |
-| rand_both_s1 | answer_relevancy   |        62 | -0.1308 | [-0.212, -0.058] | True          |
-| rand_both_s1 | faithfulness_full  |        47 | -0.0085 | [-0.051, 0.034]  | False         |
-| rand_both_s1 | refusal            |        62 |  0.1613 | [0.081, 0.258]   | True          |
-| rand_both_s2 | faithfulness       |        47 | -0.032  | [-0.079, 0.016]  | False         |
-| rand_both_s2 | hallucination      |        62 | -0.0161 | [-0.177, 0.145]  | False         |
-| rand_both_s2 | answer_correctness |        62 | -0.0968 | [-0.194, 0.000]  | False         |
-| rand_both_s2 | context_recall     |        61 | -0.1006 | [-0.140, -0.060] | True          |
-| rand_both_s2 | answer_relevancy   |        62 | -0.1398 | [-0.224, -0.065] | True          |
-| rand_both_s2 | faithfulness_full  |        47 | -0.0132 | [-0.059, 0.032]  | False         |
-| rand_both_s2 | refusal            |        62 |  0.1613 | [0.081, 0.258]   | True          |
-| head_both    | faithfulness       |        50 | -0.0704 | [-0.116, -0.027] | True          |
-| head_both    | hallucination      |        62 |  0.0645 | [-0.048, 0.177]  | False         |
-| head_both    | answer_correctness |        62 | -0.0484 | [-0.145, 0.048]  | False         |
-| head_both    | context_recall     |        62 | -0.0925 | [-0.141, -0.047] | True          |
-| head_both    | answer_relevancy   |        62 | -0.0782 | [-0.152, -0.016] | True          |
-| head_both    | faithfulness_full  |        50 | -0.0337 | [-0.072, 0.003]  | False         |
-| head_both    | refusal            |        62 |  0.1129 | [0.048, 0.194]   | True          |
-| rand_kg      | faithfulness       |        52 | -0.0136 | [-0.060, 0.033]  | False         |
-| rand_kg      | hallucination      |        62 |  0      | [-0.161, 0.161]  | False         |
-| rand_kg      | answer_correctness |        62 | -0.0161 | [-0.097, 0.065]  | False         |
-| rand_kg      | context_recall     |        62 |  0.0124 | [-0.017, 0.041]  | False         |
-| rand_kg      | answer_relevancy   |        62 | -0.07   | [-0.141, -0.011] | True          |
-| rand_kg      | faithfulness_full  |        52 | -0.0161 | [-0.060, 0.027]  | False         |
-| rand_kg      | refusal            |        62 |  0.0806 | [0.016, 0.161]   | True          |
-| head_kg      | faithfulness       |        52 | -0.0158 | [-0.052, 0.021]  | False         |
-| head_kg      | hallucination      |        62 | -0.0323 | [-0.161, 0.097]  | False         |
-| head_kg      | answer_correctness |        62 |  0      | [-0.081, 0.081]  | False         |
-| head_kg      | context_recall     |        62 | -0.0048 | [-0.038, 0.027]  | False         |
-| head_kg      | answer_relevancy   |        62 | -0.0625 | [-0.124, -0.009] | True          |
-| head_kg      | faithfulness_full  |        52 | -0.0071 | [-0.041, 0.028]  | False         |
-| head_kg      | refusal            |        62 |  0.0806 | [0.016, 0.161]   | True          |
-| rand_text    | faithfulness       |        54 | -0.0399 | [-0.102, 0.019]  | False         |
-| rand_text    | hallucination      |        62 |  0      | [-0.161, 0.145]  | False         |
-| rand_text    | answer_correctness |        62 |  0      | [-0.048, 0.048]  | False         |
-| rand_text    | context_recall     |        62 | -0.0709 | [-0.110, -0.034] | True          |
-| rand_text    | answer_relevancy   |        62 | -0.0523 | [-0.110, -0.004] | True          |
-| rand_text    | faithfulness_full  |        54 | -0.0149 | [-0.069, 0.035]  | False         |
-| rand_text    | refusal            |        62 |  0.0484 | [0.000, 0.113]   | False         |
-| head_text    | faithfulness       |        53 | -0.0447 | [-0.097, 0.004]  | False         |
-| head_text    | hallucination      |        62 |  0.0484 | [-0.081, 0.177]  | False         |
-| head_text    | answer_correctness |        62 | -0.0323 | [-0.113, 0.048]  | False         |
-| head_text    | context_recall     |        62 | -0.0691 | [-0.114, -0.029] | True          |
-| head_text    | answer_relevancy   |        62 | -0.0744 | [-0.141, -0.016] | True          |
-| head_text    | faithfulness_full  |        53 | -0.021  | [-0.060, 0.017]  | False         |
-| head_text    | refusal            |        62 |  0.0645 | [0.016, 0.129]   | True          |
-| both_l25     | faithfulness       |        54 | -0.023  | [-0.063, 0.015]  | False         |
-| both_l25     | hallucination      |        62 |  0.0484 | [-0.081, 0.177]  | False         |
-| both_l25     | answer_correctness |        62 | -0.0161 | [-0.081, 0.048]  | False         |
-| both_l25     | context_recall     |        62 | -0.0035 | [-0.033, 0.025]  | False         |
-| both_l25     | answer_relevancy   |        62 | -0.0369 | [-0.087, 0.003]  | False         |
-| both_l25     | faithfulness_full  |        54 | -0.0242 | [-0.065, 0.014]  | False         |
-| both_l25     | refusal            |        62 |  0.0484 | [0.000, 0.113]   | False         |
-| both_l40     | faithfulness       |        52 | -0.0497 | [-0.094, -0.010] | True          |
-| both_l40     | hallucination      |        62 |  0.0323 | [-0.113, 0.177]  | False         |
-| both_l40     | answer_correctness |        62 | -0.0161 | [-0.113, 0.081]  | False         |
-| both_l40     | context_recall     |        62 | -0.0375 | [-0.070, -0.006] | True          |
-| both_l40     | answer_relevancy   |        62 | -0.0648 | [-0.129, -0.015] | True          |
-| both_l40     | faithfulness_full  |        52 | -0.0347 | [-0.077, 0.005]  | False         |
-| both_l40     | refusal            |        62 |  0.0806 | [0.016, 0.161]   | True          |
+`significant_holm`: sau hiệu chỉnh Holm, hai họ riêng (3 chế độ nén chính; các baseline và mức nén thêm), `family_size` là cỡ họ; CI và p thô vẫn được giữ.
+
+| mode         | metric             |   n_pairs |    diff | ci95             |       delta |      p | significant   |   p_holm |   family_size | significant_holm   |
+|:-------------|:-------------------|----------:|--------:|:-----------------|------------:|-------:|:--------------|---------:|--------------:|:-------------------|
+| kg           | faithfulness       |       191 | -0.0153 | [-0.038, 0.007]  | -0.0152581  | 0.1732 | False         |   1      |            21 | False              |
+| kg           | hallucination      |       254 |  0.0157 | [-0.039, 0.071]  |  0.015748   | 0.6156 | False         |   1      |            21 | False              |
+| kg           | answer_correctness |       254 | -0.0315 | [-0.063, 0.000]  | -0.0314961  | 0.0532 | False         |   0.7448 |            21 | False              |
+| kg           | context_recall     |       254 |  0.0137 | [-0.004, 0.032]  |  0.0137243  | 0.1308 | False         |   1      |            21 | False              |
+| kg           | answer_relevancy   |       254 | -0.035  | [-0.060, -0.012] | -0.0350378  | 0.0012 | True          |   0.0252 |            21 | True               |
+| kg           | faithfulness_full  |       191 | -0.0183 | [-0.041, 0.004]  | -0.0182894  | 0.1012 | False         |   1      |            21 | False              |
+| kg           | refusal            |       254 |  0.0433 | [0.016, 0.071]   |  0.0433071  | 0.0012 | True          |   0.0252 |            21 | True               |
+| text         | faithfulness       |       195 |  0.0011 | [-0.024, 0.026]  |  0.00107394 | 0.9252 | False         |   1      |            21 | False              |
+| text         | hallucination      |       254 |  0.0197 | [-0.039, 0.079]  |  0.019685   | 0.5712 | False         |   1      |            21 | False              |
+| text         | answer_correctness |       254 | -0.0354 | [-0.063, -0.008] | -0.0354331  | 0.0132 | True          |   0.2112 |            21 | False              |
+| text         | context_recall     |       254 | -0.0211 | [-0.039, -0.002] | -0.021138   | 0.0296 | True          |   0.444  |            21 | False              |
+| text         | answer_relevancy   |       254 | -0.0132 | [-0.034, 0.006]  | -0.0132318  | 0.1808 | False         |   1      |            21 | False              |
+| text         | faithfulness_full  |       195 |  0.0028 | [-0.020, 0.026]  |  0.0027932  | 0.8112 | False         |   1      |            21 | False              |
+| text         | refusal            |       254 |  0.0236 | [0.000, 0.047]   |  0.023622   | 0.0712 | False         |   0.9256 |            21 | False              |
+| both         | faithfulness       |       187 | -0.0232 | [-0.052, 0.005]  | -0.0232417  | 0.11   | False         |   1      |            21 | False              |
+| both         | hallucination      |       254 |  0      | [-0.063, 0.063]  |  0          | 1      | False         |   1      |            21 | False              |
+| both         | answer_correctness |       254 | -0.0512 | [-0.091, -0.016] | -0.0511811  | 0.0084 | True          |   0.1428 |            21 | False              |
+| both         | context_recall     |       253 | -0.0096 | [-0.032, 0.013]  | -0.00958997 | 0.3936 | False         |   1      |            21 | False              |
+| both         | answer_relevancy   |       254 | -0.0402 | [-0.070, -0.012] | -0.0401656  | 0.0028 | True          |   0.0504 |            21 | False              |
+| both         | faithfulness_full  |       187 | -0.0152 | [-0.040, 0.010]  | -0.0151632  | 0.2616 | False         |   1      |            21 | False              |
+| both         | refusal            |       254 |  0.0512 | [0.020, 0.087]   |  0.0511811  | 0.0016 | True          |   0.0304 |            21 | True               |
+| rand_both    | faithfulness       |        49 | -0.0644 | [-0.117, -0.014] | -0.0644021  | 0.012  | True          |   0.576  |            70 | False              |
+| rand_both    | hallucination      |        62 |  0      | [-0.145, 0.145]  |  0          | 1      | False         |   1      |            70 | False              |
+| rand_both    | answer_correctness |        62 | -0.0968 | [-0.194, 0.000]  | -0.0967742  | 0.0744 | False         |   1      |            70 | False              |
+| rand_both    | context_recall     |        61 | -0.0551 | [-0.092, -0.019] | -0.0550858  | 0.002  | True          |   0.118  |            70 | False              |
+| rand_both    | answer_relevancy   |        62 | -0.0949 | [-0.174, -0.025] | -0.0949158  | 0.0052 | True          |   0.2912 |            70 | False              |
+| rand_both    | faithfulness_full  |        49 | -0.0598 | [-0.105, -0.017] | -0.0597994  | 0.0084 | True          |   0.4368 |            70 | False              |
+| rand_both    | refusal            |        62 |  0.129  | [0.048, 0.210]   |  0.129032   | 0      | True          |   0      |            70 | True               |
+| rand_both_s1 | faithfulness       |        47 | -0.0266 | [-0.067, 0.013]  | -0.0266467  | 0.1996 | False         |   1      |            70 | False              |
+| rand_both_s1 | hallucination      |        62 |  0.0161 | [-0.129, 0.161]  |  0.016129   | 0.922  | False         |   1      |            70 | False              |
+| rand_both_s1 | answer_correctness |        62 | -0.1129 | [-0.226, 0.000]  | -0.112903   | 0.0532 | False         |   1      |            70 | False              |
+| rand_both_s1 | context_recall     |        62 | -0.0872 | [-0.128, -0.047] | -0.0871606  | 0      | True          |   0      |            70 | True               |
+| rand_both_s1 | answer_relevancy   |        62 | -0.1308 | [-0.212, -0.058] | -0.130786   | 0      | True          |   0      |            70 | True               |
+| rand_both_s1 | faithfulness_full  |        47 | -0.0085 | [-0.051, 0.034]  | -0.00854752 | 0.718  | False         |   1      |            70 | False              |
+| rand_both_s1 | refusal            |        62 |  0.1613 | [0.081, 0.258]   |  0.16129    | 0      | True          |   0      |            70 | True               |
+| rand_both_s2 | faithfulness       |        47 | -0.032  | [-0.079, 0.016]  | -0.0320434  | 0.1864 | False         |   1      |            70 | False              |
+| rand_both_s2 | hallucination      |        62 | -0.0161 | [-0.177, 0.145]  | -0.016129   | 0.9128 | False         |   1      |            70 | False              |
+| rand_both_s2 | answer_correctness |        62 | -0.0968 | [-0.194, 0.000]  | -0.0967742  | 0.0656 | False         |   1      |            70 | False              |
+| rand_both_s2 | context_recall     |        61 | -0.1006 | [-0.140, -0.060] | -0.100571   | 0      | True          |   0      |            70 | True               |
+| rand_both_s2 | answer_relevancy   |        62 | -0.1398 | [-0.224, -0.065] | -0.139771   | 0      | True          |   0      |            70 | True               |
+| rand_both_s2 | faithfulness_full  |        47 | -0.0132 | [-0.059, 0.032]  | -0.0131779  | 0.5924 | False         |   1      |            70 | False              |
+| rand_both_s2 | refusal            |        62 |  0.1613 | [0.081, 0.258]   |  0.16129    | 0      | True          |   0      |            70 | True               |
+| head_both    | faithfulness       |        50 | -0.0704 | [-0.116, -0.027] | -0.0703661  | 0.0024 | True          |   0.1392 |            70 | False              |
+| head_both    | hallucination      |        62 |  0.0645 | [-0.048, 0.177]  |  0.0645161  | 0.3548 | False         |   1      |            70 | False              |
+| head_both    | answer_correctness |        62 | -0.0484 | [-0.145, 0.048]  | -0.0483871  | 0.4032 | False         |   1      |            70 | False              |
+| head_both    | context_recall     |        62 | -0.0925 | [-0.141, -0.047] | -0.0925427  | 0      | True          |   0      |            70 | True               |
+| head_both    | answer_relevancy   |        62 | -0.0782 | [-0.152, -0.016] | -0.078169   | 0.0088 | True          |   0.4488 |            70 | False              |
+| head_both    | faithfulness_full  |        50 | -0.0337 | [-0.072, 0.003]  | -0.0336857  | 0.0676 | False         |   1      |            70 | False              |
+| head_both    | refusal            |        62 |  0.1129 | [0.048, 0.194]   |  0.112903   | 0.0012 | True          |   0.072  |            70 | False              |
+| rand_kg      | faithfulness       |        52 | -0.0136 | [-0.060, 0.033]  | -0.0135636  | 0.574  | False         |   1      |            70 | False              |
+| rand_kg      | hallucination      |        62 |  0      | [-0.161, 0.161]  |  0          | 1      | False         |   1      |            70 | False              |
+| rand_kg      | answer_correctness |        62 | -0.0161 | [-0.097, 0.065]  | -0.016129   | 0.858  | False         |   1      |            70 | False              |
+| rand_kg      | context_recall     |        62 |  0.0124 | [-0.017, 0.041]  |  0.012415   | 0.4232 | False         |   1      |            70 | False              |
+| rand_kg      | answer_relevancy   |        62 | -0.07   | [-0.141, -0.011] | -0.0699967  | 0.0172 | True          |   0.8084 |            70 | False              |
+| rand_kg      | faithfulness_full  |        52 | -0.0161 | [-0.060, 0.027]  | -0.0161026  | 0.4612 | False         |   1      |            70 | False              |
+| rand_kg      | refusal            |        62 |  0.0806 | [0.016, 0.161]   |  0.0806452  | 0.0072 | True          |   0.3816 |            70 | False              |
+| head_kg      | faithfulness       |        52 | -0.0158 | [-0.052, 0.021]  | -0.0157639  | 0.4044 | False         |   1      |            70 | False              |
+| head_kg      | hallucination      |        62 | -0.0323 | [-0.161, 0.097]  | -0.0322581  | 0.7024 | False         |   1      |            70 | False              |
+| head_kg      | answer_correctness |        62 |  0      | [-0.081, 0.081]  |  0          | 1      | False         |   1      |            70 | False              |
+| head_kg      | context_recall     |        62 | -0.0048 | [-0.038, 0.027]  | -0.00480128 | 0.7672 | False         |   1      |            70 | False              |
+| head_kg      | answer_relevancy   |        62 | -0.0625 | [-0.124, -0.009] | -0.0625387  | 0.0112 | True          |   0.56   |            70 | False              |
+| head_kg      | faithfulness_full  |        52 | -0.0071 | [-0.041, 0.028]  | -0.00714567 | 0.69   | False         |   1      |            70 | False              |
+| head_kg      | refusal            |        62 |  0.0806 | [0.016, 0.161]   |  0.0806452  | 0.0112 | True          |   0.56   |            70 | False              |
+| rand_text    | faithfulness       |        54 | -0.0399 | [-0.102, 0.019]  | -0.0399297  | 0.1868 | False         |   1      |            70 | False              |
+| rand_text    | hallucination      |        62 |  0      | [-0.161, 0.145]  |  0          | 1      | False         |   1      |            70 | False              |
+| rand_text    | answer_correctness |        62 |  0      | [-0.048, 0.048]  |  0          | 1      | False         |   1      |            70 | False              |
+| rand_text    | context_recall     |        62 | -0.0709 | [-0.110, -0.034] | -0.0709421  | 0      | True          |   0      |            70 | True               |
+| rand_text    | answer_relevancy   |        62 | -0.0523 | [-0.110, -0.004] | -0.0522573  | 0.0244 | True          |   1      |            70 | False              |
+| rand_text    | faithfulness_full  |        54 | -0.0149 | [-0.069, 0.035]  | -0.0148954  | 0.5724 | False         |   1      |            70 | False              |
+| rand_text    | refusal            |        62 |  0.0484 | [0.000, 0.113]   |  0.0483871  | 0.0828 | False         |   1      |            70 | False              |
+| head_text    | faithfulness       |        53 | -0.0447 | [-0.097, 0.004]  | -0.0446807  | 0.0744 | False         |   1      |            70 | False              |
+| head_text    | hallucination      |        62 |  0.0484 | [-0.081, 0.177]  |  0.0483871  | 0.5468 | False         |   1      |            70 | False              |
+| head_text    | answer_correctness |        62 | -0.0323 | [-0.113, 0.048]  | -0.0322581  | 0.5348 | False         |   1      |            70 | False              |
+| head_text    | context_recall     |        62 | -0.0691 | [-0.114, -0.029] | -0.0690951  | 0.0004 | True          |   0.0244 |            70 | True               |
+| head_text    | answer_relevancy   |        62 | -0.0744 | [-0.141, -0.016] | -0.0744294  | 0.0028 | True          |   0.1596 |            70 | False              |
+| head_text    | faithfulness_full  |        53 | -0.021  | [-0.060, 0.017]  | -0.0209859  | 0.28   | False         |   1      |            70 | False              |
+| head_text    | refusal            |        62 |  0.0645 | [0.016, 0.129]   |  0.0645161  | 0.0288 | True          |   1      |            70 | False              |
+| both_l25     | faithfulness       |        54 | -0.023  | [-0.063, 0.015]  | -0.0229965  | 0.2244 | False         |   1      |            70 | False              |
+| both_l25     | hallucination      |        62 |  0.0484 | [-0.081, 0.177]  |  0.0483871  | 0.524  | False         |   1      |            70 | False              |
+| both_l25     | answer_correctness |        62 | -0.0161 | [-0.081, 0.048]  | -0.016129   | 0.8252 | False         |   1      |            70 | False              |
+| both_l25     | context_recall     |        62 | -0.0035 | [-0.033, 0.025]  | -0.00347659 | 0.802  | False         |   1      |            70 | False              |
+| both_l25     | answer_relevancy   |        62 | -0.0369 | [-0.087, 0.003]  | -0.0369399  | 0.0732 | False         |   1      |            70 | False              |
+| both_l25     | faithfulness_full  |        54 | -0.0242 | [-0.065, 0.014]  | -0.0241944  | 0.23   | False         |   1      |            70 | False              |
+| both_l25     | refusal            |        62 |  0.0484 | [0.000, 0.113]   |  0.0483871  | 0.0908 | False         |   1      |            70 | False              |
+| both_l40     | faithfulness       |        52 | -0.0497 | [-0.094, -0.010] | -0.0497006  | 0.0172 | True          |   0.8084 |            70 | False              |
+| both_l40     | hallucination      |        62 |  0.0323 | [-0.113, 0.177]  |  0.0322581  | 0.7352 | False         |   1      |            70 | False              |
+| both_l40     | answer_correctness |        62 | -0.0161 | [-0.113, 0.081]  | -0.016129   | 0.8856 | False         |   1      |            70 | False              |
+| both_l40     | context_recall     |        62 | -0.0375 | [-0.070, -0.006] | -0.0374891  | 0.0256 | True          |   1      |            70 | False              |
+| both_l40     | answer_relevancy   |        62 | -0.0648 | [-0.129, -0.015] | -0.0648093  | 0.0052 | True          |   0.2912 |            70 | False              |
+| both_l40     | faithfulness_full  |        52 | -0.0347 | [-0.077, 0.005]  | -0.0347391  | 0.086  | False         |   1      |            70 | False              |
+| both_l40     | refusal            |        62 |  0.0806 | [0.016, 0.161]   |  0.0806452  | 0.0068 | True          |   0.3672 |            70 | False              |
 
 ## 4. Chỉ số phụ
 
 | mode         |   faithfulness_full | faithfulness_full_ci95   |   hallucination_full |   latency_s |
 |:-------------|--------------------:|:-------------------------|---------------------:|------------:|
-| base         |              0.8557 | [0.817, 0.893]           |               0.4839 |       14.45 |
-| kg           |              0.8356 | [0.787, 0.883]           |               0.4839 |       15.01 |
-| text         |              0.8335 | [0.789, 0.874]           |               0.5484 |       14.44 |
-| both         |              0.8298 | [0.771, 0.885]           |               0.4516 |        9.7  |
+| base         |              0.8628 | [0.838, 0.886]           |               0.3543 |       14.01 |
+| kg           |              0.8527 | [0.828, 0.877]           |               0.3701 |       14.59 |
+| text         |              0.866  | [0.842, 0.890]           |               0.3386 |       14.05 |
+| both         |              0.8568 | [0.828, 0.884]           |               0.3268 |       11.05 |
 | rand_both    |              0.8106 | [0.763, 0.854]           |               0.5161 |       12.22 |
 | rand_both_s1 |              0.8609 | [0.819, 0.902]           |               0.4032 |        9.12 |
 | rand_both_s2 |              0.8581 | [0.820, 0.893]           |               0.4516 |        9.27 |
@@ -164,36 +166,36 @@
 
 | mode            | prompt            |   calls |   judge_failures |   json_error |   ollama_error |   output_cut |   calls_missing_verdicts |   verdicts_missing |   truncated_prompt |   retries |   unresolved |   prompt_tokens_max |   prompt_tokens_median |
 |:----------------|:------------------|--------:|-----------------:|-------------:|---------------:|-------------:|-------------------------:|-------------------:|-------------------:|----------:|-------------:|--------------------:|-----------------------:|
-| base.p0         | correctness       |      57 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 360 |                    246 |
-| base.p0         | extract_claims    |      57 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 219 |                    152 |
-| base.p0         | reverse_questions |      57 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 218 |                    138 |
-| base.p0         | verify_claims     |     119 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2163 |                   1644 |
-| base.p0         | (tổng)            |     290 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2163 |                    257 |
-| base.p1         | correctness       |      57 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 360 |                    246 |
-| base.p1         | extract_claims    |      57 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 219 |                    152 |
-| base.p1         | reverse_questions |      57 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 218 |                    138 |
-| base.p1         | verify_claims     |     119 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2163 |                   1644 |
-| base.p1         | (tổng)            |     290 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2163 |                    257 |
-| base.p2         | correctness       |      57 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 360 |                    246 |
-| base.p2         | extract_claims    |      57 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 219 |                    152 |
-| base.p2         | reverse_questions |      57 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 218 |                    138 |
-| base.p2         | verify_claims     |     119 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2163 |                   1644 |
-| base.p2         | (tổng)            |     290 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2163 |                    257 |
-| both.p0         | correctness       |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 327 |                    229 |
-| both.p0         | extract_claims    |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 213 |                    149 |
-| both.p0         | reverse_questions |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 193 |                    141 |
-| both.p0         | verify_claims     |     167 |                1 |            1 |              0 |            1 |                        1 |                  6 |                  0 |         1 |            0 |                2200 |                    941 |
-| both.p0         | (tổng)            |     323 |                1 |            1 |              0 |            1 |                        1 |                  6 |                  0 |         1 |            0 |                2200 |                    752 |
-| both.p1         | correctness       |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 327 |                    229 |
-| both.p1         | extract_claims    |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 213 |                    149 |
-| both.p1         | reverse_questions |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 193 |                    141 |
-| both.p1         | verify_claims     |     167 |                1 |            1 |              0 |            1 |                        1 |                  6 |                  0 |         1 |            0 |                2200 |                    941 |
-| both.p1         | (tổng)            |     323 |                1 |            1 |              0 |            1 |                        1 |                  6 |                  0 |         1 |            0 |                2200 |                    752 |
-| both.p2         | correctness       |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 327 |                    229 |
-| both.p2         | extract_claims    |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 213 |                    149 |
-| both.p2         | reverse_questions |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 193 |                    141 |
-| both.p2         | verify_claims     |     167 |                1 |            1 |              0 |            1 |                        1 |                  6 |                  0 |         1 |            0 |                2200 |                    941 |
-| both.p2         | (tổng)            |     323 |                1 |            1 |              0 |            1 |                        1 |                  6 |                  0 |         1 |            0 |                2200 |                    752 |
+| base.p0         | correctness       |     203 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 397 |                    171 |
+| base.p0         | extract_claims    |     207 |                5 |            5 |              0 |            5 |                        0 |                  0 |                  0 |         4 |            1 |                 281 |                    126 |
+| base.p0         | reverse_questions |     203 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 250 |                    119 |
+| base.p0         | verify_claims     |     457 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2163 |                   1581 |
+| base.p0         | (tổng)            |    1070 |                5 |            5 |              0 |            5 |                        0 |                  0 |                  0 |         4 |            1 |                2163 |                    203 |
+| base.p1         | correctness       |     203 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 397 |                    171 |
+| base.p1         | extract_claims    |     207 |                5 |            5 |              0 |            5 |                        0 |                  0 |                  0 |         4 |            1 |                 281 |                    126 |
+| base.p1         | reverse_questions |     203 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 250 |                    119 |
+| base.p1         | verify_claims     |     457 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2163 |                   1581 |
+| base.p1         | (tổng)            |    1070 |                5 |            5 |              0 |            5 |                        0 |                  0 |                  0 |         4 |            1 |                2163 |                    203 |
+| base.p2         | correctness       |     203 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 397 |                    171 |
+| base.p2         | extract_claims    |     207 |                5 |            5 |              0 |            5 |                        0 |                  0 |                  0 |         4 |            1 |                 281 |                    126 |
+| base.p2         | reverse_questions |     203 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 250 |                    119 |
+| base.p2         | verify_claims     |     457 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2163 |                   1581 |
+| base.p2         | (tổng)            |    1070 |                5 |            5 |              0 |            5 |                        0 |                  0 |                  0 |         4 |            1 |                2163 |                    203 |
+| both.p0         | correctness       |     190 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 375 |                    168 |
+| both.p0         | extract_claims    |     193 |                4 |            4 |              0 |            4 |                        0 |                  0 |                  0 |         3 |            1 |                 226 |                    126 |
+| both.p0         | reverse_questions |     190 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 205 |                    118 |
+| both.p0         | verify_claims     |     644 |               13 |            1 |              4 |            1 |                       13 |                 26 |                  0 |        10 |            3 |                2200 |                    906 |
+| both.p0         | (tổng)            |    1217 |               17 |            5 |              4 |            5 |                       13 |                 26 |                  0 |        13 |            4 |                2200 |                    721 |
+| both.p1         | correctness       |     190 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 375 |                    168 |
+| both.p1         | extract_claims    |     193 |                4 |            4 |              0 |            4 |                        0 |                  0 |                  0 |         3 |            1 |                 226 |                    126 |
+| both.p1         | reverse_questions |     190 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 205 |                    118 |
+| both.p1         | verify_claims     |     644 |               13 |            1 |              4 |            1 |                       13 |                 26 |                  0 |        10 |            3 |                2200 |                    906 |
+| both.p1         | (tổng)            |    1217 |               17 |            5 |              4 |            5 |                       13 |                 26 |                  0 |        13 |            4 |                2200 |                    721 |
+| both.p2         | correctness       |     190 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 375 |                    168 |
+| both.p2         | extract_claims    |     193 |                4 |            4 |              0 |            4 |                        0 |                  0 |                  0 |         3 |            1 |                 226 |                    126 |
+| both.p2         | reverse_questions |     190 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 205 |                    118 |
+| both.p2         | verify_claims     |     644 |               13 |            1 |              4 |            1 |                       13 |                 26 |                  0 |        10 |            3 |                2200 |                    906 |
+| both.p2         | (tổng)            |    1217 |               17 |            5 |              4 |            5 |                       13 |                 26 |                  0 |        13 |            4 |                2200 |                    721 |
 | both_l25.p0     | correctness       |      54 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 383 |                    245 |
 | both_l25.p0     | extract_claims    |      54 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 242 |                    154 |
 | both_l25.p0     | reverse_questions |      54 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 224 |                    142 |
@@ -269,21 +271,21 @@
 | head_text.p2    | reverse_questions |      53 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 188 |                    140 |
 | head_text.p2    | verify_claims     |     171 |                4 |            0 |              4 |            0 |                        4 |                 16 |                  0 |         3 |            1 |                2196 |                   1349 |
 | head_text.p2    | (tổng)            |     330 |                4 |            0 |              4 |            0 |                        4 |                 16 |                  0 |         3 |            1 |                2196 |                   1076 |
-| kg.p0           | correctness       |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 328 |                    252 |
-| kg.p0           | extract_claims    |      55 |                4 |            4 |              0 |            4 |                        0 |                  0 |                  0 |         3 |            1 |                 207 |                    150 |
-| kg.p0           | reverse_questions |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 206 |                    141 |
-| kg.p0           | verify_claims     |     166 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2190 |                   1339 |
-| kg.p0           | (tổng)            |     325 |                4 |            4 |              0 |            4 |                        0 |                  0 |                  0 |         3 |            1 |                2190 |                   1086 |
-| kg.p1           | correctness       |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 328 |                    252 |
-| kg.p1           | extract_claims    |      55 |                4 |            4 |              0 |            4 |                        0 |                  0 |                  0 |         3 |            1 |                 207 |                    150 |
-| kg.p1           | reverse_questions |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 206 |                    141 |
-| kg.p1           | verify_claims     |     166 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2190 |                   1339 |
-| kg.p1           | (tổng)            |     325 |                4 |            4 |              0 |            4 |                        0 |                  0 |                  0 |         3 |            1 |                2190 |                   1086 |
-| kg.p2           | correctness       |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 328 |                    252 |
-| kg.p2           | extract_claims    |      55 |                4 |            4 |              0 |            4 |                        0 |                  0 |                  0 |         3 |            1 |                 207 |                    150 |
-| kg.p2           | reverse_questions |      52 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 206 |                    141 |
-| kg.p2           | verify_claims     |     166 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2190 |                   1339 |
-| kg.p2           | (tổng)            |     325 |                4 |            4 |              0 |            4 |                        0 |                  0 |                  0 |         3 |            1 |                2190 |                   1086 |
+| kg.p0           | correctness       |     192 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 348 |                    169 |
+| kg.p0           | extract_claims    |     198 |                8 |            8 |              0 |            8 |                        0 |                  0 |                  0 |         6 |            2 |                 235 |                    126 |
+| kg.p0           | reverse_questions |     192 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 206 |                    118 |
+| kg.p0           | verify_claims     |     642 |                5 |            0 |              1 |            0 |                        5 |                  6 |                  0 |         4 |            1 |                2190 |                   1281 |
+| kg.p0           | (tổng)            |    1224 |               13 |            8 |              1 |            8 |                        5 |                  6 |                  0 |        10 |            3 |                2190 |                   1042 |
+| kg.p1           | correctness       |     192 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 348 |                    169 |
+| kg.p1           | extract_claims    |     198 |                8 |            8 |              0 |            8 |                        0 |                  0 |                  0 |         6 |            2 |                 235 |                    126 |
+| kg.p1           | reverse_questions |     192 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 206 |                    118 |
+| kg.p1           | verify_claims     |     642 |                5 |            0 |              1 |            0 |                        5 |                  6 |                  0 |         4 |            1 |                2190 |                   1281 |
+| kg.p1           | (tổng)            |    1224 |               13 |            8 |              1 |            8 |                        5 |                  6 |                  0 |        10 |            3 |                2190 |                   1042 |
+| kg.p2           | correctness       |     192 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 348 |                    169 |
+| kg.p2           | extract_claims    |     198 |                8 |            8 |              0 |            8 |                        0 |                  0 |                  0 |         6 |            2 |                 235 |                    126 |
+| kg.p2           | reverse_questions |     192 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 206 |                    118 |
+| kg.p2           | verify_claims     |     642 |                5 |            0 |              1 |            0 |                        5 |                  6 |                  0 |         4 |            1 |                2190 |                   1281 |
+| kg.p2           | (tổng)            |    1224 |               13 |            8 |              1 |            8 |                        5 |                  6 |                  0 |        10 |            3 |                2190 |                   1042 |
 | rand_both.p0    | correctness       |      49 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 325 |                    248 |
 | rand_both.p0    | extract_claims    |      49 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 200 |                    158 |
 | rand_both.p0    | reverse_questions |      49 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 183 |                    146 |
@@ -359,20 +361,20 @@
 | rand_text.p2    | reverse_questions |      54 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 186 |                    141 |
 | rand_text.p2    | verify_claims     |     173 |                4 |            0 |              4 |            0 |                        4 |                  8 |                  0 |         3 |            1 |                2228 |                   1341 |
 | rand_text.p2    | (tổng)            |     335 |                4 |            0 |              4 |            0 |                        4 |                  8 |                  0 |         3 |            1 |                2228 |                   1051 |
-| text.p0         | correctness       |      55 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 374 |                    245 |
-| text.p0         | extract_claims    |      55 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 233 |                    152 |
-| text.p0         | reverse_questions |      55 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 215 |                    144 |
-| text.p0         | verify_claims     |     172 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2228 |                   1344 |
-| text.p0         | (tổng)            |     337 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2228 |                   1041 |
-| text.p1         | correctness       |      55 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 374 |                    245 |
-| text.p1         | extract_claims    |      55 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 233 |                    152 |
-| text.p1         | reverse_questions |      55 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 215 |                    144 |
-| text.p1         | verify_claims     |     172 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2228 |                   1344 |
-| text.p1         | (tổng)            |     337 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2228 |                   1041 |
-| text.p2         | correctness       |      55 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 374 |                    245 |
-| text.p2         | extract_claims    |      55 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 233 |                    152 |
-| text.p2         | reverse_questions |      55 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 215 |                    144 |
-| text.p2         | verify_claims     |     172 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2228 |                   1344 |
-| text.p2         | (tổng)            |     337 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                2228 |                   1041 |
-| ground truth    | extract_claims    |      62 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 248 |                    164 |
-| ground truth    | (tổng)            |      62 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 248 |                    164 |
+| text.p0         | correctness       |     197 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 374 |                    172 |
+| text.p0         | extract_claims    |     198 |                1 |            1 |              0 |            1 |                        0 |                  0 |                  0 |         1 |            0 |                 233 |                    126 |
+| text.p0         | reverse_questions |     197 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 215 |                    121 |
+| text.p0         | verify_claims     |     654 |                8 |            0 |              0 |            0 |                        8 |                  8 |                  0 |         6 |            2 |                2228 |                   1269 |
+| text.p0         | (tổng)            |    1246 |                9 |            1 |              0 |            1 |                        8 |                  8 |                  0 |         7 |            2 |                2228 |                    993 |
+| text.p1         | correctness       |     197 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 374 |                    172 |
+| text.p1         | extract_claims    |     198 |                1 |            1 |              0 |            1 |                        0 |                  0 |                  0 |         1 |            0 |                 233 |                    126 |
+| text.p1         | reverse_questions |     197 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 215 |                    121 |
+| text.p1         | verify_claims     |     654 |                8 |            0 |              0 |            0 |                        8 |                  8 |                  0 |         6 |            2 |                2228 |                   1269 |
+| text.p1         | (tổng)            |    1246 |                9 |            1 |              0 |            1 |                        8 |                  8 |                  0 |         7 |            2 |                2228 |                    993 |
+| text.p2         | correctness       |     197 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 374 |                    172 |
+| text.p2         | extract_claims    |     198 |                1 |            1 |              0 |            1 |                        0 |                  0 |                  0 |         1 |            0 |                 233 |                    126 |
+| text.p2         | reverse_questions |     197 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 215 |                    121 |
+| text.p2         | verify_claims     |     654 |                8 |            0 |              0 |            0 |                        8 |                  8 |                  0 |         6 |            2 |                2228 |                   1269 |
+| text.p2         | (tổng)            |    1246 |                9 |            1 |              0 |            1 |                        8 |                  8 |                  0 |         7 |            2 |                2228 |                    993 |
+| ground truth    | extract_claims    |     254 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 248 |                    113 |
+| ground truth    | (tổng)            |     254 |                0 |            0 |              0 |            0 |                        0 |                  0 |                  0 |         0 |            0 |                 248 |                    113 |
