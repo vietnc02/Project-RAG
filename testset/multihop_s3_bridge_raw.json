@@ -1,1 +1,434 @@
-[]
+[
+  {
+    "id": "b001",
+    "type": "multihop",
+    "question": "Why is the transition to post-quantum cryptography (PQC) challenging for healthcare systems, and how does this challenge compare to the financial sector's key size upgrade requirements for maintaining post-quantum security?",
+    "ground_truth": "The transition to PQC is challenging for healthcare systems due to legacy systems, regulatory constraints, and vendor lock-in, making migration extremely difficult. In contrast, the financial sector needs to upgrade symmetric key sizes from AES-128 to AES-256 to maintain post-quantum security, while the asymmetric component remains vulnerable to quantum attacks.",
+    "sources": [
+      "harvest-now-decrypt-later-pqc-threat-model",
+      "Harvest-Now, Decrypt-Later - A Temporal Cybersecurity Risk in the Quantum Transition"
+    ],
+    "chunk_ids": [
+      "f8a2d1c8b385-61",
+      "8bb51b835577-65"
+    ],
+    "chunk_texts": [
+      "• Organized crime wants identity theft, insurance fraud, blackmail material\n• Competitors after pharmaceutical IP\nStrategic Impact: Mass privacy violations. Identity theft. Insurance discrimination based on\ngenetics. Public trust in healthcare collapses. Geopolitical intelligence on population health.\nAverage healthcare breach cost: $7.42 million.\nCurrent State: Most healthcare uses RSA-2048 or ECC. Epic and Cerner encrypt with classical\nalgorithms. Migration? Extremely difficult—legacy systems everywhere, regulatory constraints,\nvendor lock-in.\n7.3 Financial Services and Long-Term Records\nBanks and financial institutions hold data that stays valuable for decades:\nData Categories:\n• Account information and transaction histories\n• Investment portfolios and wealth data\n• Tax documents and financial statements\n• Proprietary trading strategies\n• Loan documents and credit histories\nConfidentiality Requirements: IRS mandates 7 years for tax records. But audit trails often need",
+      "Network protocol implications: Current network deployments use mixed key sizes:\nTLS 1.3 commonly uses ECC P-256 (256-bit equivalent) for key exchange and AES-128-GCM\nfor bulk encryption. Under the HNDL model, the asymmetric component (ECC P-256) becomes vulnerable to quantum attacks, while the symmetric component (AES-128) requires\nkey size upgrade to AES-256 to maintain post-quantum security. The sectoral exposure\nanalysis in Table 4 assumes current standard key sizes, with migration to PQC addressing\nthe asymmetric vulnerability and key size upgrades addressing symmetric vulnerability.\nQuantitative key size impact:\nTo illustrate, consider Health sector data with\nLd = 25 years. With RSA-2048 (n = 2048), Equation (4) yields Ha(tmig) ≈19 years (based\non current projections), resulting in W = 6 years exposure. Upgrading to RSA-4096 would\nextend Ha(tmig) to approximately 22–23 years (due to cubic scaling), reducing exposure"
+    ],
+    "bridge_entity": "RSA-2048",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.7119997338282362,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "Migration? Extremely difficult—legacy systems everywhere, regulatory constraints, vendor lock-in.",
+      "The sectoral exposure analysis in Table 4 assumes current standard key sizes, with migration to PQC addressing the asymmetric vulnerability and key size upgrades addressing symmetric vulnerability."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 6/6"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Security"
+  },
+  {
+    "id": "b002",
+    "type": "multihop",
+    "question": "How does the two-step attack method improve the efficiency and accuracy of recovering the secret key in lattice-based cryptography, and what is the potential impact of Grover's algorithm on the security of symmetric cryptographic primitives like block ciphers?",
+    "ground_truth": "The two-step attack method improves the efficiency and accuracy of recovering the secret key in lattice-based cryptography by modifying the leakage model and introducing a correlation coefficient, as well as constructing a trial-and-error lattice attack algorithm. Grover's algorithm can find the secret key of a block cipher in 𝜃(√𝑁) time, effectively halving the security level of symmetric cryptographic algorithms and posing significant implications for cybersecurity.",
+    "sources": [
+      "An Improved Two-Step Attack on Lattice-Based Cryptography - A Case Study of Kyber",
+      "A Survey of Quantum Machine Learning - Foundations,Algorithms, Frameworks, Data and Applications"
+    ],
+    "chunk_ids": [
+      "cc70e283bcc5-5",
+      "f642ef5c199a-48"
+    ],
+    "chunk_texts": [
+      "computer simulations. In this brief, we take the idea of [8]\nas the starting point and develop an improved two-step attack\nmethod on Kyber to further validate it in practice and improve\nits efficiency.\nThe proposed two-step attack is summarized in Fig. 1.\nIn the first step, we modify the leakage model to better\nalign our CPA with the arithmetic logic unit. Additionally,\nwe introduce an optional correlation coefficient, the Kendall\nrank correlation, to address the nonlinearity and robustness\nissues of the original CPA in real-world attacks. In the second\nstep, we construct a trial-and-error lattice attack algorithm to\nrecover the entire secret key and optimize the algorithm’s\nparameters. By employing this two-step attack, we achieve\nsignificant improvements in both efficiency and accuracy in\npractice. In addition, the attack methods we proposed for\nthe Point-Wise Multiplication (PWM) stage apply to several\nother lattice-based PQC. Dilithium employs the single-point",
+      "to 100%.\nOne of the key applications of Grover’s algorithm is in cryptanalysis. It can be used to attack\nsymmetric cryptographic primitives like block ciphers and hash functions. For instance, Grover’s\nalgorithm can find the secret key of a block cipher in 𝜃(√𝑁) time, where N is the size of the key\nspace. This means that Grover’s algorithm can effectively halve the security level of symmetric\ncryptographic algorithms, posing significant implications for cybersecurity.\nAnother significant application of Grover’s algorithm is in database search. In scenarios where\ndata is stored in an unstructured manner and needs to be searched for a specific entry, Grover’s\nalgorithm provides an efficient way to perform such searches. This can be crucial for large-scale data\nanalysis, where classical search methods would be too slow to be practical. Grover’s algorithm’s\nability to search through an unsorted database or list of items in 𝜃(√𝑁) time makes it an invaluable"
+    ],
+    "bridge_entity": "secret key",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.7155453858561142,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "In the second step, we construct a trial-and-error lattice attack algorithm to recover the entire secret key and optimize the algorithm’s parameters. By employing this two-step attack, we achieve significant improvements in both efficiency and accuracy in practice.",
+      "It can be used to attack symmetric cryptographic primitives like block ciphers and hash functions. For instance, Grover’s algorithm can find the secret key of a block cipher in 𝜃(√𝑁) time, where N is the size of the key space."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 6/6"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Security"
+  },
+  {
+    "id": "b003",
+    "type": "multihop",
+    "question": "What are the key technical barriers discussed in the context of quantum computing approaches, and how might a breakthrough in quantum computing affect enterprise cybersecurity efforts?",
+    "ground_truth": "The paper discusses key technical barriers such as limited qubit counts, significant noise, and short coherence times in current quantum devices. A breakthrough in quantum computing, such as a capable quantum computer coming online earlier than expected, could catch many enterprises mid-migration or not started, leading to security failures and a scramble to complete the migration.",
+    "sources": [
+      "Practical Challenges in Executing Shor’s Algorithm",
+      "Are Enterprises Ready for Quantum-Safe Cybersecurity"
+    ],
+    "chunk_ids": [
+      "8a5faa30cee8-4",
+      "88cc0662be4c-88"
+    ],
+    "chunk_texts": [
+      "hardware remains extremely challenging — even for integers far smaller than those used in deployed\ncryptographic schemes. In the current noisy intermediate-scale quantum (NISQ) [4] era, quantum\ndevices have limited qubit counts, significant noise, and short coherence times.\nUnderstanding\nwhat they can and cannot realistically achieve is crucial for assessing the urgency of quantum-safe\ncryptographic migration.\nThis paper makes three main contributions. First, we review the leading quantum computing\napproaches that have reached comparable technical readiness levels. We group them into synthetic\nand natural qubits and discuss their strengths, weaknesses, and key technical barriers.\nSecond, we review the state of experimental implementations of Shor’s algorithm across various\nquantum computing technologies attempted to date, discussing the significance and limitations of\neach effort.",
+      "bolster defenses holistically.\n• Threats (External Negative Factors): These are the external conditions that could\nexacerbate the situation or harm organizations if not addressed. The most obvious threat\nis the adversary’s progress: the “harvest now, decrypt later” threat is already active –\nnation-state attackers are currently stealing encrypted data [56, 61].\nThis means each\npassing month that enterprises haven’t upgraded critical encryption is another month of\nexposure; by the time they do, some data might already sit in an enemy’s vault awaiting\ndecryption. Another looming threat is a potential breakthrough in quantum computing\nsooner than expected (or even just sooner than organizations are ready for). If, hypothetically, a CRQC capable of breaking RSA-2048 came online by 2030 (on the early side\nof predictions) [8], that could catch many enterprises mid-migration or even not started,\nleading to security failures and scramble. Even before a full CRQC, criminal exploitation"
+    ],
+    "bridge_entity": "quantum computing",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.7223759721944052,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "We group them into synthetic and natural qubits and discuss their strengths, weaknesses, and key technical barriers.",
+      "If, hypothetically, a CRQC capable of breaking RSA-2048 came online by 2030 (on the early side of predictions) [8], that could catch many enterprises mid-migration or even not started, leading to security failures and scramble."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 7/7"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Security"
+  },
+  {
+    "id": "b004",
+    "type": "multihop",
+    "question": "What are the specific vulnerabilities highlighted in quantum machine learning (QML) applications, and how do regulatory frameworks like NIS2 and DORA address the need for quantum-safe cryptography to mitigate these risks?",
+    "ground_truth": "The study identifies vulnerabilities such as quantum kernel poisoning, backdoor attacks, and adversarial noise in QML applications, which can mislead optimization processes. Regulatory frameworks like NIS2 and DORA incorporate quantum-specific requirements, including cryptographic agility mechanisms and robust cryptographic controls, to ensure the use of quantum-safe cryptography.",
+    "sources": [
+      "Quantum Machine Learning for 6G Network",
+      "harvest-now-decrypt-later-pqc-threat-model"
+    ],
+    "chunk_ids": [
+      "1439760f12a7-1",
+      "f8a2d1c8b385-143"
+    ],
+    "chunk_texts": [
+      "previous studies focused on classical quantum cryptography\nand secure quantum communications, this work investigates\nadversarial risks in QML-assisted network functions and digital\ntwin applications. Speciﬁcally, we highlight vulnerabilities such\nas quantum kernel poisoning, backdoor attacks, and adversarial\nnoise. Key ﬁndings reveal that adversaries can intercept quantum\nstates in transit, manipulate parameterized quantum circuits\n(PQCs), and exploit variational quantum algorithms (VQAs)\nthrough adversarial qubit perturbations. These attacks can\nmislead QML-based optimization processes, leading to incorrect\ndigital twin predictions, faulty resource allocation, or disruptions\nin QML-aided network functions. To mitigate these risks, defense\nstrategies such as quantum-safe cryptography, data sanitization,\nadversarial training, defensive distillation, and gradient masking\nin quantum circuit design can be employed. However, the key",
+      "• Organizations should document risk assessment and mitigation strategy\n15.3 NIS2, DORA, and Cyber Resilience Act\nEuropean regulatory framework increasingly incorporates quantum-specific requirements:\nNIS2 Cryptographic Requirements:\n• Cryptographic policies based on “state of the art”\n• Cryptographic agility mechanisms enabling rapid algorithm changes\n• Key management procedures and lifecycle\n• Annual cryptographic policy reviews\nDORA Specific Requirements:\n• Robust cryptographic controls for financial services\n• Continuous testing of cryptographic implementations\n• Incident reporting for cryptographic failures\nEU Cyber Resilience Act (emerging):\n• Broad requirements for security in digital products and services\n• Implicit requirements for quantum-safe cryptography\n• Enforcement by EU member states\n54"
+    ],
+    "bridge_entity": "quantum-safe cryptography",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.7274900903931483,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "Key findings reveal that adversaries can intercept quantum states in transit, manipulate parameterized quantum circuits (PQCs), and exploit variational quantum algorithms (VQAs) through adversarial qubit perturbations. These attacks can mislead QML-based optimization processes, leading to incorrect digital twin predictions, faulty resource allocation, or disruptions in QML-aided network functions.",
+      "NIS2 Cryptographic Requirements: • Cryptographic policies based on “state of the art” • Cryptographic agility mechanisms enabling rapid algorithm changes • Key management procedures and lifecycle • Annual cryptographic policy reviews"
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 10/10"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Machine Learning"
+  },
+  {
+    "id": "b005",
+    "type": "multihop",
+    "question": "How does the uncertainty in the timing of Q-Day impact the probability of healthcare data being exposed to quantum decryption risks, and what organizational factors contribute to the readiness for quantum-safe cybersecurity?",
+    "ground_truth": "The probability of healthcare data being exposed to quantum decryption risks is high, with a P(Ld > Ha) of approximately 98-100%, given the long retention period of such data. Organizational readiness for quantum-safe cybersecurity is influenced by factors such as visionary leadership, strong governance, and involvement in industry collaboration.",
+    "sources": [
+      "harvest-now-decrypt-later-pqc-threat-model",
+      "Are Enterprises Ready for Quantum-Safe Cybersecurity"
+    ],
+    "chunk_ids": [
+      "f8a2d1c8b385-57",
+      "88cc0662be4c-56"
+    ],
+    "chunk_texts": [
+      "6.4 Probabilistic Exposure Modeling\nWe can account for uncertainty in Q-Day timing and data retention with probability distributions:\nLet:\n• P(Ha | data_type): When attackers can decrypt, given data type\n• f(Ld | data_category,retention_policy): How long data needs protection\n• Risk(HNDL | data) = P(Ld > Ha | data_type,threat_actor,retention_policy)\nFor data encrypted using RSA-2048, we model quantum risk as follows:\n• Assume Q-Day follows an uncertainty distribution centered around 2030 with ±5-year\nvariance.\n• The attacker decryption horizon (Ha) is defined as Q-Day plus an estimated 3-year\noperational deployment lag.\nUnder these assumptions:\n• P(Ha ∈[2028,2038]) ≈95%\nUsing sector-specific data confidentiality lifetimes (Ld):\n• Healthcare data (50–80 year retention):\n– P(Ld > Ha) ≈98–100%\n• Financial data (7–20 year retention):\n– P(Ld > Ha) ≈60–90%",
+      "highly regulated or sensitive sectors or have visionary leadership that treats quantum risk as an\nopportunity to strengthen overall crypto governance (performing a long-needed “cryptographic\nhygiene” overhaul). Key weaknesses hindering readiness include the lack of skilled personnel,\nlimited budgets specifically earmarked for this purpose, and inertia/other priorities (51% of\norganizations cited “organizational inertia” as a barrier in one survey [59]).\nThe strengths\nthat some organizations possess include strong governance (companies that already have a\nmature cryptography management practice find it easier to slot in PQC), support from top\nexecutives who understand the strategic risk, and involvement in industry collaboration (those\nparticipating in standards groups or pilot programs gain knowledge faster)."
+    ],
+    "bridge_entity": "quantum risk",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.7303368065234164,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "For data encrypted using RSA-2048, we model quantum risk as follows: • Assume Q-Day follows an uncertainty distribution centered around 2030 with ±5-year variance. • The attacker decryption horizon (Ha) is defined as Q-Day plus an estimated 3-year operational deployment lag. Under these assumptions: • P(Ha ∈[2028,2038]) ≈95% Using sector-specific data confidentiality lifetimes (Ld): • Healthcare data (50–80 year retention): – P(Ld > Ha) ≈98–100%",
+      "highly regulated or sensitive sectors or have visionary leadership that treats quantum risk as an opportunity to strengthen overall crypto governance (performing a long-needed “cryptographic hygiene” overhaul). Key weaknesses hindering readiness include the lack of skilled personnel, limited budgets specifically earmarked for this purpose, and inertia/other priorities (51% of organizations cited “organizational inertia” as a barrier in one survey [59]). The strengths that some organizations possess include strong governance (companies that already have a mature cryptography management practice find it easier to slot in PQC), support from top executives who understand the strategic risk, and involvement in industry collaboration (those participating in standards groups or pilot programs gain knowledge faster)."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 6/6"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Security"
+  },
+  {
+    "id": "b006",
+    "type": "multihop",
+    "question": "What is the current bottleneck in the quantum factoring algorithm, and how does the reduction in qubits required for factoring 2048-bit RSA integers compare between the two passages?",
+    "ground_truth": "The bottleneck in the quantum factoring algorithm is modular exponentiation, which is a subroutine necessary for quantum factoring. The reduction in the number of qubits required for factoring 2048-bit RSA integers has been significantly decreased from 20 million to 1 million, as demonstrated in the second passage.",
+    "sources": [
+      "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+      "How to factor 2048 bit RSA integers with less than a million noisy qubits"
+    ],
+    "chunk_ids": [
+      "96ba03bbfa27-37",
+      "6a430815085b-74"
+    ],
+    "chunk_texts": [
+      "[Bennett 1989, Levine and Sherman 1990]. While there is no general method that does\nnot cause an increase in either space or time, speciﬁc algorithms can sometimes be\nmade reversible without paying a large penalty in either space or time; at the end of this\nsection we will show how to do this for modular exponentiation, which is a subroutine\nnecessary for quantum factoring.\nThe bottleneck in the quantum factoring algorithm; i.e., the piece of the factoring algorithm that consumes the most time and space, is modular exponentiation.\nThe modular exponentiation problem is, given n, x, and r, ﬁnd xr (mod n).\nThe best classical method for doing this is to repeatedly square of x (mod n) to\nget x2i (mod n) for i ≤log2 r, and then multiply a subset of these powers (mod n)\nto get xr (mod n).\nIf we are working with l-bit numbers, this requires O(l) squarings and multiplications of l-bit numbers (mod n).",
+      "Figure 7: Mock-up of a physical layout for n = 2048, s = 8. On the left: a narrow “compute” region containing\nsix magic state factories and some workspace for lattice surgery. On the right: a large “cold storage” region for\nhigh-density storage of idle qubits using yoked surface codes [Gid+25] In the middle: “hot storage” for active\nqubits that need to rapidly interact with the compute region. Some slack space is included in case of unforeseen\ninefficiencies.\n4\nConclusion\nIn this paper, I reduced the expected number of qubits needed to break RSA2048 from 20 million to\n1 million. I did this by combining and streamlining results from [CFS24], [Gid+25], and [GSJ24].\nMy hope is that this provides a sign post for the current state of the art in quantum factoring,\nand informs how quickly quantum-safe cryptosystems should be deployed.\nWithout changing the physical assumptions made by this paper, I see no way reduce the qubit"
+    ],
+    "bridge_entity": "quantum factoring",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.739575610742587,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "The bottleneck in the quantum factoring algorithm; i.e., the piece of the factoring algorithm that consumes the most time and space, is modular exponentiation.",
+      "In this paper, I reduced the expected number of qubits needed to break RSA2048 from 20 million to 1 million."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 4/4"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Security"
+  },
+  {
+    "id": "b007",
+    "type": "multihop",
+    "question": "How can the combination of post-quantum cryptography and quantum key distribution (QKD) enhance financial security, and what role do quantum algorithms play in financial modeling and trading?",
+    "ground_truth": "The combination of post-quantum cryptography (PQC) and quantum key distribution (QKD) offers resilience against both current and future cyber threats, supporting the design of networks that are both theoretically robust and operationally feasible, especially for critical services like finance. Quantum algorithms applied to financial modeling and trading can enhance speed and accuracy in financial predictions, such as optimizing portfolio selection and risk assessment.",
+    "sources": [
+      "Post-Quantum Cryptography and Quantum-Safe Security",
+      "Quantum_Machine_Learning_A_Survey"
+    ],
+    "chunk_ids": [
+      "6bd42fde4e48-90",
+      "5f0741856e70-22"
+    ],
+    "chunk_texts": [
+      "preserved [36]. This layered approach combines the high assurance of QKD with the scalability\nand interoperability of PQC, offering resilience against both current and future adversaries [42, 50].\nIn practice, hybrid deployments of PQC and QKD can strengthen defenses against emerging cyber\nthreats. While QKD ensures everlasting confidentiality in theory, PQC secures communication\nagainst realistic adversaries, including those wielding large-scale quantum computers. Together,\nthey support the design of networks that are both theoretically robust and operationally feasible,\nenabling resilient infrastructures for government, finance, and critical services [42, 50, 79].\nACM Comput. Surv., Vol. 1, No. 1, Article . Publication date: October 2025.",
+      "J. Electrical Systems 20-6s (2024): 971-981 \n978 \nQuantum Financial Algorithms: \nDescription: Quantum algorithms applied to financial modeling and trading, aiming to enhance speed and \naccuracy in financial predictions. \nUse Cases: Optimizing portfolio selection, risk assessment, and algorithmic trading strategies. \nFields of Use: Finance, investment management, and capital markets. \nQuantum financial algorithms typically involve quantum versions of classical financial models, which may \ninclude differential equations, optimization problems, or stochastic processes. Mathematically, these might \ninvolve expressions similar to classical financial models but with quantum operators and measures. \nExample: \nExpected Value (EV) of a Quantum Portfolio: \nEV = ⟨ψ|∑ᵢ(rᵢ|ψ⟩) \nQuantum Community Detection in Networks: \nDescription: Quantum algorithms for identifying communities in large-scale networks, which can be applied to \nsocial network analysis in machine learning."
+    ],
+    "bridge_entity": "finance",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.6830064134550567,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "Together, they support the design of networks that are both theoretically robust and operationally feasible, enabling resilient infrastructures for government, finance, and critical services [42, 50, 79].",
+      "Quantum algorithms applied to financial modeling and trading, aiming to enhance speed and accuracy in financial predictions. Use Cases: Optimizing portfolio selection, risk assessment, and algorithmic trading strategies."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 6/6"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Security"
+  },
+  {
+    "id": "b008",
+    "type": "multihop",
+    "question": "How does noise in quantum systems affect the implementation of the Quantum Fourier Transform (QFT), and what measures are being taken to mitigate the impact of noise in hybrid cryptographic systems?",
+    "ground_truth": "Noise in quantum systems can significantly affect the implementation of the Quantum Fourier Transform (QFT) by making controlled phase-shift gates susceptible to errors, which is a major practical challenge. To mitigate the impact of noise, cloud providers are developing post-quantum secure hybrid cloud architectures that unite quantum-resistant cryptographic protocols with classical security layers to provide complete end-to-end protection.",
+    "sources": [
+      "A Survey of Quantum Machine Learning - Foundations,Algorithms, Frameworks, Data and Applications",
+      "Next-Generation Quantum Security - The Impact of Quantum Computing on Cybersecurity—Threats, Mitigations, and Solutions"
+    ],
+    "chunk_ids": [
+      "f642ef5c199a-57",
+      "08d761285c1c-115"
+    ],
+    "chunk_texts": [
+      "A Survey of QML: Foundations, Algorithms, Frameworks, Data and Applications\n91:13\nextract eigenvalues of unitary operators, which is a key technique in algorithms such as Grover’s\nsearch and quantum simulations. In addition, it is applied in signal processing, facilitating efficient\nanalysis of quantum states in the frequency domain, with promising implications for quantum\ncryptography and optimization problems.\nDespite its theoretical efficiency, QFT faces several practical challenges. The major issue is its\nsensitivity to errors, as controlled phase-shift gates require high precision, making them susceptible\nto noise and decoherence in current quantum systems. Moreover, qubit connectivity can pose\nsignificant obstacles, particularly in quantum hardware with limited inter-qubit interactions, as the\nQFT demands entanglement between distant qubits. These limitations complicate its implementation",
+      "and 𝐞 is noise, to ensure that the secret decryption key cannot be feasibly derived, even with quantum computing. In the short and \nmedium term, hybrid cryptographic systems are needed to guarantee the protection of cloud data until quantum-safe algorithms \ncan be fully deployed throughout cloud infrastructures.\nCloud providers are developing post-quantum secure hybrid cloud architectures that unite quantum-resistant cryptographic \nprotocols with classical security layers to provide complete end-to-end protection, according to [214]. They aim to incorporate \nlattice encryption into storage systems and use multivariate signatures for authentication, combined with hash functions for security \nverification within existing frameworks. Hybrid systems combine classical and quantum-resistant algorithms into one integrated \nsecurity model for dual cloud environments to defend against both classical and quantum attackers, according to [215]."
+    ],
+    "bridge_entity": "noise",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.7217893695057929,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "Despite its theoretical efficiency, QFT faces several practical challenges. The major issue is its sensitivity to errors, as controlled phase-shift gates require high precision, making them susceptible to noise and decoherence in current quantum systems.",
+      "Cloud providers are developing post-quantum secure hybrid cloud architectures that unite quantum-resistant cryptographic protocols with classical security layers to provide complete end-to-end protection, according to [214]."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 6/6"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Machine Learning"
+  },
+  {
+    "id": "b009",
+    "type": "multihop",
+    "question": "How does the integration of quantum key distribution (QKD) and post-quantum cryptography (PQC) ensure stronger layered security, and what threat does the 'Harvest Now, Decrypt Later' (HNDL) model pose to classical cryptography in the context of long-lived sensitive data?",
+    "ground_truth": "The integration of QKD and PQC provides a layered security approach where QKD ensures provably secure symmetric keys, while PQC offers scalable mechanisms for authentication and large-scale deployment, thereby preserving overall system security. In contrast, classical cryptography faces near-certain compromise under the HNDL model for long-lived sensitive data due to the projected arrival of quantum computers capable of breaking encryption methods like RSA-2048 by 2030 ± 3 years.",
+    "sources": [
+      "Post-Quantum Cryptography and Quantum-Safe Security",
+      "harvest-now-decrypt-later-pqc-threat-model"
+    ],
+    "chunk_ids": [
+      "6bd42fde4e48-89",
+      "f8a2d1c8b385-0"
+    ],
+    "chunk_texts": [
+      "laser source supports phase encodings (X and Y bases). Stable phase references are required for long-distance\nlaser interference.\ncosts and limited scalability [36]. PQC, on the other hand, enables scalable authentication and\nconfidentiality in large, heterogeneous networks using mathematically hard problems. However,\nPQC does not offer unconditional guarantees, and performance overheads may arise in latencysensitive systems [36, 50].\nBy integrating both technologies, stronger layered security can be achieved. QKD can establish\nprovably secure symmetric keys, while PQC provides scalable mechanisms for authentication\nand large-scale deployment [36, 42]. Hybrid models ensure that as long as one of the building\nblocks-QKD, classical cryptography, or PQC-remains uncompromised, overall system security is\npreserved [36]. This layered approach combines the high assurance of QKD with the scalability",
+      "Harvest Now, Decrypt Later:\nA Time-Dependent Threat Model and Migration Framework\nfor Post-Quantum Cryptography\nYazan Ghayad\nJanuary 2026\nAbstract\nQuantum computers capable of breaking RSA-2048 are projected to arrive by 2030 ± 3 years.\nOur analysis of 100+ primary sources shows that 98–100% of healthcare records and 95–100%\nof government classified data encrypted today face certain retroactive decryption under the\n“Harvest Now, Decrypt Later” (HNDL) attack model—where adversaries collect encrypted data\nnow and wait for quantum computers to break it later.\nThis paper introduces a formal time-dependent risk model quantifying exposure as a function of\ndata confidentiality lifetime (Ld) and attacker decryption horizon (Ha). Using the vulnerability\ncondition Ld > Ha, we evaluate sector-specific risk across healthcare, finance, government, and\ncloud environments, demonstrating that long-lived sensitive data faces near-certain compromise\nunder classical cryptography."
+    ],
+    "bridge_entity": "classical cryptography",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.7104188222648131,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "By integrating both technologies, stronger layered security can be achieved. QKD can establish provably secure symmetric keys, while PQC provides scalable mechanisms for authentication and large-scale deployment [36, 42].",
+      "Our analysis of 100+ primary sources shows that 98–100% of healthcare records and 95–100% of government classified data encrypted today face certain retroactive decryption under the “Harvest Now, Decrypt Later” (HNDL) attack model—where adversaries collect encrypted data now and wait for quantum computers to break it later."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 5/5"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Security"
+  },
+  {
+    "id": "b010",
+    "type": "multihop",
+    "question": "How does integrating QKD with blockchain networks enhance security, and what is the role of smart contracts in improving medical record transactions and remote patient monitoring systems according to the surveyed research directions?",
+    "ground_truth": "Integrating QKD with blockchain networks provides a quantum-secure communication layer, ensuring secure key reestablishment and preventing unauthorized access. Smart contracts on blockchains can improve accessibility of medical data across healthcare practitioners and enable real-time emergency notices for remote patient monitoring.",
+    "sources": [
+      "Next-Generation Quantum Security - The Impact of Quantum Computing on Cybersecurity—Threats, Mitigations, and Solutions",
+      "Post-Quantum_Blockchain_Security_for_the_Internet_of_Things_Survey_and_Research_Directions"
+    ],
+    "chunk_ids": [
+      "08d761285c1c-122",
+      "434ecaa7528d-81"
+    ],
+    "chunk_texts": [
+      "until quantum-safe algorithms mature [190].\nQuantum key distribution (QKD) can further enhance blockchain security by enabling eavesdropping-resistant key exchange between nodes [223]. QKD’s ability to detect eavesdropping ensures secure key reestablishment, preventing unauthorized access [224]. \nMathematically, the QKD key exchange can be represented as: \n𝐾shared = 𝑓(𝐀, 𝐁)\n(14)\nHere, 𝐾shared is the shared secret key derived from the quantum states 𝐀 (Alice) and 𝐁 (Bob), with any eavesdropping attempt \n𝐸 causing detectable disturbances. Integrating QKD with blockchain networks provides a quantum-secure communication layer.\nIn conclusion, blockchain protocols must adopt quantum-resistant solutions like lattice-based cryptography and hash-based signatures to counter future quantum threats [225]. Hybrid cryptographic approaches can provide interim security while transitioning",
+      "standard cloud storage, with only a data hash injected into the\nblockchain.\nTanwar et al. [123] proposed a blockchain mechanism\nthat can enhance medical record transactions, assuming that\nthe use of blockchain in healthcare has the huge advantage\nof improving the interoperability of healthcare databases,\npatient record accessibility, device tracking, and prescription\ndatabases. The authors also deﬁned an access control policy by\ndeveloping an algorithm to improve accessibility of medical\ndata across healthcare practitioners. Kazmi et al. [124] created\na remote monitoring system for patients using smart contracts\non blockchains to enroll patients and healthcare providers,\nlicense wearable sensors, and deliver additional services. It can\nsend an emergency notice in real time, encouraging consumers\nand healthcare professionals to participate in remote patient\nmonitoring. The smart contracts for the proposed scheme were\ncreated on the Ethereum platform."
+    ],
+    "bridge_entity": "blockchain",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.7179448355112272,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "Quantum key distribution (QKD) can further enhance blockchain security by enabling eavesdropping-resistant key exchange between nodes [223]. QKD’s ability to detect eavesdropping ensures secure key reestablishment, preventing unauthorized access [224].",
+      "The authors also deﬁned an access control policy by developing an algorithm to improve accessibility of medical data across healthcare practitioners. Kazmi et al. [124] created a remote monitoring system for patients using smart contracts on blockchains to enroll patients and healthcare providers, license wearable sensors, and deliver additional services. It can send an emergency notice in real time, encouraging consumers and healthcare professionals to participate in remote patient monitoring."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 5/5"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Security"
+  },
+  {
+    "id": "b011",
+    "type": "multihop",
+    "question": "How does the temporal risk associated with IPsec encryption keys persist even after the session keys have expired, and what measures are being taken to address this issue in the transition to quantum-safe cybersecurity?",
+    "ground_truth": "The temporal risk associated with IPsec encryption keys persists because the encrypted traffic blobs stored in compliance logs, CDN caches, and network monitoring systems can remain for years, creating a 'Harvest-Now, Decrypt-Later' vulnerability window. To address this, Certificate Authorities are issuing hybrid certificates containing both classical and post-quantum public keys as an intermediate step during the transition phase.",
+    "sources": [
+      "Harvest-Now, Decrypt-Later - A Temporal Cybersecurity Risk in the Quantum Transition",
+      "Are Enterprises Ready for Quantum-Safe Cybersecurity"
+    ],
+    "chunk_ids": [
+      "8bb51b835577-40",
+      "88cc0662be4c-19"
+    ],
+    "chunk_texts": [
+      "Telecom 2025, 6, 100\n10 of 23\narchived control-plane signaling or user authentication data will be compromised in\nthe future.\n•\nEquation (4)—RSA Breaking Time: Applied to network security, Tbreak(n, t) estimates\nwhen RSA keys protecting current TLS/HTTPS deployments become breakable. With\nn = 2048 (standard TLS key size), network operators can estimate the window during\nwhich currently transmitted encrypted traffic remains secure.\n•\nEquation (5)—Symmetric Breaking Time: For network protocols using symmetric encryption (e.g., AES-256 in IPsec, TLS bulk encryption), Tsym\nbreak(k, t) indicates when session keys protecting archived network logs become vulnerable to Grover-accelerated\nbrute force.\nThe temporal asymmetry becomes critical in network operations: while session keys\nmay be ephemeral, the encrypted traffic blobs stored in compliance logs, CDN caches, and\nnetwork monitoring systems persist for years, creating the HNDL vulnerability window.",
+      "gorithms, implying that technologists face an engineering challenge to achieve parity with the\nubiquity of RSA/ECC [35].\nAnother technical challenge is ensuring interoperability and trust in the new algorithms.\nStandards bodies like the IETF are working on standards for PQC in protocols (e.g., RFCs\nfor PQC in TLS, IPsec, and SSH). Likewise, the WebPKI ecosystem (browsers and Certificate\nAuthorities) needs consensus on how to issue and handle quantum-safe certificates. As of 2025,\nsome Certificate Authorities have begun issuing hybrid certificates (containing both classical\nand PQC public keys) as an intermediate step [36, 37].\nThese measures are indicative of a\ntransition phase where hybrid cryptography is employed: using both a classical and a postquantum algorithm in parallel so that security holds unless both are broken. Hybrid modes are\nintended to provide confidence and backwards compatibility, though they add complexity and"
+    ],
+    "bridge_entity": "IPsec",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.7060052409374717,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "The temporal asymmetry becomes critical in network operations: while session keys may be ephemeral, the encrypted traffic blobs stored in compliance logs, CDN caches, and network monitoring systems persist for years, creating the HNDL vulnerability window.",
+      "As of 2025, some Certificate Authorities have begun issuing hybrid certificates (containing both classical and PQC public keys) as an intermediate step [36, 37]."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 5/5"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Security"
+  },
+  {
+    "id": "b012",
+    "type": "multihop",
+    "question": "How does noise affect the Quantum Fourier Transform (QFT) in quantum algorithms, and what is a potential consequence of noise in variational quantum algorithms?",
+    "ground_truth": "Noise can significantly impact the Quantum Fourier Transform (QFT) by making controlled phase-shift gates susceptible to errors, which is crucial for the QFT's operation. In variational quantum algorithms, noise can corrupt the state towards the fixed point of the noise model, often leading to the maximally mixed state, especially when the circuit depth is large.",
+    "sources": [
+      "A Survey of Quantum Machine Learning - Foundations,Algorithms, Frameworks, Data and Applications",
+      "Variational quantum algorithms"
+    ],
+    "chunk_ids": [
+      "f642ef5c199a-57",
+      "44b1cee70529-96"
+    ],
+    "chunk_texts": [
+      "A Survey of QML: Foundations, Algorithms, Frameworks, Data and Applications\n91:13\nextract eigenvalues of unitary operators, which is a key technique in algorithms such as Grover’s\nsearch and quantum simulations. In addition, it is applied in signal processing, facilitating efficient\nanalysis of quantum states in the frequency domain, with promising implications for quantum\ncryptography and optimization problems.\nDespite its theoretical efficiency, QFT faces several practical challenges. The major issue is its\nsensitivity to errors, as controlled phase-shift gates require high precision, making them susceptible\nto noise and decoherence in current quantum systems. Moreover, qubit connectivity can pose\nsignificant obstacles, particularly in quantum hardware with limited inter-qubit interactions, as the\nQFT demands entanglement between distant qubits. These limitations complicate its implementation",
+      "ansatz employed.\nHere, the presence of noise acting\nthroughout the circuit progressively corrupts the state\ntowards the ﬁxed point of the noise model, usually the\nmaximally mixed state [203]. Such a phenomenon was\nshown to arise when the circuit depth needs to be linear (or larger) with the system size, meaning that it will\naﬀect many widely-used ansatzes.\n2.\nAnsatz and initialization strategies\nHand-in-hand with the theoretical progress on the\nanalysis on the BP phenomenon, great eﬀort has been\ndedicated to avoiding or mitigating the eﬀect of BPs.\nThe main strategy here has been to break the assumptions leading to BPs.\nIn what follows we present two\nmain approaches: parameters initialization and choice of\nansatz.\n• Parameter initialization. Randomly initializing an\nansatz can lead to the algorithm starting far from"
+    ],
+    "bridge_entity": "noise",
+    "sampling": "shared_entity_cosine_cap",
+    "pair_cosine": 0.6865647821443108,
+    "cosine_cap": 0.74,
+    "evidence_quotes": [
+      "Despite its theoretical efficiency, QFT faces several practical challenges. The major issue is its sensitivity to errors, as controlled phase-shift gates require high precision, making them susceptible to noise and decoherence in current quantum systems.",
+      "Here, the presence of noise acting throughout the circuit progressively corrupts the state towards the ﬁxed point of the noise model, usually the maximally mixed state [203]."
+    ],
+    "alone_checks": [
+      "no",
+      "no",
+      "yes",
+      "gt_supported 4/4"
+    ],
+    "reviewed": false,
+    "keep": true,
+    "generation_seed": 42,
+    "topic": "Quantum Machine Learning"
+  }
+]

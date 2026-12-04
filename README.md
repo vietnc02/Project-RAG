@@ -22,6 +22,23 @@ lời của cả bốn ý (κ ≈ 0,2: judge khắt khe khi kiểm tra claim, d�
 closed-book (không truy xuất), RAG thuần + refuse theo ngưỡng cosine (ý 1), Vector RAG theo k (ý 3), xoá ngẫu nhiên /
 cắt đầu cùng ngân sách token (ý 4).
 
+## Kết quả trên bộ câu hỏi đã duyệt (giai đoạn 3: 144 câu ý 1, 277 câu ý 2–4)
+
+Bảng tóm tắt ở trên và các mục chi tiết của từng ý bên dưới là kết quả trên bộ ban đầu (85 câu). Bộ đã duyệt mở rộng
+lên 277 câu (254 câu có đáp án, 23 câu ngoài kho) và là bộ dùng trong quyển đồ án (`thesis/`, Chương 4). Kết quả:
+`results/stage3/`, `results/kg*/`, `results/compression/summary.md`.
+
+| | Kết quả chính (CI 95%, Holm) |
+|---|---|
+| **Ý 1** (144 câu, top-k = 4) | Single-hop: không phân biệt được hai hệ. Multi-hop: Self-RAG giảm hallucination 34,3 điểm % [−51,4; −17,1] nhưng chủ yếu do refuse nhiều hơn (48,6% so với 14,3%); answer correctness 82,9% → 48,6%; số lần gọi LLM tăng ~8 lần |
+| **Ý 2** (254 câu có đáp án) | GraphRAG retrieval precision thấp hơn có ý nghĩa (0,435 so với 0,506; −0,075 [−0,107; −0,041]); chỉ số theo gold chunk không qua judge cho cùng kết luận. Answer correctness 74,4% / 79,5%, chưa phân biệt được theo judge; theo người chấm (40 câu) Vector RAG đúng hơn 20 điểm %. Judge thứ hai khác họ (Mistral 7B) đồng thuận với Llama về độ đúng (κ 0,82) nhưng cùng lệch so với người (κ ≈ 0,22) |
+| **Ý 3** | Câu về chính k bài trong KG: KG10, KG20 đạt non-inferiority so với KG30 (biên 10 điểm %) trên cả ba thứ tự bài. Câu về cả chủ đề: KG10 −32,7, KG20 −13,4 điểm % (kém hơn có ý nghĩa). Vector RAG giới hạn trong cùng k bài giảm y hệt (79,5% → 43,3%), nên sự phụ thuộc đến từ phạm vi tài liệu, không riêng KG |
+| **Ý 4** (254 câu có đáp án) | Token reduction 22,6% / 25,2% / 47,8%. Nén KG và nén passage **đạt non-inferiority** về faithfulness (cận dưới CI −0,038 / −0,024); nén cả hai chưa đạt (−0,052). Nén KG làm refuse tăng 4,3 điểm % (có ý nghĩa sau Holm). So với xoá ngẫu nhiên / cắt đầu cùng ngân sách token: chọn câu theo độ liên quan giữ context recall cao hơn 3–7 điểm % ở phần passage (nén cả hai so với xoá ngẫu nhiên: answer correctness +8,3, refuse −7,1 điểm %); ở phần mô tả KG cách chọn không tạo khác biệt. Mức nén cả hai nhẹ hơn (26,7% token) đạt non-inferiority, không chỉ số nào giảm có ý nghĩa |
+
+Các baseline nén và hai mức nén thêm được chấm 1 lượt trên 192 câu bổ sung (3 lượt trên 62 câu ban đầu);
+trường `n_passes` trong `scores.jsonl` của mỗi chế độ ghi số lượt của từng câu. So sánh trực tiếp chọn theo độ liên quan với baseline:
+`python thesis/so_lieu/y4_chon_vs_baseline.py`.
+
 ## Mục lục
 - [Chạy nhanh](#chạy-nhanh-sau-khi-clone-repo) · [Môi trường](#môi-trường) · [Cấu trúc repo](#cấu-trúc-repo) · [Dữ liệu](#dữ-liệu-chunks--chroma-có-trong-repo)
 - [Ý 1](#ý-1--langchain-rag-thuần-vs-langgraph-self-rag) · [Ý 2](#ý-2--graphrag-vs-vector-rag-30-bài-chủ-đề-quantum) · [Ý 3](#ý-3--kg-từ-k--10-20-30-bài) · [Ý 4](#ý-4--context-compression-cho-graphrag)
@@ -90,6 +107,32 @@ Repo đã có sẵn dữ liệu (chunks + Chroma + Knowledge Graph), không cầ
    bash run_experiments.sh                               # toàn bộ thí nghiệm ý 1–4, chấm 3 lần (nhiều giờ, chạy tiếp được)
    ```
    Lần chạy đầu, `data/chroma.zip` tự giải nén ra `data/chroma/` (có kiểm tra sha256).
+
+## Ứng dụng hỏi đáp (dùng thực tế)
+
+`app.py` là hệ hỏi đáp trên 95 bài báo, chạy hoàn toàn trên máy (server chỉ nghe ở `127.0.0.1`, tài liệu và câu hỏi
+không rời khỏi máy), không cần cài thêm gói ngoài `requirements.txt`. Cấu hình theo khuyến nghị rút ra từ thực nghiệm:
+Vector RAG thuần (top-k = 4), từ chối khi cosine của đoạn đứng đầu < τ (mặc định 0,76: trên bộ câu hỏi ý 1 giữ 100%
+câu có đáp án, từ chối sẵn 17/23 câu ngoài kho mà không gọi LLM), tuỳ chọn nén đoạn văn (giữ 50% số câu, như ý 4).
+
+```powershell
+ollama serve                       # nếu Ollama chưa chạy
+python app.py                      # mở http://127.0.0.1:8000
+python app.py --port 8080 --tau 0.76 --top-k 4 --compress
+python app_feedback.py             # tổng hợp nhật ký + đánh giá người dùng -> results/app/feedback_summary.md
+python evaluate_app_config.py      # đánh giá cấu hình của app trên 144 câu ý 1 -> results/app_eval/summary.md
+```
+
+**Đánh giá cấu hình** (`evaluate_app_config.py`, sinh câu trả lời bằng chính `app.ask`, chấm như ý 4, một lượt): trên
+121 câu có đáp án của ý 1, không nén: faithfulness 0,866, answer correctness 86,0%, context recall 0,796. Nén đoạn văn
+giảm 39,2% token context, faithfulness giữ nguyên (−0,001 [−0,038; +0,038], đạt non-inferiority) nhưng context recall
+giảm 11,7 điểm % [−15,0; −8,6] (có ý nghĩa sau Holm), answer correctness −4,1 điểm % [−9,1; +0,8], độ trễ không đổi
+(10,7 / 10,8 s) — nên nén để **tắt** theo mặc định. Ngưỡng τ = 0,76 không đổi chất lượng trên bộ này, bỏ 17/144 lần gọi LLM.
+
+Cách dùng: gõ câu hỏi (tiếng Anh, theo ngôn ngữ của tài liệu) rồi bấm **Hỏi** (hoặc Ctrl+Enter). Kết quả gồm câu trả
+lời, lý do nếu từ chối, độ trễ, số token, và 4 đoạn nguồn (tên bài, trang, độ tương đồng, nút mở PDF đúng trang).
+Người dùng thử chấm từng câu trả lời ở mục **Đánh giá câu trả lời** (1–5 sao, đúng / đúng một phần / sai, đoạn nguồn có
+giúp kiểm tra không, nhận xét). Nhật ký câu hỏi và đánh giá lưu ở `results/app/` (không đưa lên git).
 
 ## Môi trường
 | Thành phần | Version |
@@ -267,6 +310,12 @@ truncate (dài nhất 2.163 / 4.096 token). Điểm của 3 lần chấm gần n
 0,13 (passage hữu ích), 0,15 (answer correctness), 0,28 (hallucination). Judge dễ dãi hơn ở bước chấm passage và
 answer correctness (83% câu đúng so với 42% của human judge) nhưng khắt khe hơn ở bước verify claim (faithfulness 0,869
 so với 0,962). Chi tiết: `results/human_judge/human_judge.md`, báo cáo Y2 mục 8.5.
+
+**Judge thứ hai khác họ** (`python rejudge_y2.py` -> `results/judge2_mistral/judge2.md`): chấm lại đúng 80 câu
+trả lời Y2 có nhãn người bằng `mistral:7b-instruct-v0.3-q4_K_M` (cùng prompt, cùng câu trả lời, 1 lượt). Hai judge
+đồng thuận với nhau về độ đúng (κ 0,82) và đoạn hữu ích (κ 0,45), nhưng mỗi judge chỉ κ 0,14–0,23 với người: dễ dãi
+khi chấm độ đúng là chung cho judge 7–8B. Khắt khe khi kiểm tra claim là của riêng Llama (gắn hallucination 47% câu
+trả lời, Mistral 22%, người 18%). Cả ba nguồn nhãn đều cho GraphRAG retrieval precision thấp hơn Vector RAG.
 
 **Chấm tay mở rộng** (`python human_audit.py --make` / `--score`): 100 câu trả lời của ý 1 (40 single-hop RAG thuần: 20
 câu judge gắn hallucination + 20 câu không; 10 multi-hop), ý 3 (25) và ý 4 (25), chấm từng claim (không có trong
