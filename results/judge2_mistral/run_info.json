@@ -1,0 +1,109 @@
+{
+  "judge": "mistral:7b-instruct-v0.3-q4_K_M",
+  "source_answers": "results/kg30",
+  "pairs": 2,
+  "runs": [
+    {
+      "environment": {
+        "python": "3.14.6",
+        "packages": {
+          "langchain": "1.4.3",
+          "langchain-core": "1.6.6",
+          "langgraph": "1.2.12",
+          "langchain-ollama": "1.1.0",
+          "langchain-chroma": "1.1.0",
+          "langchain-text-splitters": "1.1.2",
+          "chromadb": "1.5.9",
+          "ollama": "0.6.3",
+          "pymupdf": "1.28.2"
+        },
+        "ollama_server": "0.40.4",
+        "models": {
+          "llm": {
+            "name": "qwen2.5:7b",
+            "digest": "845dbda0ea48",
+            "quantization": "Q4_K_M"
+          },
+          "judge": {
+            "name": "mistral:7b-instruct-v0.3-q4_K_M",
+            "digest": "6577803aa9a0",
+            "quantization": "Q4_K_M"
+          },
+          "embedding": {
+            "name": "nomic-embed-text",
+            "digest": "0a109f422b47",
+            "quantization": "F16"
+          }
+        }
+      }
+    },
+    {
+      "environment": {
+        "python": "3.14.6",
+        "packages": {
+          "langchain": "1.4.3",
+          "langchain-core": "1.6.6",
+          "langgraph": "1.2.12",
+          "langchain-ollama": "1.1.0",
+          "langchain-chroma": "1.1.0",
+          "langchain-text-splitters": "1.1.2",
+          "chromadb": "1.5.9",
+          "ollama": "0.6.3",
+          "pymupdf": "1.28.2"
+        },
+        "ollama_server": "0.40.4",
+        "models": {
+          "llm": {
+            "name": "qwen2.5:7b",
+            "digest": "845dbda0ea48",
+            "quantization": "Q4_K_M"
+          },
+          "judge": {
+            "name": "mistral:7b-instruct-v0.3-q4_K_M",
+            "digest": "6577803aa9a0",
+            "quantization": "Q4_K_M"
+          },
+          "embedding": {
+            "name": "nomic-embed-text",
+            "digest": "0a109f422b47",
+            "quantization": "F16"
+          }
+        }
+      }
+    },
+    {
+      "environment": {
+        "python": "3.14.6",
+        "packages": {
+          "langchain": "1.4.3",
+          "langchain-core": "1.6.6",
+          "langgraph": "1.2.12",
+          "langchain-ollama": "1.1.0",
+          "langchain-chroma": "1.1.0",
+          "langchain-text-splitters": "1.1.2",
+          "chromadb": "1.5.9",
+          "ollama": "0.6.3",
+          "pymupdf": "1.28.2"
+        },
+        "ollama_server": "0.40.4",
+        "models": {
+          "llm": {
+            "name": "qwen2.5:7b",
+            "digest": "845dbda0ea48",
+            "quantization": "Q4_K_M"
+          },
+          "judge": {
+            "name": "mistral:7b-instruct-v0.3-q4_K_M",
+            "digest": "6577803aa9a0",
+            "quantization": "Q4_K_M"
+          },
+          "embedding": {
+            "name": "nomic-embed-text",
+            "digest": "0a109f422b47",
+            "quantization": "F16"
+          }
+        }
+      }
+    }
+  ]
+}

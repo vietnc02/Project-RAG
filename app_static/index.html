@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hỏi đáp bài báo</title>
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --ink: #1b1b1a; --ink2: #55544f; --muted: #8a8983;
+  --line: #e2e1da; --accent: #2a78d6; --accent-ink: #ffffff; --ok: #1d7f4e; --ok-bg: #e6f4ec;
+  --warn: #9a5b00; --warn-bg: #fbf0dc; --code: #f1f0ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --surface: #1f1f1d; --ink: #ecebe6; --ink2: #b9b8b1; --muted: #8a8983;
+    --line: #34332f; --accent: #5a9cf0; --accent-ink: #0b0b0b; --ok: #6fd3a0; --ok-bg: #173226;
+    --warn: #f0c26b; --warn-bg: #3a2d14; --code: #2a2a27;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+header h1 { font-size: 22px; margin: 0 0 4px; }
+header p { margin: 0; color: var(--ink2); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-top: 16px; }
+textarea { width: 100%; min-height: 84px; resize: vertical; padding: 10px 12px; border: 1px solid var(--line);
+           border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+textarea:focus, input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 12px; }
+label { color: var(--ink2); font-size: 14px; }
+select, input[type=number], input[type=text] { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+           background: var(--surface); color: var(--ink); font: inherit; }
+input[type=number] { width: 80px; }
+button { border: 0; border-radius: 8px; padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer;
+         background: var(--accent); color: var(--accent-ink); }
+button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); font-weight: 500; padding: 6px 12px; }
+button:disabled { opacity: .55; cursor: wait; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.examples button { font-size: 13px; }
+.status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.status.ok { background: var(--ok-bg); color: var(--ok); }
+.status.ref { background: var(--warn-bg); color: var(--warn); }
+.answer { font-size: 16px; margin: 10px 0 6px; white-space: pre-wrap; }
+.meta { color: var(--muted); font-size: 13px; }
+.reason { color: var(--warn); font-size: 14px; margin-top: 4px; }
+.src { border-top: 1px solid var(--line); padding: 10px 0; }
+.src:first-child { border-top: 0; }
+.src h4 { margin: 0; font-size: 14px; }
+.src .s-meta { color: var(--muted); font-size: 13px; }
+.src details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin-top: 4px; }
+.src pre { white-space: pre-wrap; background: var(--code); padding: 10px; border-radius: 6px; font-size: 13px;
+           max-height: 280px; overflow: auto; }
+.src a { color: var(--accent); }
+.fb { display: grid; gap: 10px; }
+.stars button { background: transparent; color: var(--muted); font-size: 22px; padding: 0 2px; }
+.stars button.on { color: #e2a21b; }
+.radio { display: flex; gap: 14px; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+.err { color: #c0392b; }
+.hidden { display: none; }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent);
+           border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Hỏi đáp trên kho bài báo khoa học</h1>
+    <p id="sub">Chạy hoàn toàn trên máy này: tài liệu và câu hỏi không được gửi ra ngoài.</p>
+  </header>
+
+  <section class="card" aria-label="Đặt câu hỏi">
+    <label for="q">Câu hỏi <span class="muted">(nên viết bằng tiếng Anh, theo ngôn ngữ của tài liệu)</span></label>
+    <textarea id="q" placeholder="Ví dụ: What is a network tarpit?"></textarea>
+    <div class="examples" id="examples"></div>
+    <div class="row">
+      <label>Số đoạn truy xuất
+        <select id="topk"><option>4</option><option>6</option><option>8</option></select></label>
+      <label>Ngưỡng từ chối τ <input type="number" id="tau" step="0.01" min="0" max="1"></label>
+      <label><input type="checkbox" id="compress"> Nén đoạn văn (~50% số câu)</label>
+      <button id="ask">Hỏi</button>
+    </div>
+    <p class="meta" id="cfg"></p>
+  </section>
+
+  <section class="card hidden" id="result" aria-live="polite">
+    <span class="status" id="badge"></span>
+    <div class="answer" id="answer"></div>
+    <div class="reason" id="reason"></div>
+    <div class="meta" id="rmeta"></div>
+  </section>
+
+  <section class="card hidden" id="sources">
+    <h3 style="margin:0 0 6px;font-size:16px">Đoạn văn nguồn</h3>
+    <div id="srclist"></div>
+  </section>
+
+  <section class="card hidden" id="feedback">
+    <h3 style="margin:0 0 6px;font-size:16px">Đánh giá câu trả lời</h3>
+    <div class="fb">
+      <div><span class="muted">Mức hữu ích:</span> <span class="stars" id="stars"></span></div>
+      <div class="radio"><span class="muted">Câu trả lời đúng?</span>
+        <label><input type="radio" name="correct" value="yes"> Đúng</label>
+        <label><input type="radio" name="correct" value="partial"> Đúng một phần</label>
+        <label><input type="radio" name="correct" value="no"> Sai</label>
+        <label><input type="radio" name="correct" value="unsure"> Không chắc</label></div>
+      <div class="radio"><span class="muted">Đoạn nguồn giúp kiểm tra câu trả lời?</span>
+        <label><input type="radio" name="srcuse" value="yes"> Có</label>
+        <label><input type="radio" name="srcuse" value="no"> Không</label></div>
+      <input type="text" id="comment" placeholder="Nhận xét (không bắt buộc)">
+      <div class="row" style="margin-top:0">
+        <input type="text" id="user" placeholder="Tên hoặc mã người dùng thử (không bắt buộc)" style="flex:1">
+        <button id="send" class="ghost">Gửi đánh giá</button>
+        <span id="fbmsg" class="muted"></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const EXAMPLES = [
+  "What is a network tarpit?",
+  "Which signature schemes did NIST select for post-quantum standardization?",
+  "What is the Harvest-Now, Decrypt-Later threat?",
+];
+let current = null, rating = 0;
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function pdfUrl(path, page) {
+  const p = String(path || "").split(/[\\/]/).map(encodeURIComponent).join("/");
+  return `/pdf/${p}#page=${page || 1}`;
+}
+
+async function loadConfig() {
+  try {
+    const c = await (await fetch("/api/config")).json();
+    $("tau").value = c.tau; $("topk").value = String(c.top_k); $("compress").checked = !!c.compress;
+    $("cfg").textContent = `Mô hình: ${c.model} · Embedding: ${c.embed} · ${c.n_chunks.toLocaleString("vi-VN")} đoạn văn trong chỉ mục`;
+  } catch { $("cfg").innerHTML = '<span class="err">Không đọc được cấu hình server.</span>'; }
+}
+
+function renderStars() {
+  $("stars").innerHTML = [1,2,3,4,5].map(i =>
+    `<button type="button" aria-label="${i} sao" class="${i <= rating ? "on" : ""}" data-v="${i}">★</button>`).join("");
+  $("stars").querySelectorAll("button").forEach(b => b.onclick = () => { rating = +b.dataset.v; renderStars(); });
+}
+
+async function ask() {
+  const question = $("q").value.trim();
+  if (!question) { $("q").focus(); return; }
+  $("ask").disabled = true;
+  $("ask").innerHTML = '<span class="spinner"></span>Đang trả lời…';
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ question, top_k: +$("topk").value, tau: +$("tau").value, compress: $("compress").checked }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.statusText);
+    current = d; show(d);
+  } catch (e) {
+    $("result").classList.remove("hidden");
+    $("badge").className = "status ref"; $("badge").textContent = "Lỗi";
+    $("answer").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    $("reason").textContent = "Kiểm tra Ollama đã chạy (ollama serve) và đủ mô hình.";
+    $("rmeta").textContent = "";
+    $("sources").classList.add("hidden"); $("feedback").classList.add("hidden");
+  } finally {
+    $("ask").disabled = false; $("ask").textContent = "Hỏi";
+  }
+}
+
+function show(d) {
+  $("result").classList.remove("hidden");
+  $("badge").className = "status " + (d.refused ? "ref" : "ok");
+  $("badge").textContent = d.refused ? "Không tìm thấy trong tài liệu" : "Đã trả lời";
+  $("answer").textContent = d.answer;
+  $("reason").textContent = d.reason || "";
+  const parts = [`${d.latency_s} giây`, `${d.llm_calls} lần gọi LLM`, `độ tương đồng cao nhất ${d.top1.toFixed(2)} (τ = ${d.tau})`];
+  if (d.context_tokens) parts.push(`${d.context_tokens} token đầu vào`);
+  if (d.compress) parts.push("đã nén đoạn văn");
+  $("rmeta").textContent = parts.join(" · ");
+  $("sources").classList.remove("hidden");
+  $("srclist").innerHTML = d.sources.map((s, i) => `
+    <div class="src">
+      <h4>[${i + 1}] ${esc(s.source)}</h4>
+      <div class="s-meta">Trang ${s.page} · ${esc(s.topic)} · độ tương đồng ${s.score.toFixed(2)} ·
+        <a href="${pdfUrl(s.path, s.page)}" target="_blank" rel="noopener">mở PDF đúng trang</a></div>
+      <details><summary>Xem đoạn văn${s.text_compressed ? " (bản đưa vào mô hình đã nén)" : ""}</summary>
+        <pre>${esc(s.text_compressed || s.text)}</pre></details>
+    </div>`).join("");
+  $("feedback").classList.remove("hidden");
+  rating = 0; renderStars();
+  document.querySelectorAll('input[name=correct], input[name=srcuse]').forEach(x => x.checked = false);
+  $("comment").value = ""; $("fbmsg").textContent = "";
+}
+
+async function sendFeedback() {
+  if (!current) return;
+  const val = (n) => (document.querySelector(`input[name=${n}]:checked`) || {}).value || null;
+  const body = { id: current.id, rating: rating || null, correct: val("correct"), sources_useful: val("srcuse"),
+                 comment: $("comment").value.trim() || null, user: $("user").value.trim() || null };
+  if (!body.rating && !body.correct) { $("fbmsg").textContent = "Chọn số sao hoặc độ đúng trước khi gửi."; return; }
+  const r = await fetch("/api/feedback", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body) });
+  $("fbmsg").textContent = r.ok ? "Đã lưu đánh giá, cảm ơn bạn." : "Không lưu được đánh giá.";
+}
+
+EXAMPLES.forEach(t => {
+  const b = document.createElement("button"); b.className = "ghost"; b.type = "button"; b.textContent = t;
+  b.onclick = () => { $("q").value = t; ask(); }; $("examples").appendChild(b);
+});
+$("ask").onclick = ask;
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
+$("send").onclick = sendFeedback;
+try { $("user").value = localStorage.getItem("rag-user") || ""; } catch {}
+$("user").addEventListener("change", () => { try { localStorage.setItem("rag-user", $("user").value); } catch {} });
+loadConfig(); renderStars();
+</script>
+</body>
+</html>

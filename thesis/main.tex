@@ -1,0 +1,120 @@
+% =====================================================================
+%  ĐỒ ÁN TỐT NGHIỆP - TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG (SOICT)
+%  Biên dịch bằng pdfLaTeX (Menu > Compiler > pdfLaTeX), BibTeX.
+%  Các chỗ in màu đỏ (\dien{...}) là thông tin sinh viên cần tự điền.
+% =====================================================================
+\documentclass[a4paper,oneside]{report}
+
+% ---------- Tiếng Việt, phông chữ ----------
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{mathptmx}                 % Times
+\usepackage[fontsize=13pt]{scrextend} % cỡ chữ 13
+\usepackage{setspace}
+\setstretch{1.2}
+
+% ---------- Trang ----------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2cm]{geometry}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{4pt}
+
+% ---------- Gói khác ----------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{hinh/}}
+\usepackage{booktabs,tabularx,multirow,array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.2cm}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+% cho phép ngắt dòng (gạch nối) trong \texttt, nhẹ hơn gói hyphenat
+\DeclareRobustCommand{\texttt}[1]{{\ttfamily\hyphenchar\font=45\relax #1}}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\emergencystretch}{3em}     % tránh chữ tràn lề
+
+\newcommand{\dien}[1]{\textcolor{red}{#1}}  % chỗ cần sinh viên điền
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% ---------- Tiêu đề chương / mục ----------
+\titleformat{\chapter}[block]{\centering\bfseries\fontsize{15}{18}\selectfont}{CHƯƠNG \thechapter.}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\bfseries\fontsize{14}{17}\selectfont}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\bfseries\fontsize{13}{16}\selectfont}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\bfseries\itshape}{\thesubsubsection}{0.6em}{}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Mục lục, danh mục ----------
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{MỤC LỤC}%
+  \renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}%
+  \renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}%
+  \renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}%
+  \renewcommand{\appendixname}{PHỤ LỤC}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}}
+\renewcommand{\cftchappresnum}{CHƯƠNG }
+\renewcommand{\cftchapaftersnum}{.}
+\setlength{\cftchapnumwidth}{6.2em}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigpresnum}{Hình }
+\renewcommand{\cfttabpresnum}{Bảng }
+\setlength{\cftfignumwidth}{5em}
+\setlength{\cfttabnumwidth}{5em}
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\fontsize{15}{18}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\fontsize{15}{18}\selectfont}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{15}{18}\selectfont}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% Chương không đánh số (lời cảm ơn, tóm tắt, ...) nhưng có trong mục lục
+\newcommand{\chuongkhongso}[1]{%
+  \chapter*{\centering #1}\addcontentsline{toc}{chapter}{#1}}
+
+\begin{document}
+
+\input{bia}
+
+\pagenumbering{roman}
+\input{dau_quyen}
+
+\tableofcontents
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC HÌNH VẼ}
+\listoffigures
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+\listoftables
+\clearpage
+\input{thuat_ngu}
+
+\clearpage
+\pagenumbering{arabic}
+\input{chuong1}
+\input{chuong2}
+\input{chuong3}
+\input{chuong4}
+\input{chuong5}
+\input{chuong6}
+
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\bibliographystyle{IEEEtran}
+\bibliography{tailieu}
+
+\appendix
+\input{phuluc}
+
+\end{document}

@@ -1,0 +1,232 @@
+{
+  "scores_graphrag.jsonl": {
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "n_ids": 152,
+    "agreement": {
+      "answer_correctness": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "answer_relevancy": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "context_ap": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 8.399713673150855e-18
+      },
+      "context_precision": {
+        "n": 150,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "context_recall": {
+        "n": 151,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 5.514352771317002e-18
+      },
+      "faithfulness": {
+        "n": 121,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 6.881547673296425e-18
+      },
+      "faithfulness_text": {
+        "n": 121,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 5.50523813863714e-18
+      },
+      "gold_chunk_recall": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "hallucination": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "hallucination_text": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "kg_relation_precision": {
+        "n": 146,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 2.8516002344824225e-19
+      },
+      "n_chunks": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "n_claims": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "n_judged": {
+        "n": 121,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "n_unsupported": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "refusal": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "retrieval_hit": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "source_precision": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      }
+    }
+  },
+  "scores_vector_rag.jsonl": {
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "n_ids": 152,
+    "agreement": {
+      "answer_correctness": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "answer_relevancy": {
+        "n": 152,
+        "all_equal": 0.993421052631579,
+        "mean_abs_diff": 9.710833014775488e-05,
+        "mean_sd": 6.866595875717953e-05
+      },
+      "context_ap": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 1.241696803857083e-17
+      },
+      "context_precision": {
+        "n": 149,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "context_recall": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 4.747664250041788e-18
+      },
+      "faithfulness": {
+        "n": 131,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 5.508740198521769e-18
+      },
+      "faithfulness_text": {
+        "n": 131,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 5.508740198521769e-18
+      },
+      "gold_chunk_recall": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "hallucination": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "hallucination_text": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "n_chunks": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "n_claims": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "n_judged": {
+        "n": 131,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "n_unsupported": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "refusal": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "retrieval_hit": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      },
+      "source_precision": {
+        "n": 152,
+        "all_equal": 1.0,
+        "mean_abs_diff": 0.0,
+        "mean_sd": 0.0
+      }
+    }
+  }
+}

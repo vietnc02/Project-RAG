@@ -1,0 +1,239 @@
+{
+  "n_answers": 80,
+  "n_questions": 40,
+  "by_type": {
+    "multihop": 20,
+    "single": 20
+  },
+  "agreement": {
+    "Passage hữu ích (retrieval precision)": {
+      "n_labels": 311,
+      "n_answers": 78,
+      "human_pos": 0.463,
+      "judge_pos": 0.559,
+      "agreement": 0.64,
+      "agreement_ci95": [
+        0.581,
+        0.702
+      ],
+      "kappa": 0.286,
+      "kappa_ci95": [
+        0.171,
+        0.403
+      ]
+    },
+    "Câu trả lời đúng (answer correctness)": {
+      "n_labels": 80,
+      "n_answers": 80,
+      "human_pos": 0.512,
+      "judge_pos": 0.825,
+      "agreement": 0.637,
+      "agreement_ci95": [
+        0.525,
+        0.738
+      ],
+      "kappa": 0.263,
+      "kappa_ci95": [
+        0.1,
+        0.426
+      ]
+    },
+    "Có ý không được hỗ trợ (hallucination)": {
+      "n_labels": 72,
+      "n_answers": 72,
+      "human_pos": 0.167,
+      "judge_pos": 0.472,
+      "agreement": 0.667,
+      "agreement_ci95": [
+        0.556,
+        0.764
+      ],
+      "kappa": 0.308,
+      "kappa_ci95": [
+        0.135,
+        0.479
+      ]
+    }
+  },
+  "faithfulness": {
+    "n": 72,
+    "mae": 0.097,
+    "pearson": 0.425,
+    "mean_human": 0.944,
+    "mean_judge": 0.878
+  },
+  "breakdown": {
+    "direction": {
+      "useful": {
+        "judge1_human0": 71,
+        "judge0_human1": 41
+      },
+      "correct": {
+        "judge1_human0": 27,
+        "judge0_human1": 2
+      },
+      "hallucination": {
+        "judge1_human0": 23,
+        "judge0_human1": 1
+      }
+    },
+    "correct_by_type": {
+      "multihop": {
+        "human": 0.275,
+        "judge": 0.875,
+        "judge1_human0": 24
+      },
+      "single": {
+        "human": 0.75,
+        "judge": 0.775,
+        "judge1_human0": 3
+      }
+    },
+    "useful_by_system": {
+      "graphrag": {
+        "human": 0.4,
+        "judge": 0.506
+      },
+      "vector_rag": {
+        "human": 0.506,
+        "judge": 0.613
+      }
+    },
+    "useful_by_index": {
+      "1": {
+        "human": 0.65,
+        "judge": 0.628
+      },
+      "2": {
+        "human": 0.412,
+        "judge": 0.506
+      },
+      "3": {
+        "human": 0.35,
+        "judge": 0.538
+      },
+      "4": {
+        "human": 0.4,
+        "judge": 0.564
+      }
+    },
+    "faithfulness_by_system": {
+      "graphrag": {
+        "human": 0.93,
+        "judge": 0.842,
+        "judge1_human0": 15
+      },
+      "vector_rag": {
+        "human": 0.96,
+        "judge": 0.916,
+        "judge1_human0": 8
+      }
+    }
+  },
+  "paired": [
+    {
+      "metric": "context_precision",
+      "who": "human",
+      "n_pairs": 40,
+      "graphrag": 0.4,
+      "vector_rag": 0.506,
+      "diff": -0.106,
+      "ci95": [
+        -0.169,
+        -0.044
+      ],
+      "significant": true
+    },
+    {
+      "metric": "context_precision",
+      "who": "judge",
+      "n_pairs": 38,
+      "graphrag": 0.507,
+      "vector_rag": 0.614,
+      "diff": -0.107,
+      "ci95": [
+        -0.197,
+        -0.013
+      ],
+      "significant": true
+    },
+    {
+      "metric": "faithfulness",
+      "who": "human",
+      "n_pairs": 33,
+      "graphrag": 0.934,
+      "vector_rag": 0.957,
+      "diff": -0.023,
+      "ci95": [
+        -0.095,
+        0.038
+      ],
+      "significant": false
+    },
+    {
+      "metric": "faithfulness",
+      "who": "judge",
+      "n_pairs": 33,
+      "graphrag": 0.847,
+      "vector_rag": 0.911,
+      "diff": -0.064,
+      "ci95": [
+        -0.123,
+        -0.003
+      ],
+      "significant": true
+    },
+    {
+      "metric": "hallucination",
+      "who": "human",
+      "n_pairs": 40,
+      "graphrag": 0.175,
+      "vector_rag": 0.125,
+      "diff": 0.05,
+      "ci95": [
+        -0.1,
+        0.2
+      ],
+      "significant": false
+    },
+    {
+      "metric": "hallucination",
+      "who": "judge",
+      "n_pairs": 40,
+      "graphrag": 0.525,
+      "vector_rag": 0.325,
+      "diff": 0.2,
+      "ci95": [
+        0.025,
+        0.375
+      ],
+      "significant": true
+    },
+    {
+      "metric": "correct",
+      "who": "human",
+      "n_pairs": 40,
+      "graphrag": 0.4,
+      "vector_rag": 0.625,
+      "diff": -0.225,
+      "ci95": [
+        -0.4,
+        -0.075
+      ],
+      "significant": true
+    },
+    {
+      "metric": "correct",
+      "who": "judge",
+      "n_pairs": 40,
+      "graphrag": 0.85,
+      "vector_rag": 0.8,
+      "diff": 0.05,
+      "ci95": [
+        -0.075,
+        0.2
+      ],
+      "significant": false
+    }
+  ]
+}

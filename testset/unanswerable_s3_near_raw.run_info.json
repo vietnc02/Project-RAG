@@ -1,9 +1,11 @@
 {
-  "target": 1,
-  "generated": 1,
-  "attempts_this_run": 1,
+  "target": 35,
+  "generated": 35,
+  "attempts_this_run": 64,
   "outcomes": {
-    "accepted": 1
+    "accepted": 34,
+    "retrieved_evidence_or_unknown_verdict": 24,
+    "invalid": 6
   },
   "seed": 42,
   "cosine_cap": 0.74,

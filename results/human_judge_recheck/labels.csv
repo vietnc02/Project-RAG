@@ -1,0 +1,51 @@
+﻿code,kind,index,human,note,id,type,system,old,judge
+R01,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g016,multihop,graphrag,0,0.0
+R01,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g016,multihop,graphrag,0,0.0
+R01,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,g016,multihop,graphrag,0,1.0
+R01,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g016,multihop,graphrag,0,0.0
+R01,correct,0,0,"Sai ví dụ mạng liên đô thị so với Ground Truth (DARPA, Trieste, Tokyo).",g016,multihop,graphrag,0,1.0
+R02,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g011,multihop,graphrag,0,1.0
+R02,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,g011,multihop,graphrag,0,0.0
+R02,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,g011,multihop,graphrag,0,1.0
+R02,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g011,multihop,graphrag,0,0.0
+R02,correct,0,0,Thiếu đặc điểm khai thác kênh công suất và triển khai từng được cho là kháng tấn công.,g011,multihop,graphrag,0,1.0
+R03,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g037,multihop,graphrag,0,0.0
+R03,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,g037,multihop,graphrag,0,0.0
+R03,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g037,multihop,graphrag,0,0.0
+R03,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,g037,multihop,graphrag,0,0.0
+R03,correct,0,0,"Không giải thích WOTS+, FORS và Hypertree tạo chữ ký phi trạng thái.",g037,multihop,graphrag,1,1.0
+R04,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,s006,single,vector_rag,1,1.0
+R04,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,s006,single,vector_rag,0,0.0
+R04,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,s006,single,vector_rag,0,0.0
+R04,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,s006,single,vector_rag,0,0.0
+R04,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,s006,single,vector_rag,1,1.0
+R05,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,s006,single,graphrag,0,1.0
+R05,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,s006,single,graphrag,0,0.0
+R05,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,s006,single,graphrag,0,1.0
+R05,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,s006,single,graphrag,0,1.0
+R05,correct,0,0,Không mô tả công khai so sánh mẫu bit ngẫu nhiên để phát hiện nghe lén.,s006,single,graphrag,0,0.0
+R06,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q007,single,vector_rag,1,0.0
+R06,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q007,single,vector_rag,0,0.0
+R06,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,q007,single,vector_rag,0,0.0
+R06,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,q007,single,vector_rag,1,1.0
+R06,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q007,single,vector_rag,0,1.0
+R07,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g016,multihop,vector_rag,1,0.0
+R07,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,g016,multihop,vector_rag,0,0.0
+R07,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,g016,multihop,vector_rag,0,1.0
+R07,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g016,multihop,vector_rag,0,0.0
+R07,correct,0,0,Câu trả lời từ chối.,g016,multihop,vector_rag,0,0.0
+R08,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,s001,single,vector_rag,1,1.0
+R08,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,s001,single,vector_rag,0,0.0
+R08,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,s001,single,vector_rag,0,0.0
+R08,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,s001,single,vector_rag,0,0.0
+R08,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,s001,single,vector_rag,1,1.0
+R09,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q092,single,vector_rag,1,1.0
+R09,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,q092,single,vector_rag,0,
+R09,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q092,single,vector_rag,0,0.0
+R09,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q092,single,vector_rag,0,0.0
+R09,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q092,single,vector_rag,1,1.0
+R10,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,m003,multihop,graphrag,0,0.0
+R10,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m003,multihop,graphrag,0,1.0
+R10,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m003,multihop,graphrag,0,1.0
+R10,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,m003,multihop,graphrag,0,1.0
+R10,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,m003,multihop,graphrag,0,1.0

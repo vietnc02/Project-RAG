@@ -1,13 +1,8 @@
 {
-  "target": 2,
-  "generated": 1,
-  "attempts_this_run": 30,
-  "outcomes": {
-    "invalid": 6,
-    "cosine_above_cap": 19,
-    "accepted": 1,
-    "evidence_or_multihop_check_failed": 4
-  },
+  "target": 60,
+  "generated": 12,
+  "attempts_this_run": 0,
+  "outcomes": {},
   "seed": 42,
   "cosine_cap": 0.74,
   "environment": {

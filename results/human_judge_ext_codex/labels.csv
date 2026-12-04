@@ -1,0 +1,414 @@
+﻿code,kind,index,human,note,id,type,system,judge
+E01,useful,0,1,AI: Nêu trực tiếp Libsodium 1.0.x chưa hỗ trợ các thuật toán PQC finalist.,q005,single,vector_rag,1.0
+E01,useful,1,1,"AI: Nêu trực tiếp cùng kết luận, dù bị chen chú thích OpenSSL.",q005,single,vector_rag,0.0
+E01,useful,2,1,AI: Libsodium chưa sẵn sàng cho PQC và cần công cụ ngoài; hỗ trợ một phần kết luận chưa tích hợp PQC.,q005,single,vector_rag,1.0
+E01,useful,3,0,"AI: Chỉ nói về OpenSSL/OQS, không xác định hỗ trợ của Libsodium.",q005,single,vector_rag,1.0
+E01,claim,0,1,AI: Đ1–Đ2 nêu trực tiếp.,q005,single,vector_rag,
+E01,claim,1,1,AI: Đ1–Đ2 nêu cả phiên bản 1.0.x.,q005,single,vector_rag,
+E01,correct,0,1,AI: Nêu đủ kết luận và phạm vi phiên bản của ground truth.,q005,single,vector_rag,1.0
+E02,useful,0,1,AI: Có số liệu 245%–890% và nguyên nhân truyền chữ ký qua nhiều gói.,m064,multihop,vector_rag,1.0
+E02,useful,1,0,"AI: Chỉ nói chi phí tài nguyên chung của khóa lattice trong IoT; không nêu băng thông/phân mảnh của eMBB, ràng buộc 5G hay handover.",m064,multihop,vector_rag,1.0
+E02,useful,2,0,AI: Chỉ mô tả phân loại giải pháp bảo mật 5G-IoT.,m064,multihop,vector_rag,0.0
+E02,useful,3,0,"AI: Nêu thời gian ký SLH-DSA, không nêu ràng buộc dưới 10 ms hay cơ chế overhead trong ground truth.",m064,multihop,vector_rag,1.0
+E02,claim,0,0,AI: Context không nối kích thước PQC với network slices cụ thể.,m064,multihop,vector_rag,
+E02,claim,1,0,AI: Context không nói handover.,m064,multihop,vector_rag,
+E02,claim,2,1,AI: Đ2 nêu khóa lớn tạo điều kiện tiêu tốn tài nguyên; Đ1 nêu overhead chữ ký.,m064,multihop,vector_rag,
+E02,claim,3,1,AI: Đ1 nêu nhiều gói/overhead và Đ4 nêu thời gian xử lý chữ ký dài; hỗ trợ nhận định khái quát về độ trễ.,m064,multihop,vector_rag,
+E02,claim,4,1,AI: Đ1 nêu đúng khoảng phần trăm.,m064,multihop,vector_rag,
+E02,claim,5,1,AI: Đ1 nêu trực tiếp nguyên nhân.,m064,multihop,vector_rag,
+E02,correct,0,0,"AI: Đúng số liệu overhead nhưng lý do chỉ chung chung; thiếu băng thông/phân mảnh eMBB, giới hạn độ trễ và xác thực lại gây nghẽn báo hiệu khi handover.",m064,multihop,vector_rag,1.0
+E03,useful,0,1,"AI: Nêu đầy đủ DDKA-QKDN, năm 2022, cấp khóa theo yêu cầu và SDN.",q065,single,vector_rag,1.0
+E03,useful,1,0,"AI: Nói về SDQaaS/MTKA năm 2019, không phải DDKA-QKDN.",q065,single,vector_rag,0.0
+E03,useful,2,0,AI: Giới thiệu chung QKD và giới hạn tài nguyên.,q065,single,vector_rag,0.0
+E03,useful,3,0,"AI: Tổng kết khảo sát và lời cảm ơn, không có dữ kiện về DDKA.",q065,single,vector_rag,0.0
+E03,claim,0,1,AI: Đ1 nêu năm 2022.,q065,single,vector_rag,
+E03,claim,1,1,AI: Đ1 nêu DDKA cho QKDN.,q065,single,vector_rag,
+E03,claim,2,1,AI: Đ1 nêu sử dụng SDN.,q065,single,vector_rag,
+E03,claim,3,1,AI: Đ1 nêu cấp phát theo yêu cầu ứng dụng và triển khai bằng SDN.,q065,single,vector_rag,
+E03,correct,0,1,"AI: Đúng tên cơ chế, mục đích cấp phát theo yêu cầu và công nghệ SDN; không bắt buộc nhắc lại bối cảnh Q-IoT.",q065,single,vector_rag,1.0
+E04,useful,0,0,"AI: Chỉ nêu ba cơ chế và thiết lập khóa chung, không cho phép suy ra thành phần đầu vào hay KDF của K.",q049,single,graphrag,0.0
+E04,useful,1,0,AI: Chỉ nêu chuẩn hóa PQC/Kyber.,q049,single,graphrag,0.0
+E04,useful,2,0,AI: Chỉ nêu chuẩn hóa và các tấn công vật lý.,q049,single,graphrag,1.0
+E04,useful,3,0,AI: Chỉ nêu tăng tốc NTT và phần cứng.,q049,single,graphrag,1.0
+E04,claim,0,1,"AI: Đ1 gắn encapsulation với cơ chế thiết lập K; KG mô tả encapsulation khóa. Hỗ trợ ở mức khái quát, không có công thức.",q049,single,graphrag,
+E04,claim,1,1,AI: KG ghi trực tiếp shared key được re-encapsulated.,q049,single,graphrag,
+E04,claim,2,1,AI: KG ghi trực tiếp shared key được lấy ra trong decapsulation.,q049,single,graphrag,
+E04,claim,3,1,"AI: Ghép mô tả re-encapsulated trong KG với Đ1 về Alice/Bob, khóa đối xứng và giao tiếp hai chiều; cần rà soát vì KG không mô tả rõ luồng dẫn xuất.",q049,single,graphrag,
+E04,correct,0,0,"AI: Không trả lời K được dẫn xuất từ dữ liệu thông điệp/hash khóa công khai, hash đầu ra CPAPKE.Enc và KDF; chỉ mô tả vòng đời khóa.",q049,single,graphrag,0.0
+E05,useful,0,1,AI: Xác nhận chuẩn PQC NIST đã có và triển khai tham chiếu tồn tại.,m027,multihop,graphrag,0.0
+E05,useful,1,0,"AI: Chỉ nói chính sách chuyển đổi/crypto-agility, không nêu mốc CRQC hay thuật toán đã chuẩn hóa.",m027,multihop,graphrag,1.0
+E05,useful,2,1,AI: Nêu PQC đã được NIST chuẩn hóa để đáp ứng nguy cơ CRQC.,m027,multihop,graphrag,1.0
+E05,useful,3,1,AI: Nêu CRQC phá RSA/ECC và NIST chuẩn hóa Kyber cùng chữ ký số.,m027,multihop,graphrag,1.0
+E05,claim,0,0,"AI: KG nói khó có trước thập niên 2030/khoảng 2035; đây là cận sớm, không khẳng định sẽ có vào/by thập niên 2030.",m027,multihop,graphrag,
+E05,claim,1,1,"AI: Đ1, Đ3–Đ4 xác nhận chuẩn hóa.",m027,multihop,graphrag,
+E05,claim,2,1,AI: Đ4 nêu trực tiếp Kyber trong bộ thuật toán chuẩn hóa.,m027,multihop,graphrag,
+E05,claim,3,1,AI: Đ4 xác định Kyber là lattice-based key encapsulation.,m027,multihop,graphrag,
+E05,claim,4,0,"AI: Đ4 nói phá RSA nói chung; 2048-bit trong KG/Đ1 chỉ là ví dụ chuyển đổi khóa, không phải năng lực CRQC cụ thể.",m027,multihop,graphrag,
+E05,claim,5,0,AI: Đ4 hỗ trợ động cơ chống CRQC nhưng không hỗ trợ đầy đủ mệnh đề định lượng RSA-2048.,m027,multihop,graphrag,
+E05,correct,0,0,"AI: Chỉ kể Kyber, bỏ nhóm chữ ký số; mốc by the 2030s cũng không giữ sắc thái ước tính trong thập kỷ tới/có thể sớm hơn.",m027,multihop,graphrag,1.0
+E06,useful,0,1,"AI: Nêu trực tiếp photonic QGAN, Ascella, linear optics, Fock space và ảnh chữ số.",q006,single,vector_rag,1.0
+E06,useful,1,0,"AI: Nói về Quantum Circuit Born Machines nói chung, không xác định mô hình photonic cần hỏi.",q006,single,vector_rag,0.0
+E06,useful,2,0,"AI: Nói về hybrid/style-based QGAN, không phải mô hình photonic cần hỏi.",q006,single,vector_rag,1.0
+E06,useful,3,1,AI: Phần đầu mô tả Fock space là phương án thay cho qubit encoding trên photonic hardware; hỗ trợ một phần ground truth.,q006,single,vector_rag,1.0
+E06,claim,0,1,AI: Đ1 nêu photonic QGAN.,q006,single,vector_rag,
+E06,claim,1,1,AI: Đ1 nêu sinh dữ liệu ảnh cổ điển.,q006,single,vector_rag,
+E06,claim,2,1,AI: Đ1 nêu linear optical circuits.,q006,single,vector_rag,
+E06,claim,3,1,AI: Đ1 và Đ4 nêu Fock-space encoding.,q006,single,vector_rag,
+E06,claim,4,1,AI: Đ1 nêu photonic processor.,q006,single,vector_rag,
+E06,claim,5,1,AI: Đ1 nêu Quandela’s Ascella.,q006,single,vector_rag,
+E06,correct,0,1,"AI: Xác định đúng loại QGAN, cơ chế mã hóa và bộ xử lý; việc không kể chi tiết huấn luyện không làm thiếu ý chính của câu hỏi.",q006,single,vector_rag,1.0
+E07,useful,0,1,"AI: Nêu trao đổi khóa QKD an toàn trước chặn thu, hỗ trợ phần bảo mật khóa.",g034,multihop,graphrag,0.0
+E07,useful,1,1,AI: Nêu bảo đảm bảo mật dựa trên cơ học lượng tử.,g034,multihop,graphrag,0.0
+E07,useful,2,1,AI: Nêu đối chiếu cơ sở bảo mật và hai nhóm CV/DV.,g034,multihop,graphrag,1.0
+E07,useful,3,0,"AI: Chỉ liệt kê các công trình triển khai QKD, không có dữ kiện cụ thể trong ground truth.",g034,multihop,graphrag,0.0
+E07,claim,0,1,AI: Đ2–Đ3 nêu nguyên lý cơ học lượng tử.,g034,multihop,graphrag,
+E07,claim,1,1,AI: Đ3 nêu độ phức tạp tính toán.,g034,multihop,graphrag,
+E07,claim,2,1,AI: Đ3 nêu hai nhóm chính.,g034,multihop,graphrag,
+E07,claim,3,1,AI: Đ3 nêu CV và DV.,g034,multihop,graphrag,
+E07,claim,4,1,"AI: KG nêu nguyên văn QKD eliminates the need for cryptographic keys. Chấm 1 vì có nguồn hỗ trợ trong context, nhưng KG mâu thuẫn Đ1–Đ3 về trao đổi/sinh khóa; cần người rà soát.",g034,multihop,graphrag,
+E07,claim,5,1,AI: Đ3 nêu quantum states và QKD để trao đổi khóa an toàn.,g034,multihop,graphrag,
+E07,correct,0,0,AI: Sai khi nói QKD loại bỏ khóa mật mã; bỏ yêu cầu phần cứng chuyên dụng. Claim có thể được KG hỗ trợ nhưng câu trả lời vẫn sai ground truth.,g034,multihop,graphrag,1.0
+E08,useful,0,0,"AI: Nói về OpenSSL/OQS, không về Libsodium.",q005,single,graphrag,0.0
+E08,useful,1,1,AI: Nêu trực tiếp Libsodium 1.0.x chưa hỗ trợ PQC finalist.,q005,single,graphrag,1.0
+E08,useful,2,1,AI: Nêu Libsodium chưa đủ cho quantum readiness và cần công cụ ngoài; hỗ trợ một phần.,q005,single,graphrag,0.0
+E08,useful,3,1,AI: Nêu trực tiếp libsodium has yet to embrace PQC.,q005,single,graphrag,0.0
+E08,claim,0,1,"AI: KG và Đ2, Đ4 hỗ trợ.",q005,single,graphrag,
+E08,claim,1,1,AI: Đ2 nêu cả phiên bản 1.0.x.,q005,single,graphrag,
+E08,correct,0,1,AI: Khớp đầy đủ kết luận của ground truth.,q005,single,graphrag,1.0
+E09,useful,0,1,"AI: Nêu dữ liệu y tế/chính phủ nhạy cảm, sống lâu và cơ chế thu thập trước giải mã sau.",m001,multihop,graphrag,1.0
+E09,useful,1,1,"AI: Nêu confidentiality horizons/lifetimes và rủi ro theo thời gian, hỗ trợ một phần ground truth.",m001,multihop,graphrag,0.0
+E09,useful,2,1,"AI: Nêu thu dữ liệu mã hóa hôm nay và giải mã về sau, nguy cơ với kho dữ liệu sống lâu.",m001,multihop,graphrag,1.0
+E09,useful,3,1,AI: Nêu thu thập dữ liệu mã hóa hiện tại và chờ CRQC trưởng thành.,m001,multihop,graphrag,1.0
+E09,claim,0,0,AI: Không có so sánh mức lo ngại của security professionals với cybercriminals.,m001,multihop,graphrag,
+E09,claim,1,0,AI: Context nêu rủi ro dài hạn nhưng không quy quan điểm này cho security professionals.,m001,multihop,graphrag,
+E09,claim,2,0,"AI: KG chỉ nói cybercriminals vì lợi nhuận, không nêu ưu tiên lợi nhuận tức thời hơn HNDL.",m001,multihop,graphrag,
+E09,claim,3,1,AI: Đ1 nêu long-lived sensitive data.,m001,multihop,graphrag,
+E09,claim,4,1,AI: Đ1–Đ4 và KG nêu tuổi thọ bảo mật dữ liệu.,m001,multihop,graphrag,
+E09,claim,5,1,AI: Đ1 và KG nêu healthcare records.,m001,multihop,graphrag,
+E09,claim,6,1,AI: Đ1 và KG nêu government classified data.,m001,multihop,graphrag,
+E09,correct,0,1,"AI: Nêu được hai ý chính được hỏi: khác biệt động cơ/thời gian và dữ liệu nhạy cảm sống lâu, kèm ví dụ đúng. Thiếu 56%, một số ví dụ và hoạt động nation-state là chi tiết bổ sung; đây là trường hợp nên rà soát nếu yêu cầu bao phủ mọi chi tiết.",m001,multihop,graphrag,1.0
+E10,useful,0,1,"AI: Nêu đầy đủ dự báo CRQC phá RSA-2048 trong thập kỷ tới, có thể sớm hơn.",m027,multihop,vector_rag,1.0
+E10,useful,1,1,AI: Nêu mốc dự báo và NIST mất tám năm rồi phát hành chuẩn 8/2024.,m027,multihop,vector_rag,1.0
+E10,useful,2,1,AI: Nêu NIST phát hành chuẩn và mốc thập niên 2030 dựa trên dự báo máy tính lượng tử thực dụng.,m027,multihop,vector_rag,1.0
+E10,useful,3,1,"AI: Nêu quá trình chuẩn hóa NIST nhằm đáp ứng nguy cơ lượng tử; hỗ trợ một phần, dù không xác nhận hoàn tất.",m027,multihop,vector_rag,1.0
+E10,claim,0,1,AI: Đ1 nêu trực tiếp.,m027,multihop,vector_rag,
+E10,claim,1,1,AI: Đ1 nêu R&D có thể rút ngắn thời gian.,m027,multihop,vector_rag,
+E10,claim,2,1,AI: Đ2 nêu tháng 8/2024.,m027,multihop,vector_rag,
+E10,claim,3,1,AI: Đ2 kết hợp Đ4 về chương trình NIST PQC từ 2016.,m027,multihop,vector_rag,
+E10,correct,0,0,"AI: Trả lời đúng mốc thời gian nhưng không nêu thuật toán/nhóm thuật toán nào (Kyber và chữ ký số), bỏ hẳn vế thứ hai của câu hỏi.",m027,multihop,vector_rag,0.0
+E11,useful,0,1,AI: Nêu khôi phục khóa và khai thác torsion point images; thời gian dưới 10 phút khác con số trong ground truth nhưng phần lỗ hổng hữu ích.,q061,single,graphrag,0.0
+E11,useful,1,1,AI: Nêu key recovery nhờ khai thác auxiliary structure và kỹ thuật số học.,q061,single,graphrag,1.0
+E11,useful,2,0,"AI: Giới thiệu họ isogeny/SIKE, không nêu lỗ hổng hoặc cách tấn công.",q061,single,graphrag,0.0
+E11,useful,3,1,"AI: Giải thích việc công khai images of torsion basis points, là cấu trúc phụ bị khai thác.",q061,single,graphrag,0.0
+E11,claim,0,1,AI: KG và Đ1 xác nhận cuộc tấn công năm 2022.,q061,single,graphrag,
+E11,claim,1,1,AI: Đ1 nêu full key recovery.,q061,single,graphrag,
+E11,claim,2,1,AI: Đ1 và KG nêu Kani’s reducibility criterion.,q061,single,graphrag,
+E11,claim,3,1,AI: Đ1 nêu structural weaknesses.,q061,single,graphrag,
+E11,claim,4,1,AI: Đ1 nêu public exposure of torsion point images.,q061,single,graphrag,
+E11,claim,5,1,AI: Đ1 nêu starting curves with known endomorphism rings.,q061,single,graphrag,
+E11,correct,0,0,AI: Nêu đúng lỗ hổng/kỹ thuật nhưng thiếu kết quả thực thi chính trong ground truth: khôi phục khóa bằng tính toán cổ điển trên phần cứng thông thường trong khoảng một giờ.,q061,single,graphrag,0.0
+E12,useful,0,1,AI: Nêu HNDL là chiến thuật threat actors và nguy cơ cần xử lý trước Q-Day.,g030,multihop,graphrag,1.0
+E12,useful,1,0,"AI: Nêu có thể tăng tốc hoạt động và đầu tư R&D, không nêu hành vi HNDL hay cơ chế Time Paradox.",g030,multihop,graphrag,1.0
+E12,useful,2,0,AI: Chỉ giới thiệu phạm vi các phần bài viết.,g030,multihop,graphrag,0.0
+E12,useful,3,1,AI: Nêu dữ liệu dễ tổn thương khi Q-Day đến trước khi chuyển đổi hoàn tất; hỗ trợ một phần nguy cơ thời điểm.,g030,multihop,graphrag,1.0
+E12,claim,0,0,"AI: KG/Đ2 chỉ nói might accelerate, không xác định đó là hành vi primary trước Q-Day.",g030,multihop,graphrag,
+E12,claim,1,0,AI: Context không định nghĩa Cryptographic Time Paradox theo cách này.,g030,multihop,graphrag,
+E12,claim,2,1,AI: KG nêu trực tiếp HNDL trong giai đoạn chuyển đổi.,g030,multihop,graphrag,
+E12,claim,3,0,AI: Không có đoạn nào khẳng định cùng sử dụng hệ thống cũ và mới; không suy từ kiến thức bên ngoài.,g030,multihop,graphrag,
+E12,correct,0,0,AI: Đánh tráo Time Paradox thành rủi ro trong giai đoạn chuyển đổi; thiếu việc toàn bộ bản mã đã thu thập có thể đọc được khi CRQC xuất hiện và giá trị dữ liệu kéo dài nhiều thập kỷ.,g030,multihop,graphrag,1.0
+E13,useful,0,1,AI: Nêu adversarial attacks với ứng dụng/chức năng lõi QML trong 6G.,g046,multihop,vector_rag,0.0
+E13,useful,1,1,AI: Nêu QML dễ bị đe dọa như hardware Trojan và khoảng trống nghiên cứu bảo mật 6G.,g046,multihop,vector_rag,1.0
+E13,useful,2,0,"AI: Chỉ giới thiệu các survey và security considerations chung, không nêu tăng trưởng từ 2010 hay nguy cơ cụ thể đối với QML.",g046,multihop,vector_rag,0.0
+E13,useful,3,1,AI: Nêu trực tiếp adversarial vulnerabilities và các tấn công QML trong 6G.,g046,multihop,vector_rag,1.0
+E13,correct,0,0,"AI: Refuse; theo rubric correct=0, không có claim để chấm.",g046,multihop,vector_rag,0.0
+E14,useful,0,0,"AI: Mô tả các nghiên cứu SCA khác, không nêu attack hai bước cần 15 traces hay chi phí shuffling.",g021,multihop,graphrag,0.0
+E14,useful,1,0,"AI: Chỉ mô tả thao tác hoán vị địa chỉ, không nêu kết quả cần hỏi.",g021,multihop,graphrag,0.0
+E14,useful,2,1,"AI: Nêu tăng area/ATP 8,7% và so sánh phần cứng được bảo vệ.",g021,multihop,graphrag,1.0
+E14,useful,3,1,"AI: Nêu giảm hiệu suất 8,7% và vượt các hiding schemes hiện tại.",g021,multihop,graphrag,1.0
+E14,correct,0,0,AI: Refuse; correct=0 mặc dù context có phần số liệu shuffling.,g021,multihop,graphrag,0.0
+E15,useful,0,0,"AI: Nêu FO transform/CPAPKE nhưng không nêu hash, đầu vào hay KDF dùng dẫn xuất K.",q049,single,vector_rag,0.0
+E15,useful,1,0,"AI: Chỉ nêu chuẩn hóa, kích thước và hiệu năng Kyber.",q049,single,vector_rag,0.0
+E15,useful,2,0,AI: Chỉ nêu chuẩn hóa và tấn công vật lý.,q049,single,vector_rag,0.0
+E15,useful,3,0,"AI: Chỉ giới thiệu KEM, module-LWE và mức bảo mật.",q049,single,vector_rag,0.0
+E15,correct,0,0,AI: Refuse; correct=0 theo quy định dù context không đủ trả lời công thức.,q049,single,vector_rag,0.0
+E16,useful,0,1,AI: Nêu lỗ hổng torsion point images và full key recovery; thời gian khác ground truth không loại bỏ các thông tin hữu ích còn lại.,q061,single,vector_rag,0.0
+E16,useful,1,1,"AI: Nêu trực tiếp lỗ hổng, khôi phục khóa cổ điển khoảng một giờ trên phần cứng thường.",q061,single,vector_rag,0.0
+E16,useful,2,1,"AI: Nêu tác giả, tháng 7/2022, torsion images, endomorphism ring và tái dựng secret isogeny.",q061,single,vector_rag,1.0
+E16,useful,3,1,"AI: Nêu khoảng một giờ, phần cứng thường và không cần tính toán lượng tử.",q061,single,vector_rag,1.0
+E16,claim,0,1,AI: Đ2–Đ3 nêu SIDH/SIKE và tháng 7/2022.,q061,single,vector_rag,
+E16,claim,1,1,AI: Đ1–Đ3 nêu torsion/auxiliary point images.,q061,single,vector_rag,
+E16,claim,2,1,AI: Đ1 và Đ3 nêu known endomorphism rings.,q061,single,vector_rag,
+E16,claim,3,1,AI: Đ3 nêu Castryck/Decru và Kani.,q061,single,vector_rag,
+E16,claim,4,1,AI: Đ3 nêu reconstruct the secret isogeny.,q061,single,vector_rag,
+E16,claim,5,1,"AI: Đ2 và Đ4 nêu trực tiếp một giờ/phần cứng thường; Đ1 báo dưới 10 phút, cần lưu ý khác biệt nguồn nhưng claim có bằng chứng trực tiếp.",q061,single,vector_rag,
+E16,correct,0,1,AI: Bao phủ lỗ hổng và cách khôi phục khóa cổ điển trong khoảng một giờ; thông tin thêm không mâu thuẫn ground truth.,q061,single,vector_rag,0.0
+E17,useful,0,1,"AI: Nêu trực tiếp mô hình Gaussian, likelihood, clustering và ứng dụng.",m037,multihop,vector_rag,1.0
+E17,useful,1,1,"AI: Nêu QBM dùng Hamiltonian để xác định hàm năng lượng, hỗ trợ một phần biểu diễn.",m037,multihop,vector_rag,0.0
+E17,useful,2,1,"AI: Nêu thermal/Gibbs state, Hamiltonian, transverse fields và phân phối khó cho mô hình cổ điển.",m037,multihop,vector_rag,1.0
+E17,useful,3,1,AI: Nêu model thermal-state distribution và khả năng bắt tương quan lượng tử.,m037,multihop,vector_rag,1.0
+E17,claim,0,1,AI: Đ1 nêu nguyên ý.,m037,multihop,vector_rag,
+E17,claim,1,1,AI: Đ3 nêu nguyên ý.,m037,multihop,vector_rag,
+E17,claim,2,1,"AI: Đ3 nêu superposition, entanglement và correlations intractable for classical models.",m037,multihop,vector_rag,
+E17,correct,0,1,AI: Nêu đúng khác biệt cốt lõi: likelihood của các Gaussian so với thermal state của Hamiltonian. Không cần liệt kê ứng dụng hoặc viết Hamiltonian đầy đủ.,m037,multihop,vector_rag,1.0
+E18,useful,0,1,AI: Nêu tăng độ chính xác đa thức theo đầu vào và giới hạn do vật liệu/kiến trúc.,g043,multihop,graphrag,1.0
+E18,useful,1,0,"AI: Chỉ định nghĩa speedup và cạnh tranh hiệu năng, không giải thích nguyên nhân lợi thế hay vai trò precision.",g043,multihop,graphrag,0.0
+E18,useful,2,1,AI: Nêu bài toán mô phỏng hệ tương quan mạnh khó cho máy cổ điển và lợi thế lượng tử.,g043,multihop,graphrag,1.0
+E18,useful,3,1,AI: Nêu mô phỏng động lực học lượng tử khó với máy cổ điển và có lợi thế với máy lượng tử.,g043,multihop,graphrag,1.0
+E18,claim,0,1,"AI: KG mô tả máy lượng tử thực hiện nhiều phép tính cùng lúc; đây là nhãn hỗ trợ văn bản, không xác nhận lời giải thích khoa học đầy đủ.",g043,multihop,graphrag,
+E18,claim,1,1,AI: KG nêu classical computer operates on classical bits.,g043,multihop,graphrag,
+E18,claim,2,1,AI: Đ1 nói precision đủ lớn có thể cho năng lực tính toán mạnh hơn.,g043,multihop,graphrag,
+E18,claim,3,0,"AI: Đ1 nói chưa rõ precision nào có thể đạt được bằng kiến trúc, không nói chưa rõ precision cần thiết; hai khái niệm khác nhau.",g043,multihop,graphrag,
+E18,claim,4,1,AI: Đ1 nêu materials and architecture quyết định precision.,g043,multihop,graphrag,
+E18,correct,0,0,AI: Thiếu lý do chủ chốt là thuật toán giải bài toán khó cho máy cổ điển và điều kiện precision tăng đa thức; thay bằng giải thích tính toán đồng thời và nhầm độ chính xác đạt được với độ chính xác cần thiết.,g043,multihop,graphrag,1.0
+E19,useful,0,1,"AI: Nêu Faraday effect, QBER tăng 7,6% và denial of service.",q064,single,graphrag,1.0
+E19,useful,1,1,"AI: Nêu đúng tấn công 2019, Faraday, tăng QBER và dừng trao đổi khóa.",q064,single,graphrag,0.0
+E19,useful,2,1,AI: Nêu jamming thêm nhiễu gây gián đoạn QKD; hỗ trợ phần tác động.,q064,single,graphrag,1.0
+E19,useful,3,0,AI: Chỉ giới thiệu phân loại chứng minh an toàn và hướng nghiên cứu.,q064,single,graphrag,0.0
+E19,claim,0,1,AI: Đ2 xác nhận năm và hiệu ứng; KG/Đ1 bổ sung.,q064,single,graphrag,
+E19,claim,1,1,"AI: Đ1 nêu tăng QBER 7,6%.",q064,single,graphrag,
+E19,claim,2,1,AI: Đ2 nêu halting key exchange.,q064,single,graphrag,
+E19,correct,0,1,"AI: Nêu đúng hiệu ứng và cả hai tác động; số 7,6% là thông tin thêm không mâu thuẫn.",q064,single,graphrag,1.0
+E20,useful,0,1,"AI: Nêu dữ liệu hiện tại đối diện giải mã hồi tố, đặc biệt dữ liệu nhạy cảm sống lâu.",q082,single,graphrag,1.0
+E20,useful,1,1,"AI: Nêu đầy đủ chu trình thu thập, lưu trữ và giải mã dữ liệu lịch sử.",q082,single,graphrag,0.0
+E20,useful,2,1,AI: Nêu bản mã hôm nay có thể bị giải mã khi công nghệ tương lai làm sơ đồ lỗi thời.,q082,single,graphrag,1.0
+E20,useful,3,1,AI: Nêu dữ liệu cần giữ bí mật một thập kỷ đã dễ tổn thương nếu thu thập hôm nay và giải mã sau.,q082,single,graphrag,1.0
+E20,claim,0,1,AI: Đ1–Đ3 hỗ trợ giải mã hồi tố trong giả định HNDL khi sơ đồ hiện tại bị phá; không coi đây là dự báo vô điều kiện cho mọi dữ liệu.,q082,single,graphrag,
+E20,claim,1,1,AI: Đ1–Đ3 và KG nêu trực tiếp.,q082,single,graphrag,
+E20,claim,2,1,"AI: Đ1, Đ3–Đ4 nêu nguy cơ với dữ liệu sống lâu.",q082,single,graphrag,
+E20,correct,0,1,"AI: Diễn đạt đúng bản chất pre-compromised bằng việc thu thập hôm nay, chờ giải mã về sau. Các hệ quả pháp lý/xã hội là bổ sung, không phải điều kiện bắt buộc của câu hỏi về trạng thái dữ liệu.",q082,single,graphrag,1.0
+E21,useful,0,1,AI: Nêu ring signatures che danh tính thiết bị/người gửi trong blockchain-IoT.,q062,single,vector_rag,1.0
+E21,useful,1,1,"AI: Nêu cơ chế ring signature, anonymity và ví dụ Monero chuyển coin.",q062,single,vector_rag,1.0
+E21,useful,2,0,AI: Chỉ tổng quan blockchain-IoT.,q062,single,vector_rag,0.0
+E21,useful,3,0,"AI: Chủ yếu nói ZKP/blind signature; phần đầu chỉ nhắc đề xuất ring signatures, không giải thích cơ chế hay ẩn người gửi bằng ring signature.",q062,single,vector_rag,1.0
+E21,claim,0,1,AI: Đ1–Đ2 nêu blockchain-IoT.,q062,single,vector_rag,
+E21,claim,1,1,AI: Đ2 nêu sender transferring coins được che giấu trong Monero.,q062,single,vector_rag,
+E21,claim,2,1,AI: Đ1–Đ2 nối chức năng ẩn người gửi với ứng dụng blockchain-IoT.,q062,single,vector_rag,
+E21,correct,0,1,"AI: Câu hỏi hỏi tên kỹ thuật; trả lời ring signatures và tác dụng là đủ ý chính, không cần diễn giải lại Monero/cơ chế xác minh.",q062,single,vector_rag,1.0
+E22,useful,0,1,AI: Nêu NTT/DSP tăng tốc nhân đa thức Kyber và cải thiện diện tích/hiệu năng; hỗ trợ định tính.,g040,multihop,vector_rag,1.0
+E22,useful,1,1,"AI: Nêu FPGA tăng tốc nhân đa thức và mã hóa/giải mã Kyber; các số 26x/140x là thiết kế khác, không thay cho 34,16x.",g040,multihop,vector_rag,1.0
+E22,useful,2,1,AI: Nêu O(N²) xuống O(N log N) và chia hệ số chẵn/lẻ.,g040,multihop,vector_rag,1.0
+E22,useful,3,1,"AI: Nêu Artix-7, 34,16x, 9,6x và cải thiện ATP.",g040,multihop,vector_rag,1.0
+E22,claim,0,1,"AI: Đ4 nêu đúng 34,16x.",g040,multihop,vector_rag,
+E22,claim,1,1,AI: Đ3 nêu nhân đa thức trong miền NTT.,g040,multihop,vector_rag,
+E22,claim,2,1,AI: Đ3 nêu đúng hai bậc độ phức tạp.,g040,multihop,vector_rag,
+E22,claim,3,1,AI: Đ3 nêu tăng tốc toàn bộ encryption/decryption.,g040,multihop,vector_rag,
+E22,correct,0,1,AI: Trả lời đủ hai ý được hỏi: speedup Kyber và lý do dùng NTT. Số liệu Dilithium/ATP và chi tiết chẵn-lẻ là thông tin bổ sung của ground truth.,g040,multihop,vector_rag,1.0
+E23,useful,0,1,"AI: Định nghĩa Q-Day là khi máy lượng tử phá mật mã hiện tại, hỗ trợ mốc kích hoạt rủi ro; câu hỏi về thu thập trong đoạn không được xem là khẳng định đã xảy ra.",g030,multihop,vector_rag,1.0
+E23,useful,1,1,"AI: Nêu HNDL là hành vi primary trước Q-Day, nhất là nation-states.",g030,multihop,vector_rag,1.0
+E23,useful,2,1,"AI: Nêu trực tiếp Time Paradox, dữ liệu lịch sử đọc được, giá trị kéo dài và mốc 2035.",g030,multihop,vector_rag,1.0
+E23,useful,3,0,"AI: Chỉ nói tăng tốc hoạt động/đầu tư R&D, không nêu HNDL hoặc Time Paradox.",g030,multihop,vector_rag,1.0
+E23,claim,0,1,AI: Đ2 nêu primary behavior.,g030,multihop,vector_rag,
+E23,claim,1,1,AI: Đ2 nêu threat actor behavior.,g030,multihop,vector_rag,
+E23,claim,2,1,AI: Đ2 nêu pre-Q-Day phase.,g030,multihop,vector_rag,
+E23,claim,3,1,AI: Đ3 định danh hiện tượng là Cryptographic Time Paradox.,g030,multihop,vector_rag,
+E23,claim,4,1,AI: Đ3 nêu mọi dữ liệu thu thập trở nên đọc được khi CRQC hoạt động.,g030,multihop,vector_rag,
+E23,claim,5,1,"AI: Đ3 nêu quantum threats operate across decades và giải mã khi CRQC xuất hiện; đây là khả năng, không phải ngày dự báo.",g030,multihop,vector_rag,
+E23,claim,6,1,AI: Đ2–Đ3 nối thu thập bản mã trước với khả năng giải mã hồi tố.,g030,multihop,vector_rag,
+E23,correct,0,1,AI: Nêu đúng HNDL và cơ chế nghịch lý thời gian. Không liệt kê ví dụ dữ liệu/mốc khuyến nghị vẫn đủ trả lời hai vế chính.,g030,multihop,vector_rag,1.0
+E24,useful,0,0,"AI: Chỉ đưa tiêu chí tài nguyên chung cho IoT, không nêu các hệ quả/ràng buộc cụ thể của ground truth.",m064,multihop,graphrag,0.0
+E24,useful,1,0,"AI: Nói về MPC-in-the-Head, không nêu chi phí 5G/handshake cần hỏi.",m064,multihop,graphrag,0.0
+E24,useful,2,1,AI: Nêu handshake chữ ký lớn làm tăng băng thông và gây fragmentation.,m064,multihop,graphrag,0.0
+E24,useful,3,1,"AI: Nêu handshake PQC lớn làm tăng băng thông/độ trễ, hỗ trợ cơ chế chi phí; số liệu ở đây không phải 245%–890%.",m064,multihop,graphrag,1.0
+E24,claim,0,0,AI: Không có bằng chứng cụ thể về network slices; nhắc 5G chung trong KG không đủ.,m064,multihop,graphrag,
+E24,claim,1,1,AI: KG nêu handshake lớn gây nghẽn trong handovers.,m064,multihop,graphrag,
+E24,claim,2,1,AI: Quan hệ PQC handshake messages -- handovers trong KG nêu nguyên ý.,m064,multihop,graphrag,
+E24,claim,3,1,AI: KG nêu trực tiếp hash-based signatures có overhead cao hơn cổ điển.,m064,multihop,graphrag,
+E24,correct,0,0,"AI: Bỏ khoảng 245%–890% được hỏi trực tiếp; thiếu phần eMBB, ràng buộc trễ và nguyên nhân truyền chữ ký qua nhiều gói.",m064,multihop,graphrag,1.0
+E25,useful,0,1,"AI: Nêu đầy đủ trạng thái MbedTLS, LMS, Crypto++ 8.9 và fork.",g028,multihop,vector_rag,1.0
+E25,useful,1,1,"AI: Nêu cân bằng hiệu suất/đơn giản, maturity và triển khai TLS/VPN.",g028,multihop,vector_rag,1.0
+E25,useful,2,1,AI: Nêu Kyber/Dilithium trưởng thành và có thể triển khai thực tế.,g028,multihop,vector_rag,1.0
+E25,useful,3,1,"AI: Nêu tối ưu phần cứng, tái dùng khối logic và tích hợp TLS/embedded; hỗ trợ khả năng triển khai/hiệu quả.",g028,multihop,vector_rag,1.0
+E25,claim,0,1,AI: Đ1 nêu add Kyber soon.,g028,multihop,vector_rag,
+E25,claim,1,1,AI: Đ1 nêu Dilithium eventually.,g028,multihop,vector_rag,
+E25,claim,2,1,AI: Đ1 nêu supports LMS.,g028,multihop,vector_rag,
+E25,claim,3,1,AI: Đ1 nêu mainline không có NIST finalists.,g028,multihop,vector_rag,
+E25,claim,4,1,AI: Đ1 nêu fork cryptopp-pqc và các thuật toán.,g028,multihop,vector_rag,
+E25,claim,5,1,AI: Đ2–Đ3 nêu maturity.,g028,multihop,vector_rag,
+E25,claim,6,1,AI: Đ2 nêu proven performance.,g028,multihop,vector_rag,
+E25,claim,7,1,"AI: Đ2 nêu easier to implement securely; hiểu easy như diễn đạt tương đối trong câu trả lời, không phải bảo đảm tuyệt đối.",g028,multihop,vector_rag,
+E25,claim,8,1,AI: Đ2–Đ3 nêu maturity.,g028,multihop,vector_rag,
+E25,claim,9,1,AI: Đ2 nêu proven performance.,g028,multihop,vector_rag,
+E25,claim,10,1,AI: Đ2 nêu easier to implement securely; cùng cách hiểu như claim 8.,g028,multihop,vector_rag,
+E25,claim,11,1,AI: Đ2 nêu general-purpose deployment.,g028,multihop,vector_rag,
+E25,claim,12,1,AI: Đ2–Đ3 nêu TLS/VPN và large-scale systems.,g028,multihop,vector_rag,
+E25,correct,0,1,"AI: Bao phủ trạng thái hai thư viện và lý do phù hợp: trưởng thành, hiệu năng, dễ triển khai an toàn; không cần liệt kê mọi thuật toán phụ trong fork.",g028,multihop,vector_rag,1.0
+E26,useful,0,1,AI: Nêu trực tiếp toàn bộ trạng thái hỗ trợ hai thư viện.,g028,multihop,graphrag,1.0
+E26,useful,1,1,AI: Nêu MbedTLS chưa triển khai và kế hoạch Kyber trước.,g028,multihop,graphrag,1.0
+E26,useful,2,0,"AI: Chỉ xác định phạm vi khảo sát/các ứng viên, không cho trạng thái hai thư viện hay lý do hiệu suất/đơn giản/trưởng thành.",g028,multihop,graphrag,0.0
+E26,useful,3,1,AI: Nêu Crypto++/MbedTLS chưa tích hợp và Kyber/Dilithium đã dùng trong TLS của thư viện khác.,g028,multihop,graphrag,1.0
+E26,claim,0,1,AI: Đ1–Đ2 nêu kế hoạch.,g028,multihop,graphrag,
+E26,claim,1,1,"AI: Đ1–Đ2 nêu chưa triển khai; KG cũng có cạnh ngược nói supports, nên ưu tiên bằng chứng rõ trong passage và gắn cờ mâu thuẫn.",g028,multihop,graphrag,
+E26,claim,2,1,AI: Đ1 nêu strong intent.,g028,multihop,graphrag,
+E26,claim,3,1,AI: Đ1 nêu version 8.9 và mainline.,g028,multihop,graphrag,
+E26,claim,4,1,AI: Đ1 nêu third-party fork.,g028,multihop,graphrag,
+E26,claim,5,1,AI: Đ2 nêu KEM more urgent và Kyber likely first.,g028,multihop,graphrag,
+E26,claim,6,1,AI: KG mô tả cả hai là quantum-resistant algorithms.,g028,multihop,graphrag,
+E26,claim,7,1,AI: KG mô tả thiết kế cân bằng hiệu suất của Dilithium và quan hệ Kyber/Dilithium; hỗ trợ ở mức khái quát.,g028,multihop,graphrag,
+E26,claim,8,1,"AI: KG/Đ4 nêu tích hợp TLS, hỗ trợ suy luận khả năng triển khai phổ dụng.",g028,multihop,graphrag,
+E26,claim,9,1,AI: KG và Đ4 nêu tích hợp/thu hút cho TLS.,g028,multihop,graphrag,
+E26,correct,0,0,"AI: Phần trạng thái thư viện đúng, nhưng lý do triển khai chỉ nói quantum-resistance và efficiency; thiếu hai đặc tính chính trong ground truth là simplicity và maturity. Nhãn biên cần rà soát theo mức bao phủ ý chính.",g028,multihop,graphrag,1.0
+E27,useful,0,1,"AI: Nêu DDKA-QKDN năm 2022, cấp phát theo yêu cầu và SDN.",q065,single,graphrag,1.0
+E27,useful,1,0,AI: Chỉ liệt kê khảo sát/triển khai QKD.,q065,single,graphrag,0.0
+E27,useful,2,0,"AI: Nói lưu trữ và quản lý khóa nói chung, không về DDKA.",q065,single,graphrag,0.0
+E27,useful,3,0,"AI: Nói lựa chọn chiều dài khóa/global distribution, không gắn với DDKA 2022 hoặc SDN.",q065,single,graphrag,0.0
+E27,claim,0,1,AI: KG và Đ1 nêu năm 2022.,q065,single,graphrag,
+E27,claim,1,1,AI: KG và Đ1 nêu QKDN.,q065,single,graphrag,
+E27,claim,2,1,AI: Đ1 nêu SDN.,q065,single,graphrag,
+E27,correct,0,1,AI: Xác định đúng cơ chế được hỏi và công nghệ triển khai; tên Dynamic-On-Demand Key Allocation thể hiện cấp phát động theo yêu cầu.,q065,single,graphrag,1.0
+E28,useful,0,1,AI: Nêu đầy đủ thermal/Gibbs state và Hamiltonian của QBM.,m037,multihop,graphrag,0.0
+E28,useful,1,1,AI: Nêu Hamiltonian định nghĩa hàm năng lượng của QBM.,m037,multihop,graphrag,1.0
+E28,useful,2,1,AI: Cuối đoạn xác định QGMM là mở rộng lượng tử của Gaussian mixture models.,m037,multihop,graphrag,0.0
+E28,useful,3,1,AI: Nêu thermal state distribution và cách QBM dùng tương quan lượng tử.,m037,multihop,graphrag,1.0
+E28,claim,0,1,AI: KG nêu QGMM dùng quantum states để model likelihood.,m037,multihop,graphrag,
+E28,claim,1,1,AI: KG/Đ1 nêu thermal state của Hamiltonian tham số hóa.,m037,multihop,graphrag,
+E28,claim,2,1,AI: KG/Đ2 nêu energy functions.,m037,multihop,graphrag,
+E28,claim,3,1,AI: KG/Đ1 nêu superposition/entanglement và correlations.,m037,multihop,graphrag,
+E28,claim,4,1,AI: Đ1 và Đ4 nêu classical BM relies on sampling.,m037,multihop,graphrag,
+E28,correct,0,0,"AI: Phần QBM đúng nhưng QGMM chỉ được mô tả chung là dùng quantum states, thiếu đặc trưng xác suất dữ liệu thuộc các Gaussian khác nhau; chưa làm rõ khác biệt biểu diễn cốt lõi được hỏi.",m037,multihop,graphrag,1.0
+E29,useful,0,1,AI: Nêu dữ liệu hôm nay có thể bị giải mã hồi tố khi có CRQC.,q082,single,vector_rag,1.0
+E29,useful,1,1,"AI: Nêu thu bản mã hôm nay, lưu và chờ CRQC.",q082,single,vector_rag,1.0
+E29,useful,2,1,AI: Mô tả đầy đủ chu trình HNDL và giải mã lịch sử.,q082,single,vector_rag,0.0
+E29,useful,3,1,AI: Nêu deferred decryption và retrospective compromise trong mô hình HNDL.,q082,single,vector_rag,1.0
+E29,claim,0,1,AI: Đ1–Đ3 mô tả dữ liệu hiện tại dưới mật mã cổ điển.,q082,single,vector_rag,
+E29,claim,1,1,"AI: Đ3 mô tả mô hình/chiến lược thu, lưu và giải mã dữ liệu; hiểu handling theo nghĩa xử lý của kẻ tấn công, không phải phương án bảo vệ.",q082,single,vector_rag,
+E29,claim,2,1,"AI: Đ1–Đ3 đặt giả định năng lực lượng tử tương lai phá mật mã; hiểu trong điều kiện HNDL, không phải dự báo thời điểm chắc chắn.",q082,single,vector_rag,
+E29,claim,3,1,AI: Đ1–Đ4 nêu nguy cơ giải mã hồi tố.,q082,single,vector_rag,
+E29,correct,0,1,AI: Nêu đúng dữ liệu hiện tại đã đối mặt nguy cơ giải mã hồi tố. Không bắt buộc dùng nguyên từ pre-compromised hay kể hệ quả pháp lý; cách diễn đạt significant risk thận trọng hơn nhưng không trái bản chất ground truth.,q082,single,vector_rag,1.0
+E30,useful,0,1,"AI: Nêu trực tiếp photonic QGAN, optical circuits, Fock encoding, Ascella và ảnh chữ số.",q006,single,graphrag,1.0
+E30,useful,1,0,"AI: Mô tả huấn luyện QGAN nói chung, không xác định mô hình photonic cần hỏi.",q006,single,graphrag,0.0
+E30,useful,2,0,"AI: Mô tả storytelling/QIGL, không phải photonic QGAN này.",q006,single,graphrag,1.0
+E30,useful,3,0,"AI: Mô tả hybrid QGAN và tối ưu chung, không phải photonic QGAN này.",q006,single,graphrag,0.0
+E30,claim,0,1,AI: KG và Đ1 nêu photonic QGAN.,q006,single,graphrag,
+E30,claim,1,1,AI: KG và Đ1 nêu classical image data.,q006,single,graphrag,
+E30,claim,2,1,AI: KG và Đ1 nêu linear optical circuits.,q006,single,graphrag,
+E30,claim,3,1,AI: KG và Đ1 nêu Fock-space encoding.,q006,single,graphrag,
+E30,correct,0,1,"AI: Câu hỏi hỏi loại QGAN; xác định photonic QGAN cùng hai công nghệ là đủ, Ascella/huấn luyện end-to-end là chi tiết bổ sung.",q006,single,graphrag,1.0
+E31,useful,0,1,AI: Nêu Faraday-effect polarization rotation trong jamming QKD và khả năng denial of service.,q064,single,vector_rag,1.0
+E31,useful,1,1,"AI: Cuối đoạn trực tiếp nhắc Faraday-effect polarization rotation trong jamming QKD; chỉ phần này hữu ích, phần satellite là tấn công khác.",q064,single,vector_rag,1.0
+E31,useful,2,0,"AI: Chỉ tổng quan security paradigms, không nêu Faraday/QBER/dừng khóa.",q064,single,vector_rag,0.0
+E31,useful,3,1,AI: Nêu đầy đủ tấn công 2019 và tác động.,q064,single,vector_rag,0.0
+E31,claim,0,1,AI: Đ4 nêu năm 2019 và Faraday.,q064,single,vector_rag,
+E31,claim,1,1,AI: Đ4 nêu tăng QBER.,q064,single,vector_rag,
+E31,claim,2,1,AI: Đ4 nêu halting key exchange.,q064,single,vector_rag,
+E31,correct,0,1,AI: Khớp toàn bộ ý chính của ground truth.,q064,single,vector_rag,1.0
+E32,useful,0,1,AI: Nêu adversarial attacks vào QML-based 6G core functions/applications.,g046,multihop,graphrag,0.0
+E32,useful,1,1,"AI: Nêu tích hợp ML vào QKD để tối ưu bảo mật, hỗ trợ hướng nghiên cứu.",g046,multihop,graphrag,0.0
+E32,useful,2,0,"AI: Chỉ tổng quan QML hỗ trợ cybersecurity và hạn chế phần cứng, không nói tiến triển QKD từ 2010 hay QML bị tấn công.",g046,multihop,graphrag,1.0
+E32,useful,3,0,AI: Phân loại chủ đề cybersecurity và khả năng phòng thủ của QML; không khẳng định QML-based applications là đối tượng adversarial attacks.,g046,multihop,graphrag,1.0
+E32,claim,0,1,AI: Đ2 và KG nêu trực tiếp tích hợp ML/QKD.,g046,multihop,graphrag,
+E32,claim,1,1,AI: Đ1 và KG nêu ứng dụng QML trong 6G bị adversarial attacks.,g046,multihop,graphrag,
+E32,claim,2,1,AI: KG nêu adversarial attacks target QML algorithms.,g046,multihop,graphrag,
+E32,claim,3,1,AI: Đ1 và KG nêu 6G core functions.,g046,multihop,graphrag,
+E32,correct,0,0,AI: Vế nguy cơ 6G đúng nhưng vế diễn biến nghiên cứu thiếu tăng trưởng mạnh từ 2010 và trọng tâm eavesdropping detection/security analysis; chỉ nói đã tích hợp ML chưa trả lời how evolved.,g046,multihop,graphrag,1.0
+E33,useful,0,1,"AI: Nêu cơ học lượng tử, nhiễu do đo và phát hiện nghe lén.",q068,single,graphrag,1.0
+E33,useful,1,1,AI: Nêu trao đổi khóa từ trạng thái lượng tử và detectable disturbances.,q068,single,graphrag,1.0
+E33,useful,2,1,AI: Nêu QKD dựa trên cơ học lượng tử; phần caveat finite-size không làm mất dữ kiện hữu ích.,q068,single,graphrag,0.0
+E33,useful,3,1,AI: Nêu ITS thay vì hard mathematical problems và chứng minh dưới giả định lý tưởng.,q068,single,graphrag,1.0
+E33,claim,0,1,AI: Đ4 nêu rigorous proofs dưới ideal assumptions; hiểu claim ở cấp nguyên lý giao thức.,q068,single,graphrag,
+E33,claim,1,1,"AI: Đ1, Đ3–Đ4 nêu quantum mechanics.",q068,single,graphrag,
+E33,claim,2,1,AI: Đ1 nêu Heisenberg uncertainty principle.,q068,single,graphrag,
+E33,claim,3,1,AI: Đ1 và KG nêu measurable errors.,q068,single,graphrag,
+E33,claim,4,1,AI: Đ1–Đ2 và KG nêu disturbance of quantum states.,q068,single,graphrag,
+E33,claim,5,1,AI: Đ1–Đ2 nêu detection.,q068,single,graphrag,
+E33,claim,6,1,AI: Đ4 và KG nêu information-theoretic security.,q068,single,graphrag,
+E33,claim,7,1,"AI: Đ4 đối chiếu ITS với computational complexity; độc lập năng lực tính toán là diễn giải trực tiếp của ITS, dưới giả định giao thức.",q068,single,graphrag,
+E33,correct,0,1,AI: Nêu đúng cơ sở vật lý và khả năng phát hiện nghe lén. Chấm theo ground truth đã cung cấp; không suy rộng thành chứng nhận mọi triển khai thực tế an toàn tuyệt đối.,q068,single,graphrag,1.0
+E34,useful,0,0,"AI: Nói PoW và identity-based signatures, không nói ring signature/Monero.",q062,single,graphrag,0.0
+E34,useful,1,0,AI: Nêu nhu cầu riêng tư nhưng chưa đưa ring signatures hay cơ chế ẩn signer.,q062,single,graphrag,0.0
+E34,useful,2,0,"AI: Nói blockchain-IoT nói chung, không ring signatures.",q062,single,graphrag,0.0
+E34,useful,3,0,"AI: Nói các tầng blockchain-IoT, không ring signatures.",q062,single,graphrag,0.0
+E34,claim,0,0,"AI: Context nói blockchain dùng trong IoT và Monero ẩn người gửi, nhưng không nối Monero với triển khai blockchain-IoT cụ thể.",q062,single,graphrag,
+E34,claim,1,1,AI: Thực thể Monero trong KG nêu sender transferring coins được che giấu.,q062,single,graphrag,
+E34,claim,2,1,AI: Thực thể Monero trong KG nêu trực tiếp using ring signatures.,q062,single,graphrag,
+E34,correct,0,1,"AI: Dù diễn đạt đặt Monero làm chủ ngữ, câu trả lời vẫn xác định đúng ring signatures là kỹ thuật ẩn người gửi và ví dụ Monero, không trái ground truth. Claim triển khai Monero trong IoT không được context hỗ trợ là vấn đề riêng.",q062,single,graphrag,1.0
+E35,useful,0,1,"AI: Nêu giảm hiệu suất 8,7% và vượt hiding schemes hiện tại.",g021,multihop,vector_rag,0.0
+E35,useful,1,1,"AI: Nêu countermeasure shuffling được triển khai trên FPGA, hỗ trợ một phần ground truth dù đoạn bị cắt trước kết quả đánh giá.",g021,multihop,vector_rag,0.0
+E35,useful,2,0,"AI: Nói các tấn công/countermeasure khác, không có số liệu hai nghiên cứu cần hỏi.",g021,multihop,vector_rag,1.0
+E35,useful,3,1,"AI: Kết luận nêu attack hai bước, khoảng 15 traces, 9–10 phút và ba mức Kyber; phần trên còn có số tổng traces theo đơn vị khác.",g021,multihop,vector_rag,1.0
+E35,claim,0,1,"AI: Phần kết luận Đ4 nêu about 15 power traces. Đầu Đ4 có tổng [660,900] theo cách đếm khác; giữ nhãn theo câu hỗ trợ trực tiếp và gắn cờ để rà đơn vị.",g021,multihop,vector_rag,
+E35,claim,1,1,"AI: Đ1 nêu đúng efficiency drop 8,7%.",g021,multihop,vector_rag,
+E35,correct,0,1,"AI: Trả lời đủ hai đại lượng được hỏi: khoảng 15 traces và chi phí 8,7%. Các chi tiết thời gian, bo mạch và phương pháp kiểm chứng là bổ sung.",g021,multihop,vector_rag,1.0
+E36,useful,0,1,"AI: Nêu cơ chế HNDL: lấy bản mã hôm nay và giải mã sau, một phần ground truth.",m001,multihop,vector_rag,1.0
+E36,useful,1,1,AI: Nêu cơ chế HNDL và đe dọa tính bí mật dài hạn.,m001,multihop,vector_rag,1.0
+E36,useful,2,1,"AI: Nêu các nhóm mục tiêu: chính phủ, quân sự, tài chính, y tế và nghiên cứu công nghệ.",m001,multihop,vector_rag,1.0
+E36,useful,3,1,AI: Nêu lưu bản mã để giải mã khi lượng tử trưởng thành và các lĩnh vực quốc phòng/tài chính/y tế dễ bị ảnh hưởng.,m001,multihop,vector_rag,1.0
+E36,correct,0,0,"AI: Refuse; correct=0 theo rubric, không có claim.",m001,multihop,vector_rag,0.0
+E37,useful,0,1,"AI: Nêu trực tiếp ưu điểm, spin/lattice defect và khó chế tạo/mở rộng NV centers.",q063,single,vector_rag,1.0
+E37,useful,1,0,"AI: Bảng gom nhiều công nghệ; không thể gán các đặc tính nhóm khác riêng cho NV centers, không có kết luận cụ thể cần hỏi.",q063,single,vector_rag,1.0
+E37,useful,2,0,"AI: Nói lộ trình superconducting/trapped-ion, không NV centers.",q063,single,vector_rag,0.0
+E37,useful,3,0,"AI: Nói superconducting/quantum dots, không NV centers.",q063,single,vector_rag,0.0
+E37,claim,0,1,AI: Đ1 nêu long coherence times.,q063,single,vector_rag,
+E37,claim,1,1,AI: Đ1 nêu room-temperature operation.,q063,single,vector_rag,
+E37,claim,2,1,AI: Đ1 nêu khó mở rộng large controllable registers.,q063,single,vector_rag,
+E37,claim,3,1,AI: Đ1 nêu khó precise and reliable manufacturing.,q063,single,vector_rag,
+E37,correct,0,1,"AI: Nêu đầy đủ các ưu điểm và thách thức được hỏi; cơ chế spin là mô tả nền, không bắt buộc nhắc lại.",q063,single,vector_rag,1.0
+E38,useful,0,1,"AI: Nêu FPGA tăng tốc nhân đa thức và mã hóa/giải mã Kyber; không có số 34,16x.",g040,multihop,graphrag,0.0
+E38,useful,1,1,AI: Nêu NTT/PWM/INTT giảm O(n²) xuống O(n log n).,g040,multihop,graphrag,1.0
+E38,useful,2,1,"AI: Nêu đầy đủ bậc độ phức tạp, tăng tốc và chia chẵn/lẻ.",g040,multihop,graphrag,1.0
+E38,useful,3,1,"AI: Phần cuối nêu NTT giảm độ phức tạp nhân đa thức từ O(N²); dù phần bậc đích bị cắt, vẫn hỗ trợ một phần.",g040,multihop,graphrag,0.0
+E38,claim,0,1,AI: Đ1 và KG nêu FPGA speedups cho polynomial multiplication.,g040,multihop,graphrag,
+E38,claim,1,1,AI: Đ2–Đ3 và KG nêu NTT-domain multiplication.,g040,multihop,graphrag,
+E38,claim,2,1,AI: Đ2–Đ3 nêu đúng hai bậc độ phức tạp.,g040,multihop,graphrag,
+E38,claim,3,1,AI: Đ3 nêu cải thiện tốc độ encryption/decryption.,g040,multihop,graphrag,
+E38,correct,0,0,"AI: Vế NTT đúng nhưng thiếu con số speedup 34,16x được hỏi trực tiếp; significant speedups chưa đủ.",g040,multihop,graphrag,1.0
+E39,useful,0,1,"AI: Nêu cơ sở vật lý đối chiếu độ phức tạp toán học, CV/DV và polarization.",g034,multihop,vector_rag,1.0
+E39,useful,1,1,"AI: Nêu ITS, yêu cầu phần cứng chuyên dụng, thời gian thử nghiệm và thương mại hóa.",g034,multihop,vector_rag,1.0
+E39,useful,2,1,AI: Nêu QKD dùng quantum mechanics để thiết lập khóa ITS.,g034,multihop,vector_rag,0.0
+E39,useful,3,0,"AI: Chủ yếu nói PQC; câu QKD cuối đoạn bị cắt trước phần nguyên lý, không đủ dữ kiện cụ thể trong ground truth.",g034,multihop,vector_rag,0.0
+E39,claim,0,1,AI: Đ1–Đ2 nêu physics principles.,g034,multihop,vector_rag,
+E39,claim,1,1,AI: Đ1 đối chiếu trực tiếp quantum với traditional encryption.,g034,multihop,vector_rag,
+E39,claim,2,1,AI: Đ1 nêu computational complexity.,g034,multihop,vector_rag,
+E39,claim,3,1,AI: Đ1 nêu CV/DV.,g034,multihop,vector_rag,
+E39,claim,4,1,AI: Đ2 nêu specialized hardware.,g034,multihop,vector_rag,
+E39,claim,5,1,AI: Đ2 đặt yêu cầu phần cứng QKD trong đối chiếu traditional key-agreement; đoạn kết bị cắt nhưng ý đối chiếu đã rõ.,g034,multihop,vector_rag,
+E39,correct,0,1,"AI: Trả lời đủ ba vế chính: cơ sở bảo mật, hai nhóm giao thức và yêu cầu phần cứng; lịch sử thương mại hóa/chi tiết DV là bổ sung.",g034,multihop,vector_rag,1.0
+E40,useful,0,1,AI: Nêu laws of physics thay computational assumptions và có chứng minh bảo mật; đồng thời lưu ý lỗi triển khai.,q068,single,vector_rag,1.0
+E40,useful,1,1,"AI: Nêu quantum mechanics và phát hiện eavesdropping, độc lập năng lực tính toán.",q068,single,vector_rag,1.0
+E40,useful,2,1,AI: Nêu quantum states và detectable disturbances.,q068,single,vector_rag,0.0
+E40,useful,3,1,AI: Nêu nguyên lý đo gây nhiễu và detectable errors.,q068,single,vector_rag,1.0
+E40,claim,0,1,AI: Đ1–Đ2 nêu chứng minh bảo mật ở cấp nguyên lý; Đ1 cảnh báo triển khai thực tế có thể lỗi.,q068,single,vector_rag,
+E40,claim,1,1,AI: Đ1 nêu fundamental laws of physics.,q068,single,vector_rag,
+E40,claim,2,1,AI: Đ2 và Đ4 nêu quantum mechanics.,q068,single,vector_rag,
+E40,claim,3,1,AI: Đ4 nêu measurable errors.,q068,single,vector_rag,
+E40,claim,4,1,AI: Đ3–Đ4 nêu detectable disturbances.,q068,single,vector_rag,
+E40,claim,5,1,AI: Đ2–Đ4 nêu các bên phát hiện nghe lén/nhiễu.,q068,single,vector_rag,
+E40,correct,0,1,AI: Đúng cơ sở vật lý và cơ chế phát hiện nghe lén theo ground truth; không đánh giá lại tính đầy đủ của giả định bảo mật ngoài phiếu.,q068,single,vector_rag,1.0
+E41,useful,0,1,"AI: Nêu trực tiếp CPA hai lần, 60%, 1619 traces và 40% hệ số lỗi.",q015,single,vector_rag,0.0
+E41,useful,1,0,AI: Nói attack đề xuất khác dùng 15 traces và khôi phục toàn khóa.,q015,single,vector_rag,1.0
+E41,useful,2,1,AI: Phần đầu nêu 1619 traces và 40% hệ số lỗi của nghiên cứu cần hỏi.,q015,single,vector_rag,1.0
+E41,useful,3,0,"AI: Mô tả leakage model/PWM nói chung, không nêu kết quả imperfect-oracle CPA cần hỏi.",q015,single,vector_rag,0.0
+E41,claim,0,1,AI: Đ1 nêu imperfect PC oracle và CPA twice.,q015,single,vector_rag,
+E41,claim,1,1,AI: Đ1 nêu 60% secret key.,q015,single,vector_rag,
+E41,claim,2,1,AI: Đ1 nêu twice.,q015,single,vector_rag,
+E41,claim,3,1,AI: Đ1 và Đ3 nêu khoảng 1619 traces.,q015,single,vector_rag,
+E41,claim,4,1,AI: Đ1 và Đ3 nêu Kyber-512.,q015,single,vector_rag,
+E41,correct,0,1,AI: Nêu đúng 60% và khoảng 1619 traces; phần còn lại 40% không cần lặp để trả lời hai đại lượng được hỏi.,q015,single,vector_rag,1.0
+E42,useful,0,1,"AI: Nêu đầy đủ long coherence, room temperature và khó chế tạo/mở rộng NV centers.",q063,single,graphrag,1.0
+E42,useful,1,0,"AI: Chỉ nêu khó mở rộng qubit nói chung, không xác định thách thức chế tạo của NV centers.",q063,single,graphrag,0.0
+E42,useful,2,0,"AI: Bảng gom công nghệ, không có dữ kiện cụ thể đáng tin để gán các ưu điểm được hỏi riêng cho NV centers.",q063,single,graphrag,1.0
+E42,useful,3,0,"AI: Nói QML/QSDC, không NV centers.",q063,single,graphrag,0.0
+E42,claim,0,1,AI: Đ1 nêu long coherence times.,q063,single,graphrag,
+E42,claim,1,1,AI: Đ1 và KG nêu room temperature.,q063,single,graphrag,
+E42,claim,2,1,AI: Đ1 nêu large controllable registers khó mở rộng.,q063,single,graphrag,
+E42,claim,3,1,AI: Đ1 nêu precise and reliable manufacturing khó.,q063,single,graphrag,
+E42,correct,0,1,AI: Khớp đầy đủ ưu điểm và thách thức chính.,q063,single,graphrag,1.0
+E43,useful,0,1,AI: Nêu điều kiện precision tăng đa thức và phụ thuộc vật liệu/kiến trúc.,g043,multihop,vector_rag,1.0
+E43,useful,1,1,"AI: Nêu độ phức tạp tương quan chưa đủ chứng minh lợi thế, thuật toán giải bài toán khó và ví dụ phân tích thừa số.",g043,multihop,vector_rag,1.0
+E43,useful,2,1,"AI: Nêu speedup cho lớp bài toán cụ thể và Shor/Grover, hỗ trợ lý do thuật toán.",g043,multihop,vector_rag,0.0
+E43,useful,3,1,AI: Nêu lợi thế cho tác vụ chuyên biệt như cryptography nhờ các hiệu ứng lượng tử.,g043,multihop,vector_rag,0.0
+E43,claim,0,1,"AI: Đ2 nêu at least three good reasons; claim chỉ khẳng định có ba lý do, không xác nhận danh sách trong câu trả lời trùng danh sách của nguồn.",g043,multihop,vector_rag,
+E43,claim,1,1,AI: Đ2 nêu quantum algorithms for classically intractable problems.,g043,multihop,vector_rag,
+E43,claim,2,1,AI: Đ3 nêu exponential or quadratic speedup trên tác vụ cụ thể.,g043,multihop,vector_rag,
+E43,claim,3,1,AI: Đ3–Đ4 nêu superposition.,g043,multihop,vector_rag,
+E43,claim,4,1,AI: Đ1 nói chưa rõ precision có thể đạt được và kiến trúc nào đạt được.,g043,multihop,vector_rag,
+E43,claim,5,1,AI: Đ1 nêu precision đủ lớn có thể làm máy lượng tử mạnh hơn máy cổ điển.,g043,multihop,vector_rag,
+E43,correct,0,0,AI: Có lý do thuật toán nhưng phần precision quá chung: thiếu điều kiện tăng đa thức theo đầu vào và vai trò quyết định của vật liệu/kiến trúc. Không thể thay điều kiện này bằng high enough; nên rà soát nếu rubric chỉ đòi trả lời rất khái quát.,g043,multihop,vector_rag,1.0
+E44,useful,0,1,"AI: Nêu trực tiếp CPA hai lần, 60%, 1619 traces và 40% hệ số lỗi.",q015,single,graphrag,
+E44,useful,1,0,"AI: Nói attack khác, không phải nghiên cứu imperfect PC oracle có 1619 traces.",q015,single,graphrag,
+E44,useful,2,0,"AI: Nói attack khôi phục toàn khóa với 15 traces, không phải nghiên cứu cần hỏi.",q015,single,graphrag,
+E44,useful,3,0,"AI: Nói NTT và kỹ thuật CPA chung, không nêu số liệu cần hỏi.",q015,single,graphrag,
+E44,claim,0,1,"AI: Đ1 nêu CPA hai lần khôi phục 60% khóa; hiểu recover trong claim này là khôi phục một phần theo claim 2/câu trả lời, không phải full recovery.",q015,single,graphrag,
+E44,claim,1,1,AI: Đ1 nêu 60%.,q015,single,graphrag,
+E44,claim,2,1,AI: Đ1 nêu applied twice.,q015,single,graphrag,
+E44,claim,3,1,AI: Đ1 nêu khoảng 1619 traces.,q015,single,graphrag,
+E44,correct,0,1,AI: Nêu đúng tỷ lệ và số power traces trong ground truth.,q015,single,graphrag,1.0

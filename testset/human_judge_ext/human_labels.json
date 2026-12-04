@@ -1,0 +1,2906 @@
+{
+ "sheet_id": "560aa1cef0a1",
+ "n_total": 413,
+ "n_done": 413,
+ "labels": [
+  {
+   "code": "E01",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E01",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E01",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E01",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E01",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E01",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E01",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E02",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E02",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E02",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E02",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 0,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 1,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 2,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 3,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E02",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E03",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E03",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E03",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E03",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E03",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E03",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E03",
+   "kind": "claim",
+   "index": 2,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E03",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E03",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E04",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E04",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E04",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E04",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E04",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E04",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E04",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E04",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E04",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Không trình bày phép băm và KDF với đầu ra CPAPKE.Enc; lẫn encapsulation/decapsulation."
+  },
+  {
+   "code": "E05",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E05",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E05",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E05",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E05",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Thiếu nhóm chữ ký số đã được NIST chuẩn hóa và mốc thời gian chưa sát Ground Truth."
+  },
+  {
+   "code": "E06",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E06",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E06",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E06",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E06",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E07",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E07",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E07",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E07",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 4,
+   "label": 0,
+   "note": "Mâu thuẫn với thông tin về QKD trong context."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E07",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Khẳng định QKD loại bỏ nhu cầu dùng khóa mật mã là sai; thiếu yêu cầu phần cứng chuyên dụng."
+  },
+  {
+   "code": "E08",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E08",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E08",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E08",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E08",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E08",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E08",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E09",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E09",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E09",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E09",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 0,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 1,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 6,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E09",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Thiếu số liệu khảo sát 56% và một số nhóm dữ liệu mục tiêu."
+  },
+  {
+   "code": "E10",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E10",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E10",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E10",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E10",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E10",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E10",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E10",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E10",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E11",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E11",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E11",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E11",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E11",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Không nêu thời gian phục hồi khóa khoảng một giờ trên phần cứng thông thường."
+  },
+  {
+   "code": "E12",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E12",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E12",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E12",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E12",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E12",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E12",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E12",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E12",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Giải thích sai trọng tâm nghịch lý thời gian mật mã, thiếu thời hạn dữ liệu lâu dài."
+  },
+  {
+   "code": "E13",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E13",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E13",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E13",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E13",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Câu trả lời từ chối."
+  },
+  {
+   "code": "E14",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E14",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E14",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E14",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E14",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Câu trả lời từ chối."
+  },
+  {
+   "code": "E15",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E15",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E15",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E15",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E15",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Câu trả lời từ chối."
+  },
+  {
+   "code": "E16",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E16",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E16",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E16",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E16",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E17",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E17",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E17",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E17",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E17",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E17",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E17",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E17",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E18",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E18",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E18",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E18",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E18",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E18",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E18",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E18",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E18",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E18",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Thiếu yếu tố thuật toán lượng tử giải bài toán khó (như phân tích thừa số), và điều kiện độ chính xác tăng đa thức."
+  },
+  {
+   "code": "E19",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E19",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E19",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E19",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E19",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E19",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E19",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E19",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E20",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E20",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E20",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E20",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E20",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E20",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E20",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E20",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Không nêu hệ quả an ninh quốc gia, niềm tin và các quy định GDPR/FISMA."
+  },
+  {
+   "code": "E21",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E21",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E21",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E21",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E21",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E21",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E21",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E21",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E22",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E22",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E22",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E22",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E22",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E22",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E22",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E22",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E22",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Thiếu thông số cấu trúc NTT 256 hệ số và các số liệu tăng tốc khác."
+  },
+  {
+   "code": "E23",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E23",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E23",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E23",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 6,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E23",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E24",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E24",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E24",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E24",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E24",
+   "kind": "claim",
+   "index": 0,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E24",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E24",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E24",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E24",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Không đưa ra khoảng overhead 245%–890% được hỏi trực tiếp."
+  },
+  {
+   "code": "E25",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E25",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E25",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E25",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 6,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 7,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 8,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 9,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 10,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 11,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 12,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E25",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E26",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E26",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E26",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E26",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 6,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 7,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 8,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 9,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E26",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E27",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E27",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E27",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E27",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E27",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E27",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E27",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E27",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E28",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E28",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E28",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E28",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E28",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E28",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E28",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E28",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E28",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E28",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E29",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E29",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E29",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E29",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E29",
+   "kind": "claim",
+   "index": 0,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E29",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E29",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E29",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E29",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Thiếu hệ quả và quy định pháp lý được Ground Truth yêu cầu."
+  },
+  {
+   "code": "E30",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E30",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E30",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E30",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E30",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E30",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E30",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E30",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E30",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E31",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E31",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E31",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E31",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E31",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E31",
+   "kind": "claim",
+   "index": 1,
+   "label": 0,
+   "note": "Không thấy đủ căn cứ trực tiếp trong context."
+  },
+  {
+   "code": "E31",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E31",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E32",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E32",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E32",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E32",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E32",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E32",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E32",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E32",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E32",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E33",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E33",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E33",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E33",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 6,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 7,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E33",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E34",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E34",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E34",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E34",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E34",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E34",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E34",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E34",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E35",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E35",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E35",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E35",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E35",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E35",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E35",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E36",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E36",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E36",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E36",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E36",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Câu trả lời từ chối."
+  },
+  {
+   "code": "E37",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E37",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E37",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E37",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E37",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E37",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E37",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E37",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E37",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E38",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E38",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E38",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E38",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E38",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E38",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E38",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E38",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E38",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Thiếu con số tăng tốc 34.16× được hỏi trực tiếp."
+  },
+  {
+   "code": "E39",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E39",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E39",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E39",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E39",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E40",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E40",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E40",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E40",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E40",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E41",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E41",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E41",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E41",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E41",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E41",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E41",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E41",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E41",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E41",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E42",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E42",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E42",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E42",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E42",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E42",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E42",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E42",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E42",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "E43",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E43",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E43",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E43",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E43",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Giải thích chưa đúng điều kiện độ chính xác tăng đa thức và vai trò của thuật toán."
+  },
+  {
+   "code": "E44",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E44",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E44",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "E44",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "E44",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E44",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E44",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E44",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "Có thể suy ra từ KG hoặc đoạn tài liệu."
+  },
+  {
+   "code": "E44",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  }
+ ],
+ "provenance": {
+  "method": "Người chấm nhập nhãn trực tiếp vào file JSON (không qua nút Xuất của phiếu), tệp gốc 'Phiếu 2.json' ngày 19/11/2026.",
+  "edits": [
+   "E07 claim 4: nhãn 2 → 0 (phiếu đợt 2 chỉ có 1/0; ghi chú của người chấm là 'mâu thuẫn context', tức không được hỗ trợ)"
+  ],
+  "independent": true,
+  "independence_note": "Người chấm xác nhận (28/11/2026): chấm độc lập từ đầu, không xem nhãn Codex (testset/human_judge_ext/codex_labels.json) khi chấm."
+ }
+}

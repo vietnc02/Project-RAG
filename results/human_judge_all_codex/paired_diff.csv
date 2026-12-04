@@ -1,0 +1,9 @@
+﻿metric,who,n_pairs,graphrag,vector_rag,diff,ci95,significant
+context_precision,human,40,0.4,0.506,-0.106,"[-0.169, -0.044]",True
+context_precision,judge,38,0.507,0.614,-0.107,"[-0.197, -0.013]",True
+faithfulness,human,33,0.934,0.957,-0.023,"[-0.095, 0.038]",False
+faithfulness,judge,33,0.847,0.911,-0.064,"[-0.123, -0.003]",True
+hallucination,human,40,0.175,0.125,0.05,"[-0.1, 0.2]",False
+hallucination,judge,40,0.525,0.325,0.2,"[0.025, 0.375]",True
+correct,human,40,0.4,0.625,-0.225,"[-0.4, -0.075]",True
+correct,judge,40,0.85,0.8,0.05,"[-0.075, 0.2]",False

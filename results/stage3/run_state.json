@@ -1,7 +1,7 @@
 {
-  "pid": 18200,
-  "started_at_utc": "2026-11-11T02:07:36+00:00",
-  "phase": "all",
+  "pid": 26332,
+  "started_at_utc": "2026-11-28T11:08:44+00:00",
+  "phase": "prepare",
   "testset_sha256": {
     "testset.json": "f8d689f1150b1d96de877c965a1881466e01187f31a47bc0a1d428a3eefcddd7",
     "singlehop_kg.json": "bd56d7e78dd32897f841ec291a00da986403a3e1aa7a1a95f50be3f461c29203",
@@ -22,234 +22,77 @@
     "entity_bridge_reviewed": 0,
     "near_topic_reviewed": 0,
     "pending_raw": {
-      "multihop_s3_bridge_raw.json": 0,
+      "multihop_s3_bridge_raw.json": 3,
       "unanswerable_s3_near_raw.json": 1
     },
     "results_dir": "C:\\Users\\nguye\\Project-RAG\\results"
   },
-  "status": "stopped",
+  "status": "complete",
   "jobs": [
     {
-      "name": "Y3_original_graphrag_answers",
+      "name": "prepare_bridge",
       "command": [
-        "evaluate_kg_scale.py",
-        "--system",
-        "graphrag",
-        "--answers-only"
+        "generate_stage3_extra.py",
+        "--kind",
+        "bridge",
+        "--generate",
+        "--target",
+        "60"
       ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": ""
-      },
-      "started_at_utc": "2026-11-11T02:07:36+00:00",
+      "env": {},
+      "started_at_utc": "2026-11-28T11:08:44+00:00",
       "status": "complete",
-      "pid": 23512,
+      "pid": 24632,
       "exit_code": 0,
-      "finished_at_utc": "2026-11-11T02:07:53+00:00"
+      "finished_at_utc": "2026-11-28T12:54:56+00:00"
     },
     {
-      "name": "Y3_original_vector_rag_answers",
+      "name": "sheet_bridge",
       "command": [
-        "evaluate_kg_scale.py",
-        "--system",
-        "vector_rag",
-        "--answers-only"
+        "generate_stage3_extra.py",
+        "--kind",
+        "bridge",
+        "--sheet"
       ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": ""
-      },
-      "started_at_utc": "2026-11-11T02:07:53+00:00",
+      "env": {},
+      "started_at_utc": "2026-11-28T12:54:56+00:00",
       "status": "complete",
-      "pid": 13072,
+      "pid": 4532,
       "exit_code": 0,
-      "finished_at_utc": "2026-11-11T02:08:08+00:00"
+      "finished_at_utc": "2026-11-28T12:55:00+00:00"
     },
     {
-      "name": "Y3_o1_graphrag_answers",
+      "name": "prepare_near",
       "command": [
-        "evaluate_kg_scale.py",
-        "--system",
-        "graphrag",
-        "--answers-only",
-        "--k",
-        "10",
-        "20",
-        "--in-scope-only"
+        "generate_stage3_extra.py",
+        "--kind",
+        "near",
+        "--generate",
+        "--target",
+        "35"
       ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": "o1"
-      },
-      "started_at_utc": "2026-11-11T02:08:08+00:00",
+      "env": {},
+      "started_at_utc": "2026-11-28T12:55:00+00:00",
       "status": "complete",
-      "pid": 19376,
+      "pid": 15184,
       "exit_code": 0,
-      "finished_at_utc": "2026-11-11T02:08:19+00:00"
+      "finished_at_utc": "2026-11-28T13:16:42+00:00"
     },
     {
-      "name": "Y3_o1_vector_rag_answers",
+      "name": "sheet_near",
       "command": [
-        "evaluate_kg_scale.py",
-        "--system",
-        "vector_rag",
-        "--answers-only",
-        "--k",
-        "10",
-        "20",
-        "--in-scope-only"
+        "generate_stage3_extra.py",
+        "--kind",
+        "near",
+        "--sheet"
       ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": "o1"
-      },
-      "started_at_utc": "2026-11-11T02:08:19+00:00",
+      "env": {},
+      "started_at_utc": "2026-11-28T13:16:42+00:00",
       "status": "complete",
-      "pid": 20532,
+      "pid": 25120,
       "exit_code": 0,
-      "finished_at_utc": "2026-11-11T02:08:30+00:00"
-    },
-    {
-      "name": "Y3_o2_graphrag_answers",
-      "command": [
-        "evaluate_kg_scale.py",
-        "--system",
-        "graphrag",
-        "--answers-only",
-        "--k",
-        "10",
-        "20",
-        "--in-scope-only"
-      ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": "o2"
-      },
-      "started_at_utc": "2026-11-11T02:08:30+00:00",
-      "status": "complete",
-      "pid": 12260,
-      "exit_code": 0,
-      "finished_at_utc": "2026-11-11T02:08:42+00:00"
-    },
-    {
-      "name": "Y3_o2_vector_rag_answers",
-      "command": [
-        "evaluate_kg_scale.py",
-        "--system",
-        "vector_rag",
-        "--answers-only",
-        "--k",
-        "10",
-        "20",
-        "--in-scope-only"
-      ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": "o2"
-      },
-      "started_at_utc": "2026-11-11T02:08:42+00:00",
-      "status": "complete",
-      "pid": 4912,
-      "exit_code": 0,
-      "finished_at_utc": "2026-11-11T02:08:52+00:00"
-    },
-    {
-      "name": "Y4_answers",
-      "command": [
-        "evaluate_compression.py",
-        "--modes",
-        "base",
-        "kg",
-        "text",
-        "both",
-        "--answers-only"
-      ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": ""
-      },
-      "started_at_utc": "2026-11-11T02:08:52+00:00",
-      "status": "complete",
-      "pid": 316,
-      "exit_code": 0,
-      "finished_at_utc": "2026-11-11T02:08:59+00:00"
-    },
-    {
-      "name": "Y3_original_graphrag_p0",
-      "command": [
-        "evaluate_kg_scale.py",
-        "--system",
-        "graphrag"
-      ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": ""
-      },
-      "started_at_utc": "2026-11-11T02:08:59+00:00",
-      "status": "complete",
-      "pid": 21604,
-      "exit_code": 0,
-      "finished_at_utc": "2026-11-11T04:36:59+00:00"
-    },
-    {
-      "name": "Y3_original_vector_rag_p0",
-      "command": [
-        "evaluate_kg_scale.py",
-        "--system",
-        "vector_rag"
-      ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": ""
-      },
-      "started_at_utc": "2026-11-11T04:36:59+00:00",
-      "status": "complete",
-      "pid": 23544,
-      "exit_code": 0,
-      "finished_at_utc": "2026-11-11T10:04:44+00:00"
-    },
-    {
-      "name": "Y3_o1_graphrag_p0",
-      "command": [
-        "evaluate_kg_scale.py",
-        "--system",
-        "graphrag",
-        "--k",
-        "10",
-        "20",
-        "--in-scope-only"
-      ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": "o1"
-      },
-      "started_at_utc": "2026-11-11T10:04:44+00:00",
-      "status": "complete",
-      "pid": 2840,
-      "exit_code": 0,
-      "finished_at_utc": "2026-11-11T14:02:15+00:00"
-    },
-    {
-      "name": "Y3_o1_vector_rag_p0",
-      "command": [
-        "evaluate_kg_scale.py",
-        "--system",
-        "vector_rag",
-        "--k",
-        "10",
-        "20",
-        "--in-scope-only"
-      ],
-      "env": {
-        "JUDGE_PASS": "0",
-        "KG_ORDER": "o1"
-      },
-      "started_at_utc": "2026-11-11T14:02:15+00:00",
-      "status": "stopped",
-      "pid": 13936,
-      "stopped_at_utc": "2026-11-11T14:09:40+00:00"
+      "finished_at_utc": "2026-11-28T13:16:45+00:00"
     }
   ],
-  "finished_at_utc": "2026-11-11T14:09:40+00:00",
-  "error": "Dừng theo yêu cầu người dùng"
+  "finished_at_utc": "2026-11-28T13:16:45+00:00"
 }

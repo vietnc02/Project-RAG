@@ -1,0 +1,16 @@
+﻿loại câu,chỉ số,n cặp,RAG thuần,Self-RAG,Δ,CI 95%,p,p Holm,ý nghĩa sau Holm
+single-hop,Faithfulness,77,0.893,0.91,+0.016,"[-0.022, +0.059]",0.424,1.000,không
+single-hop,Faithfulness (context thực dùng),77,0.893,0.897,+0.004,"[-0.038, +0.050]",0.891,1.000,không
+single-hop,Answer relevancy,77,0.824,0.818,-0.006,"[-0.015, +0.003]",0.231,1.000,không
+single-hop,Hallucination,77,0.299,0.338,+0.039,"[-0.065, +0.143]",0.538,1.000,không
+single-hop,Answer correctness,77,0.948,0.948,+0.000,"[-0.039, +0.039]",1.000,1.000,không
+multi-hop,Faithfulness,18,0.815,0.828,+0.012,"[-0.035, +0.066]",0.662,1.000,không
+multi-hop,Faithfulness (context thực dùng),18,0.815,0.774,-0.041,"[-0.110, +0.031]",0.256,1.000,không
+multi-hop,Answer relevancy,18,0.812,0.811,-0.000,"[-0.017, +0.017]",0.970,1.000,không
+multi-hop,Hallucination,18,0.889,0.722,-0.167,"[-0.389, +0.056]",0.238,1.000,không
+multi-hop,Answer correctness,18,0.944,0.944,+0.000,"[+0.000, +0.000]",1.000,1.000,không
+cả hai loại,Faithfulness,95,0.878,0.894,+0.016,"[-0.016, +0.051]",0.376,1.000,không
+cả hai loại,Faithfulness (context thực dùng),95,0.878,0.873,-0.005,"[-0.041, +0.034]",0.791,1.000,không
+cả hai loại,Answer relevancy,95,0.822,0.817,-0.005,"[-0.013, +0.003]",0.278,1.000,không
+cả hai loại,Hallucination,95,0.411,0.411,+0.000,"[-0.095, +0.095]",1.000,1.000,không
+cả hai loại,Answer correctness,95,0.947,0.947,+0.000,"[-0.032, +0.032]",1.000,1.000,không

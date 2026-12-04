@@ -19,3 +19,8 @@ results/.s3_smoke/
 results/stage3/**/*.log
 results/stage3/runner.lock
 results/ollama_s3*.log
+
+# Nhật ký câu hỏi và phản hồi của người dùng thử ứng dụng hỏi đáp (app.py)
+results/app/
+results/app_kiemthu/
+results/app_eval/*.log

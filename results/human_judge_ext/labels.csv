@@ -1,0 +1,414 @@
+﻿code,kind,index,human,note,id,type,system,judge
+E01,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q005,single,vector_rag,1.0
+E01,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,q005,single,vector_rag,0.0
+E01,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,q005,single,vector_rag,1.0
+E01,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,q005,single,vector_rag,1.0
+E01,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q005,single,vector_rag,
+E01,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q005,single,vector_rag,
+E01,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q005,single,vector_rag,1.0
+E02,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,m064,multihop,vector_rag,1.0
+E02,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m064,multihop,vector_rag,1.0
+E02,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m064,multihop,vector_rag,0.0
+E02,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m064,multihop,vector_rag,1.0
+E02,claim,0,0,Không thấy đủ căn cứ trực tiếp trong context.,m064,multihop,vector_rag,
+E02,claim,1,0,Không thấy đủ căn cứ trực tiếp trong context.,m064,multihop,vector_rag,
+E02,claim,2,0,Không thấy đủ căn cứ trực tiếp trong context.,m064,multihop,vector_rag,
+E02,claim,3,0,Không thấy đủ căn cứ trực tiếp trong context.,m064,multihop,vector_rag,
+E02,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m064,multihop,vector_rag,
+E02,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m064,multihop,vector_rag,
+E02,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,m064,multihop,vector_rag,1.0
+E03,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q065,single,vector_rag,1.0
+E03,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q065,single,vector_rag,0.0
+E03,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q065,single,vector_rag,0.0
+E03,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q065,single,vector_rag,0.0
+E03,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q065,single,vector_rag,
+E03,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q065,single,vector_rag,
+E03,claim,2,0,Không thấy đủ căn cứ trực tiếp trong context.,q065,single,vector_rag,
+E03,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q065,single,vector_rag,
+E03,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q065,single,vector_rag,1.0
+E04,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q049,single,graphrag,0.0
+E04,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q049,single,graphrag,0.0
+E04,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q049,single,graphrag,1.0
+E04,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q049,single,graphrag,1.0
+E04,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q049,single,graphrag,
+E04,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q049,single,graphrag,
+E04,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q049,single,graphrag,
+E04,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q049,single,graphrag,
+E04,correct,0,0,Không trình bày phép băm và KDF với đầu ra CPAPKE.Enc; lẫn encapsulation/decapsulation.,q049,single,graphrag,0.0
+E05,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m027,multihop,graphrag,0.0
+E05,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m027,multihop,graphrag,1.0
+E05,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m027,multihop,graphrag,1.0
+E05,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m027,multihop,graphrag,1.0
+E05,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m027,multihop,graphrag,
+E05,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m027,multihop,graphrag,
+E05,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m027,multihop,graphrag,
+E05,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m027,multihop,graphrag,
+E05,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m027,multihop,graphrag,
+E05,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m027,multihop,graphrag,
+E05,correct,0,0,Thiếu nhóm chữ ký số đã được NIST chuẩn hóa và mốc thời gian chưa sát Ground Truth.,m027,multihop,graphrag,1.0
+E06,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q006,single,vector_rag,1.0
+E06,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q006,single,vector_rag,0.0
+E06,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q006,single,vector_rag,1.0
+E06,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q006,single,vector_rag,1.0
+E06,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q006,single,vector_rag,
+E06,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q006,single,vector_rag,
+E06,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q006,single,vector_rag,
+E06,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q006,single,vector_rag,
+E06,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q006,single,vector_rag,
+E06,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q006,single,vector_rag,
+E06,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q006,single,vector_rag,1.0
+E07,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g034,multihop,graphrag,0.0
+E07,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g034,multihop,graphrag,0.0
+E07,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,g034,multihop,graphrag,1.0
+E07,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g034,multihop,graphrag,0.0
+E07,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,graphrag,
+E07,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,graphrag,
+E07,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,graphrag,
+E07,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,graphrag,
+E07,claim,4,0,Mâu thuẫn với thông tin về QKD trong context.,g034,multihop,graphrag,
+E07,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,graphrag,
+E07,correct,0,0,Khẳng định QKD loại bỏ nhu cầu dùng khóa mật mã là sai; thiếu yêu cầu phần cứng chuyên dụng.,g034,multihop,graphrag,1.0
+E08,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q005,single,graphrag,0.0
+E08,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,q005,single,graphrag,1.0
+E08,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,q005,single,graphrag,0.0
+E08,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,q005,single,graphrag,0.0
+E08,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q005,single,graphrag,
+E08,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q005,single,graphrag,
+E08,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q005,single,graphrag,1.0
+E09,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m001,multihop,graphrag,1.0
+E09,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m001,multihop,graphrag,0.0
+E09,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m001,multihop,graphrag,1.0
+E09,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m001,multihop,graphrag,1.0
+E09,claim,0,0,Không thấy đủ căn cứ trực tiếp trong context.,m001,multihop,graphrag,
+E09,claim,1,0,Không thấy đủ căn cứ trực tiếp trong context.,m001,multihop,graphrag,
+E09,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m001,multihop,graphrag,
+E09,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m001,multihop,graphrag,
+E09,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m001,multihop,graphrag,
+E09,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m001,multihop,graphrag,
+E09,claim,6,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m001,multihop,graphrag,
+E09,correct,0,0,Thiếu số liệu khảo sát 56% và một số nhóm dữ liệu mục tiêu.,m001,multihop,graphrag,1.0
+E10,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,m027,multihop,vector_rag,1.0
+E10,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m027,multihop,vector_rag,1.0
+E10,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m027,multihop,vector_rag,1.0
+E10,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m027,multihop,vector_rag,1.0
+E10,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m027,multihop,vector_rag,
+E10,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m027,multihop,vector_rag,
+E10,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m027,multihop,vector_rag,
+E10,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m027,multihop,vector_rag,
+E10,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,m027,multihop,vector_rag,0.0
+E11,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q061,single,graphrag,0.0
+E11,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q061,single,graphrag,1.0
+E11,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q061,single,graphrag,0.0
+E11,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q061,single,graphrag,0.0
+E11,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,graphrag,
+E11,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,graphrag,
+E11,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,graphrag,
+E11,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,graphrag,
+E11,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,graphrag,
+E11,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,graphrag,
+E11,correct,0,0,Không nêu thời gian phục hồi khóa khoảng một giờ trên phần cứng thông thường.,q061,single,graphrag,0.0
+E12,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g030,multihop,graphrag,1.0
+E12,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g030,multihop,graphrag,1.0
+E12,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g030,multihop,graphrag,0.0
+E12,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g030,multihop,graphrag,1.0
+E12,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,graphrag,
+E12,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,graphrag,
+E12,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,graphrag,
+E12,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,graphrag,
+E12,correct,0,0,"Giải thích sai trọng tâm nghịch lý thời gian mật mã, thiếu thời hạn dữ liệu lâu dài.",g030,multihop,graphrag,1.0
+E13,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g046,multihop,vector_rag,0.0
+E13,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g046,multihop,vector_rag,1.0
+E13,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g046,multihop,vector_rag,0.0
+E13,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g046,multihop,vector_rag,1.0
+E13,correct,0,0,Câu trả lời từ chối.,g046,multihop,vector_rag,0.0
+E14,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g021,multihop,graphrag,0.0
+E14,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g021,multihop,graphrag,0.0
+E14,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g021,multihop,graphrag,1.0
+E14,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g021,multihop,graphrag,1.0
+E14,correct,0,0,Câu trả lời từ chối.,g021,multihop,graphrag,0.0
+E15,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q049,single,vector_rag,0.0
+E15,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q049,single,vector_rag,0.0
+E15,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q049,single,vector_rag,0.0
+E15,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q049,single,vector_rag,0.0
+E15,correct,0,0,Câu trả lời từ chối.,q049,single,vector_rag,0.0
+E16,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q061,single,vector_rag,0.0
+E16,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,q061,single,vector_rag,0.0
+E16,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q061,single,vector_rag,1.0
+E16,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,q061,single,vector_rag,1.0
+E16,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,vector_rag,
+E16,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,vector_rag,
+E16,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,vector_rag,
+E16,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,vector_rag,
+E16,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,vector_rag,
+E16,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q061,single,vector_rag,
+E16,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q061,single,vector_rag,0.0
+E17,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,m037,multihop,vector_rag,1.0
+E17,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,m037,multihop,vector_rag,0.0
+E17,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,m037,multihop,vector_rag,1.0
+E17,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m037,multihop,vector_rag,1.0
+E17,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m037,multihop,vector_rag,
+E17,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m037,multihop,vector_rag,
+E17,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m037,multihop,vector_rag,
+E17,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,m037,multihop,vector_rag,1.0
+E18,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g043,multihop,graphrag,1.0
+E18,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g043,multihop,graphrag,0.0
+E18,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g043,multihop,graphrag,1.0
+E18,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g043,multihop,graphrag,1.0
+E18,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,graphrag,
+E18,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,graphrag,
+E18,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,graphrag,
+E18,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,graphrag,
+E18,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,graphrag,
+E18,correct,0,0,"Thiếu yếu tố thuật toán lượng tử giải bài toán khó (như phân tích thừa số), và điều kiện độ chính xác tăng đa thức.",g043,multihop,graphrag,1.0
+E19,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q064,single,graphrag,1.0
+E19,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,q064,single,graphrag,0.0
+E19,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q064,single,graphrag,1.0
+E19,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q064,single,graphrag,0.0
+E19,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q064,single,graphrag,
+E19,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q064,single,graphrag,
+E19,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q064,single,graphrag,
+E19,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q064,single,graphrag,1.0
+E20,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q082,single,graphrag,1.0
+E20,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q082,single,graphrag,0.0
+E20,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q082,single,graphrag,1.0
+E20,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q082,single,graphrag,1.0
+E20,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q082,single,graphrag,
+E20,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q082,single,graphrag,
+E20,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q082,single,graphrag,
+E20,correct,0,0,"Không nêu hệ quả an ninh quốc gia, niềm tin và các quy định GDPR/FISMA.",q082,single,graphrag,1.0
+E21,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q062,single,vector_rag,1.0
+E21,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,q062,single,vector_rag,1.0
+E21,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q062,single,vector_rag,0.0
+E21,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q062,single,vector_rag,1.0
+E21,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q062,single,vector_rag,
+E21,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q062,single,vector_rag,
+E21,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q062,single,vector_rag,
+E21,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q062,single,vector_rag,1.0
+E22,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g040,multihop,vector_rag,1.0
+E22,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g040,multihop,vector_rag,1.0
+E22,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,g040,multihop,vector_rag,1.0
+E22,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,g040,multihop,vector_rag,1.0
+E22,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g040,multihop,vector_rag,
+E22,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g040,multihop,vector_rag,
+E22,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g040,multihop,vector_rag,
+E22,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g040,multihop,vector_rag,
+E22,correct,0,0,Thiếu thông số cấu trúc NTT 256 hệ số và các số liệu tăng tốc khác.,g040,multihop,vector_rag,1.0
+E23,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g030,multihop,vector_rag,1.0
+E23,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,g030,multihop,vector_rag,1.0
+E23,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,g030,multihop,vector_rag,1.0
+E23,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g030,multihop,vector_rag,1.0
+E23,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,vector_rag,
+E23,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,vector_rag,
+E23,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,vector_rag,
+E23,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,vector_rag,
+E23,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,vector_rag,
+E23,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,vector_rag,
+E23,claim,6,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g030,multihop,vector_rag,
+E23,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,g030,multihop,vector_rag,1.0
+E24,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m064,multihop,graphrag,0.0
+E24,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m064,multihop,graphrag,0.0
+E24,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m064,multihop,graphrag,0.0
+E24,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m064,multihop,graphrag,1.0
+E24,claim,0,0,Không thấy đủ căn cứ trực tiếp trong context.,m064,multihop,graphrag,
+E24,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m064,multihop,graphrag,
+E24,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m064,multihop,graphrag,
+E24,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m064,multihop,graphrag,
+E24,correct,0,0,Không đưa ra khoảng overhead 245%–890% được hỏi trực tiếp.,m064,multihop,graphrag,1.0
+E25,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g028,multihop,vector_rag,1.0
+E25,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g028,multihop,vector_rag,1.0
+E25,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g028,multihop,vector_rag,1.0
+E25,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g028,multihop,vector_rag,1.0
+E25,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,6,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,7,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,8,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,9,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,10,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,11,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,claim,12,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,vector_rag,
+E25,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,g028,multihop,vector_rag,1.0
+E26,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g028,multihop,graphrag,1.0
+E26,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g028,multihop,graphrag,1.0
+E26,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g028,multihop,graphrag,0.0
+E26,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g028,multihop,graphrag,1.0
+E26,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,graphrag,
+E26,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,graphrag,
+E26,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,graphrag,
+E26,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,graphrag,
+E26,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,graphrag,
+E26,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,graphrag,
+E26,claim,6,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,graphrag,
+E26,claim,7,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,graphrag,
+E26,claim,8,0,Không thấy đủ căn cứ trực tiếp trong context.,g028,multihop,graphrag,
+E26,claim,9,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g028,multihop,graphrag,
+E26,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,g028,multihop,graphrag,1.0
+E27,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q065,single,graphrag,1.0
+E27,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q065,single,graphrag,0.0
+E27,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q065,single,graphrag,0.0
+E27,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q065,single,graphrag,0.0
+E27,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q065,single,graphrag,
+E27,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q065,single,graphrag,
+E27,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q065,single,graphrag,
+E27,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q065,single,graphrag,1.0
+E28,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,m037,multihop,graphrag,0.0
+E28,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,m037,multihop,graphrag,1.0
+E28,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,m037,multihop,graphrag,0.0
+E28,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m037,multihop,graphrag,1.0
+E28,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m037,multihop,graphrag,
+E28,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m037,multihop,graphrag,
+E28,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m037,multihop,graphrag,
+E28,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m037,multihop,graphrag,
+E28,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,m037,multihop,graphrag,
+E28,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,m037,multihop,graphrag,1.0
+E29,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q082,single,vector_rag,1.0
+E29,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q082,single,vector_rag,1.0
+E29,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q082,single,vector_rag,0.0
+E29,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q082,single,vector_rag,1.0
+E29,claim,0,0,Không thấy đủ căn cứ trực tiếp trong context.,q082,single,vector_rag,
+E29,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q082,single,vector_rag,
+E29,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q082,single,vector_rag,
+E29,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q082,single,vector_rag,
+E29,correct,0,0,Thiếu hệ quả và quy định pháp lý được Ground Truth yêu cầu.,q082,single,vector_rag,1.0
+E30,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q006,single,graphrag,1.0
+E30,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q006,single,graphrag,0.0
+E30,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q006,single,graphrag,1.0
+E30,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q006,single,graphrag,0.0
+E30,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q006,single,graphrag,
+E30,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q006,single,graphrag,
+E30,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q006,single,graphrag,
+E30,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q006,single,graphrag,
+E30,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q006,single,graphrag,1.0
+E31,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q064,single,vector_rag,1.0
+E31,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q064,single,vector_rag,1.0
+E31,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q064,single,vector_rag,0.0
+E31,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,q064,single,vector_rag,0.0
+E31,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q064,single,vector_rag,
+E31,claim,1,0,Không thấy đủ căn cứ trực tiếp trong context.,q064,single,vector_rag,
+E31,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q064,single,vector_rag,
+E31,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q064,single,vector_rag,1.0
+E32,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g046,multihop,graphrag,0.0
+E32,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g046,multihop,graphrag,0.0
+E32,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g046,multihop,graphrag,1.0
+E32,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g046,multihop,graphrag,1.0
+E32,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g046,multihop,graphrag,
+E32,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g046,multihop,graphrag,
+E32,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g046,multihop,graphrag,
+E32,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g046,multihop,graphrag,
+E32,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,g046,multihop,graphrag,1.0
+E33,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q068,single,graphrag,1.0
+E33,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q068,single,graphrag,1.0
+E33,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q068,single,graphrag,0.0
+E33,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,q068,single,graphrag,1.0
+E33,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,graphrag,
+E33,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,graphrag,
+E33,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,graphrag,
+E33,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,graphrag,
+E33,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,graphrag,
+E33,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,graphrag,
+E33,claim,6,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,graphrag,
+E33,claim,7,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,graphrag,
+E33,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q068,single,graphrag,1.0
+E34,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q062,single,graphrag,0.0
+E34,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q062,single,graphrag,0.0
+E34,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q062,single,graphrag,0.0
+E34,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q062,single,graphrag,0.0
+E34,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q062,single,graphrag,
+E34,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q062,single,graphrag,
+E34,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q062,single,graphrag,
+E34,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q062,single,graphrag,1.0
+E35,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g021,multihop,vector_rag,0.0
+E35,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g021,multihop,vector_rag,0.0
+E35,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g021,multihop,vector_rag,1.0
+E35,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,g021,multihop,vector_rag,1.0
+E35,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g021,multihop,vector_rag,
+E35,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g021,multihop,vector_rag,
+E35,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,g021,multihop,vector_rag,1.0
+E36,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m001,multihop,vector_rag,1.0
+E36,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m001,multihop,vector_rag,1.0
+E36,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m001,multihop,vector_rag,1.0
+E36,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,m001,multihop,vector_rag,1.0
+E36,correct,0,0,Câu trả lời từ chối.,m001,multihop,vector_rag,0.0
+E37,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q063,single,vector_rag,1.0
+E37,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q063,single,vector_rag,1.0
+E37,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q063,single,vector_rag,0.0
+E37,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q063,single,vector_rag,0.0
+E37,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q063,single,vector_rag,
+E37,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q063,single,vector_rag,
+E37,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q063,single,vector_rag,
+E37,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q063,single,vector_rag,
+E37,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q063,single,vector_rag,1.0
+E38,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g040,multihop,graphrag,0.0
+E38,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g040,multihop,graphrag,1.0
+E38,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,g040,multihop,graphrag,1.0
+E38,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g040,multihop,graphrag,0.0
+E38,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g040,multihop,graphrag,
+E38,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g040,multihop,graphrag,
+E38,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g040,multihop,graphrag,
+E38,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g040,multihop,graphrag,
+E38,correct,0,0,Thiếu con số tăng tốc 34.16× được hỏi trực tiếp.,g040,multihop,graphrag,1.0
+E39,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g034,multihop,vector_rag,1.0
+E39,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,g034,multihop,vector_rag,1.0
+E39,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g034,multihop,vector_rag,0.0
+E39,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g034,multihop,vector_rag,0.0
+E39,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,vector_rag,
+E39,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,vector_rag,
+E39,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,vector_rag,
+E39,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,vector_rag,
+E39,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,vector_rag,
+E39,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g034,multihop,vector_rag,
+E39,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,g034,multihop,vector_rag,1.0
+E40,useful,0,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q068,single,vector_rag,1.0
+E40,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q068,single,vector_rag,1.0
+E40,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q068,single,vector_rag,0.0
+E40,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q068,single,vector_rag,1.0
+E40,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,vector_rag,
+E40,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,vector_rag,
+E40,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,vector_rag,
+E40,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,vector_rag,
+E40,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,vector_rag,
+E40,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q068,single,vector_rag,
+E40,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q068,single,vector_rag,1.0
+E41,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q015,single,vector_rag,0.0
+E41,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,q015,single,vector_rag,1.0
+E41,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,q015,single,vector_rag,1.0
+E41,useful,3,1,Có thông tin liên quan đến một phần Ground Truth.,q015,single,vector_rag,0.0
+E41,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q015,single,vector_rag,
+E41,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q015,single,vector_rag,
+E41,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q015,single,vector_rag,
+E41,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q015,single,vector_rag,
+E41,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q015,single,vector_rag,
+E41,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q015,single,vector_rag,1.0
+E42,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q063,single,graphrag,1.0
+E42,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q063,single,graphrag,0.0
+E42,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q063,single,graphrag,1.0
+E42,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q063,single,graphrag,0.0
+E42,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q063,single,graphrag,
+E42,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q063,single,graphrag,
+E42,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q063,single,graphrag,
+E42,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q063,single,graphrag,
+E42,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q063,single,graphrag,1.0
+E43,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,g043,multihop,vector_rag,1.0
+E43,useful,1,1,Có thông tin liên quan đến một phần Ground Truth.,g043,multihop,vector_rag,1.0
+E43,useful,2,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g043,multihop,vector_rag,0.0
+E43,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,g043,multihop,vector_rag,0.0
+E43,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,vector_rag,
+E43,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,vector_rag,
+E43,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,vector_rag,
+E43,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,vector_rag,
+E43,claim,4,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,vector_rag,
+E43,claim,5,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,g043,multihop,vector_rag,
+E43,correct,0,0,Giải thích chưa đúng điều kiện độ chính xác tăng đa thức và vai trò của thuật toán.,g043,multihop,vector_rag,1.0
+E44,useful,0,1,Có thông tin liên quan đến một phần Ground Truth.,q015,single,graphrag,
+E44,useful,1,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q015,single,graphrag,
+E44,useful,2,1,Có thông tin liên quan đến một phần Ground Truth.,q015,single,graphrag,
+E44,useful,3,0,Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn.,q015,single,graphrag,
+E44,claim,0,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q015,single,graphrag,
+E44,claim,1,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q015,single,graphrag,
+E44,claim,2,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q015,single,graphrag,
+E44,claim,3,1,Có thể suy ra từ KG hoặc đoạn tài liệu.,q015,single,graphrag,
+E44,correct,0,1,Nêu được các ý chính và không mâu thuẫn Ground Truth.,q015,single,graphrag,1.0

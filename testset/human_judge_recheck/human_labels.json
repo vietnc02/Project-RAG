@@ -1,0 +1,363 @@
+{
+ "sheet_id": "60b9e9fb2613",
+ "n_total": 50,
+ "n_done": 50,
+ "labels": [
+  {
+   "code": "R01",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R01",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R01",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R01",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R01",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Sai ví dụ mạng liên đô thị so với Ground Truth (DARPA, Trieste, Tokyo)."
+  },
+  {
+   "code": "R02",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R02",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R02",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R02",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R02",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Thiếu đặc điểm khai thác kênh công suất và triển khai từng được cho là kháng tấn công."
+  },
+  {
+   "code": "R03",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R03",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R03",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R03",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R03",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Không giải thích WOTS+, FORS và Hypertree tạo chữ ký phi trạng thái."
+  },
+  {
+   "code": "R04",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R04",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R04",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R04",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R04",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "R05",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R05",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R05",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R05",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R05",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Không mô tả công khai so sánh mẫu bit ngẫu nhiên để phát hiện nghe lén."
+  },
+  {
+   "code": "R06",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R06",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R06",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R06",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R06",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "R07",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R07",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R07",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R07",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R07",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "Câu trả lời từ chối."
+  },
+  {
+   "code": "R08",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R08",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R08",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R08",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R08",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "R09",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R09",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R09",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R09",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R09",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  },
+  {
+   "code": "R10",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R10",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R10",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "Không tìm thấy sự kiện cụ thể của Ground Truth trong đoạn."
+  },
+  {
+   "code": "R10",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "Có thông tin liên quan đến một phần Ground Truth."
+  },
+  {
+   "code": "R10",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "Nêu được các ý chính và không mâu thuẫn Ground Truth."
+  }
+ ],
+ "provenance": {
+  "method": "Người chấm nhập nhãn trực tiếp vào file JSON (không qua nút Xuất của phiếu), tệp gốc 'Phiếu 1.json' ngày 19/11/2026.",
+  "edits": [],
+  "independent": true,
+  "independence_note": "Người chấm xác nhận (28/11/2026): chấm độc lập từ đầu, không xem nhãn Codex (testset/human_judge_ext/codex_labels.json) khi chấm."
+ }
+}
