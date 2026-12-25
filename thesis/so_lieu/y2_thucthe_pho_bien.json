@@ -1,0 +1,56 @@
+{
+ "threshold": 50,
+ "median_chunks_per_entity": 1.0,
+ "top": [
+  [
+   "PQC",
+   133
+  ],
+  [
+   "Shor’s algorithm",
+   125
+  ],
+  [
+   "quantum computer",
+   120
+  ],
+  [
+   "Kyber",
+   119
+  ]
+ ],
+ "co_thuc_the_pho_bien": {
+  "n": 151,
+  "graphrag": {
+   "gold_chunk_recall": 0.437,
+   "ci": [
+    0.364,
+    0.51
+   ]
+  },
+  "vector_rag": {
+   "gold_chunk_recall": 0.632,
+   "ci": [
+    0.556,
+    0.705
+   ]
+  }
+ },
+ "khong": {
+  "n": 103,
+  "graphrag": {
+   "gold_chunk_recall": 0.563,
+   "ci": [
+    0.471,
+    0.655
+   ]
+  },
+  "vector_rag": {
+   "gold_chunk_recall": 0.757,
+   "ci": [
+    0.675,
+    0.83
+   ]
+  }
+ }
+}

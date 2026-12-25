@@ -91,7 +91,7 @@ PROMPT_NAMES = {id(EXTRACT_CLAIMS): "extract_claims", id(VERIFY_CLAIMS): "verify
 # Judge failure = lần gọi không trả đủ verdict hợp lệ: status khác "ok" hoặc missing > 0.
 #   status          ok / json_error (JSON hỏng, vd. đầu ra bị cắt ở num_predict) / ollama_error
 #   prompt_tokens   prompt_eval_count của Ollama; done_reason = "length" nghĩa là đầu ra bị cắt ở num_predict
-#   missing         số claim / đoạn văn judge không trả verdict (bị tính là "không hỗ trợ" / "không hữu ích")
+#   missing         số claim / đoạn văn judge không trả verdict (vẫn thiếu sau khi thử lại thì bị loại khỏi mẫu số)
 #   truncated       prompt dài hơn num_ctx: Ollama cắt prompt mà KHÔNG báo lỗi, chỉ giữ đúng num_ctx // 2 + 2 token
 #                   (đã thử với Ollama 0.40.4: prompt tới ~3.900 token giữ nguyên, dài hơn 4.096 còn đúng 2.050)
 # Lần gọi lỗi được thử lại tối đa JUDGE_RETRIES lần với seed khác (cùng seed thì judge
@@ -142,7 +142,7 @@ def judge(prompt, attempt: int | None = None, **kw) -> dict:
 
 
 def note_missing(expected: int, got: int):
-    """Ghi vào lần gọi judge vừa xong: judge trả thiếu verdict (thiếu = tính là "không")."""
+    """Ghi vào lần gọi judge vừa xong: judge trả thiếu verdict (mục thiếu bị loại khỏi mẫu số, xem judge_verdicts)."""
     if JUDGE_LOG:
         JUDGE_LOG[-1].update(expected=expected, missing=expected - got)
 
@@ -195,8 +195,8 @@ def judge_log_md(out: Path) -> list[str]:
     t = judge_log_table(paths)
     return ["## Judge failures và truncate (log judge)\n", t.to_markdown(index=False), "",
             f"*judge_failures: số lần gọi judge không trả đủ verdict hợp lệ = json_error (JSON hỏng) + ollama_error "
-            f"(Ollama huỷ lần sinh) + lần gọi thiếu verdict; verdicts_missing: số claim / đoạn văn không có verdict (bị "
-            f"tính là \"không\"); output_cut: đầu ra chạm num_predict; truncated_prompt: prompt dài hơn num_ctx = "
+            f"(Ollama huỷ lần sinh) + lần gọi thiếu verdict; verdicts_missing: số claim / đoạn văn không có verdict ở lần "
+            f"thử đó (vẫn thiếu sau khi thử lại thì bị loại khỏi mẫu số, không tính là \"không\"); output_cut: đầu ra chạm num_predict; truncated_prompt: prompt dài hơn num_ctx = "
             f"{config.NUM_CTX} bị Ollama cắt. Chỉ gồm các câu được chấm sau khi có log.*\n"]
 
 

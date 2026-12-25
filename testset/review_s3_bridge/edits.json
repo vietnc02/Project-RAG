@@ -1,0 +1,12 @@
+{
+  "b011": {
+    "question": "Why does IPsec-encrypted network traffic that is archived for long periods remain exposed to a harvest-now, decrypt-later risk, and what measures are being taken to bring quantum-safe cryptography to protocols such as IPsec?",
+    "ground_truth": "Session keys may be ephemeral, but the encrypted traffic blobs (for example, traffic protected with AES-256 in IPsec) stored in compliance logs, CDN caches and network monitoring systems persist for years. This archived ciphertext creates the harvest-now, decrypt-later vulnerability window, because the keys protecting it may later become vulnerable to Grover-accelerated brute force. To address the transition, standards bodies such as the IETF are developing standards for post-quantum cryptography in protocols including TLS, IPsec and SSH, and as of 2025 some Certificate Authorities have begun issuing hybrid certificates containing both classical and post-quantum public keys as an intermediate step.",
+    "edit_basis": "human_review_note: tập trung vào dữ liệu IPsec đã mã hoá được lưu trữ lâu dài; không nhầm khoá phiên với dữ liệu đã mã hoá"
+  },
+  "b004": {
+    "question": "Which defence strategies are proposed to mitigate adversarial attacks on quantum machine learning (QML) in network functions, and which cryptographic requirements do the NIS2 and DORA regulations impose on organizations?",
+    "ground_truth": "To mitigate attacks on QML-assisted network functions, such as quantum kernel poisoning, backdoor attacks and adversarial noise, the study proposes defence strategies including quantum-safe cryptography, data sanitization, adversarial training, defensive distillation and gradient masking in quantum circuit design. Separately, NIS2 requires cryptographic policies based on the state of the art, cryptographic agility mechanisms enabling rapid algorithm changes, key management procedures and lifecycle, and annual cryptographic policy reviews, while DORA requires robust cryptographic controls for financial services, continuous testing of cryptographic implementations and incident reporting for cryptographic failures.",
+    "edit_basis": "human_review_note: phân biệt biện pháp phòng vệ QML với yêu cầu quản trị mật mã của NIS2/DORA"
+  }
+}

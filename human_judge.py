@@ -3,6 +3,11 @@
     python human_judge.py --make     # tạo phiếu chấm testset/human_judge/phieu_cham.html (+ key.json)
     #   -> mở phiếu bằng trình duyệt, chấm, bấm "Xuất JSON" -> lưu file vào testset/human_judge/human_labels.json
     python human_judge.py --score    # so với judge -> results/human_judge/ (human_judge.md, agreement.csv, ...)
+    python human_judge.py --make --ext    # đợt 2: thêm 22 câu hỏi (44 câu trả lời) -> testset/human_judge_ext/
+    python human_judge.py --score --ext   # chấm đợt 2 riêng -> results/human_judge_ext/
+    python human_judge.py --score-all     # gộp đợt 1 + đợt 2 (40 câu hỏi, 80 câu trả lời) -> results/human_judge_all/
+    python human_judge.py --make --recheck    # chấm lại mù 10 câu trả lời đợt 1 -> testset/human_judge_recheck/
+    python human_judge.py --score --recheck   # độ nhất quán giữa hai lần chấm -> results/human_judge_recheck/
 
 Mẫu: 9 câu single-hop + 9 câu multi-hop (seed 42) trong 62 câu có đáp án của ý 2; mỗi câu chấm câu trả lời của CẢ
 HAI hệ (Vector RAG, GraphRAG) -> 36 câu trả lời. Thứ tự xáo trộn, phiếu không ghi tên hệ thống và không có điểm của
@@ -36,6 +41,12 @@ TEMPLATE = DIR / "template.html"   # khuôn phiếu chấm (HTML + JS); --make c
 OUT = config.RESULTS_DIR / "human_judge"
 SYSTEMS = ("vector_rag", "graphrag")
 N_PER_TYPE = 9
+# Đợt 2 (--ext, kế hoạch sau giai đoạn 3, bước B): thêm N_EXT câu mỗi loại, không trùng 18 câu đợt 1, cân bằng ca
+# truy xuất tốt (cả hai hệ lấy được đoạn gốc) / kém (ít nhất một hệ trượt) -> tổng 40 câu hỏi, 80 câu trả lời.
+EXT_DIR = config.PROJECT_DIR / "testset" / "human_judge_ext"
+EXT_SHEET, EXT_KEY, EXT_LABELS = EXT_DIR / "phieu_cham.html", EXT_DIR / "key.json", EXT_DIR / "human_labels.json"
+EXT_OUT, ALL_OUT = config.RESULTS_DIR / "human_judge_ext", config.RESULTS_DIR / "human_judge_all"
+N_EXT = 11
 
 GUIDE = [
     ("Mục đích", "Đối chiếu LLM-judge (llama3.1:8b) với human judge trên 36 câu trả lời của nội dung 2. Chấm độc lập: "
@@ -75,12 +86,51 @@ def eligible() -> dict[str, list[dict]]:
     return {qt: sorted((t for t in items if t["type"] == qt), key=lambda t: t["id"]) for qt in ("single", "multihop")}
 
 
-def make(force=False):
-    if LABELS.exists() and not force:
-        raise SystemExit(f"{LABELS} đã có (đã chấm). Dùng --force để tạo lại phiếu (nhãn cũ có thể không còn khớp).")
-    rng = random.Random(config.SEED)
-    by_type = eligible()
-    sample = [t for qt in ("single", "multihop") for t in rng.sample(by_type[qt], N_PER_TYPE)]
+def guide_ext(n_answers: int) -> list:
+    """Hướng dẫn của phiếu đợt 2: như GUIDE, đổi số câu, thời gian, thư mục và lệnh chấm."""
+    lo, hi = n_answers * 4 / 60, n_answers * 5 / 60
+    rep = [("36 câu trả lời của nội dung 2", f"{n_answers} câu trả lời bổ sung của nội dung 2 (đợt 2; không trùng 36 "
+                                             f"câu trả lời đã chấm ở đợt 1)"),
+           ("2,5–3 giờ cho cả phiếu", f"{lo:.1f}–{hi:.1f} giờ cho cả phiếu, nên chia làm nhiều buổi".replace(".", ",")),
+           ("testset/human_judge/", "testset/human_judge_ext/"),
+           ("python human_judge.py --score.", "python human_judge.py --ext --score (đợt 2) và python human_judge.py "
+                                              "--score-all (gộp hai đợt).")]
+    out = []
+    for k, v in GUIDE:
+        for a, b in rep:
+            v = v.replace(a, b)
+        out.append((k, v))
+    return out
+
+
+def ext_sample(rng) -> list[dict]:
+    """Đợt 2: N_EXT câu mỗi loại ngoài 18 câu đợt 1, chia đều ca truy xuất tốt / kém (theo gold chunk, không qua judge)."""
+    used = {c["id"] for c in json.loads(KEY.read_text(encoding="utf-8"))["cases"].values()}
+    sc = {s: load_jsonl(SRC / f"scores_{s}.jsonl") for s in SYSTEMS}
+    sample = []
+    for k, qt in enumerate(("single", "multihop")):
+        pool = [t for t in eligible()[qt] if t["id"] not in used]
+        good = [t for t in pool if all((sc[s][t["id"]].get("gold_chunk_recall") or 0) > 0 for s in SYSTEMS)]
+        bad = [t for t in pool if t not in good]
+        n_good = N_EXT // 2 + (k % 2)          # single: 5 tốt + 6 kém; multi-hop: 6 tốt + 5 kém
+        for stratum, n in ((good, n_good), (bad, N_EXT - n_good)):
+            if len(stratum) < n:
+                raise SystemExit(f"{qt}: chỉ còn {len(stratum)} câu trong một nhóm truy xuất, cần {n}.")
+            sample += [{**t, "retrieval_stratum": "tot" if stratum is good else "kem"} for t in rng.sample(stratum, n)]
+    return sample
+
+
+def make(force=False, ext=False):
+    labels, sheet, key_path = (EXT_LABELS, EXT_SHEET, EXT_KEY) if ext else (LABELS, SHEET, KEY)
+    if labels.exists() and not force:
+        raise SystemExit(f"{labels} đã có (đã chấm). Dùng --force để tạo lại phiếu (nhãn cũ có thể không còn khớp).")
+    if ext:
+        rng = random.Random(config.SEED + 1)   # khác seed đợt 1
+        sample = ext_sample(rng)
+    else:
+        rng = random.Random(config.SEED)
+        by_type = eligible()
+        sample = [t for qt in ("single", "multihop") for t in rng.sample(by_type[qt], N_PER_TYPE)]
     answers = {s: load_jsonl(SRC / f"answers_{s}.jsonl") for s in SYSTEMS}
     scores = {s: load_jsonl(SRC / f"scores_{s}.jsonl") for s in SYSTEMS}
     cases = [(t, s) for t in sample for s in SYSTEMS]
@@ -88,11 +138,11 @@ def make(force=False):
 
     data, key_cases = [], {}
     for n, (t, s) in enumerate(cases, 1):
-        code = f"H{n:02d}"
+        code = f"{'E' if ext else 'H'}{n:02d}"
         a = answers[s][t["id"]]
         claims = scores[s][t["id"]].get("claims") or []
         key_cases[code] = {"id": t["id"], "type": t["type"], "system": s, "n_passages": len(a["contexts"]),
-                           "claims": claims}
+                           "claims": claims, **({"retrieval_stratum": t["retrieval_stratum"]} if ext else {})}
         data.append({"code": code, "question": t["question"], "reference": t["ground_truth"], "answer": a["answer"],
                      "kg": a.get("kg_context") or None,
                      # văn bản trích từ PDF xuống dòng theo khổ trang: nối lại, giữ dòng trống (ngắt đoạn)
@@ -100,19 +150,109 @@ def make(force=False):
                                    "text": re.sub(r"(?<!\n)\n(?!\n)", " ", c["text"])} for c in a["contexts"]],
                      "claims": claims})
     sheet_id = hashlib.sha256(json.dumps(data, ensure_ascii=False).encode()).hexdigest()[:12]
-    payload = json.dumps({"sheet_id": sheet_id, "guide": GUIDE, "cases": data}, ensure_ascii=False)
+    payload = json.dumps({"sheet_id": sheet_id, "guide": guide_ext(len(cases)) if ext else GUIDE, "cases": data},
+                         ensure_ascii=False)
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/", payload.replace("</", "<\\/"), 1)
-    DIR.mkdir(parents=True, exist_ok=True)
-    SHEET.write_text(html, encoding="utf-8")
-    KEY.write_text(json.dumps({"seed": config.SEED, "source": "results/kg30", "sheet_id": sheet_id,
-                               "cases": key_cases}, ensure_ascii=False, indent=1), encoding="utf-8")
+    sheet.parent.mkdir(parents=True, exist_ok=True)
+    sheet.write_text(html, encoding="utf-8")
+    key_path.write_text(json.dumps({"seed": config.SEED + 1 if ext else config.SEED, "source": "results/kg30",
+                                    "sheet_id": sheet_id, "cases": key_cases}, ensure_ascii=False, indent=1),
+                        encoding="utf-8")
     n_lab = sum(c["n_passages"] + len(c["claims"]) + 1 for c in key_cases.values())
-    print(f"Đã tạo {SHEET} ({len(cases)} câu trả lời, {n_lab} ô cần chấm) và {KEY}")
+    print(f"Đã tạo {sheet} ({len(cases)} câu trả lời, {n_lab} ô cần chấm) và {key_path}")
+
+
+# ---------------- Chấm lại một phần đợt 1 (độ nhất quán của người chấm) ----------------
+# Tỉ lệ "passage hữu ích" của người chấm ở đợt 1 (20%) thấp hơn nhiều so với đợt 2 (65–67%), trong khi judge ổn định
+# (53% so với 57–60%). Chấm lại mù N_RECHECK câu trả lời của đợt 1 (passage + đúng / sai, bỏ claim) để đo độ nhất quán.
+RC_DIR = config.PROJECT_DIR / "testset" / "human_judge_recheck"
+RC_SHEET, RC_KEY, RC_LABELS = RC_DIR / "phieu_cham.html", RC_DIR / "key.json", RC_DIR / "human_labels.json"
+RC_OUT = config.RESULTS_DIR / "human_judge_recheck"
+N_RECHECK = 10
+GUIDE_RC = [
+    ("Mục đích", f"Chấm lại {N_RECHECK} câu trả lời của nội dung 2 đã chấm ở đợt 1 để đo độ nhất quán giữa hai lần chấm "
+                 "của cùng một người. Không mở lại nhãn cũ hoặc phiếu đợt 1, không cố nhớ lần trước đã chấm thế nào: chấm "
+                 "đúng theo hướng dẫn dưới đây. Phiếu này không có ô chấm từng ý (claim)."),
+    *[(k, v) for k, v in GUIDE if k in ("Cách chấm", "Đoạn i hữu ích?", "Câu trả lời đúng?", "Tô sáng từ khớp")],
+    ("Khi xong", "Bấm \"Xuất JSON\", lưu file human_labels.json vào thư mục testset/human_judge_recheck/ của repo, rồi chạy "
+                 "python human_judge.py --recheck --score."),
+    ("Ước lượng thời gian", "Khoảng 3–4 phút mỗi câu trả lời, 30–40 phút cho cả phiếu."),
+]
+
+
+def make_recheck(force=False):
+    if RC_LABELS.exists() and not force:
+        raise SystemExit(f"{RC_LABELS} đã có (đã chấm). Dùng --force để tạo lại phiếu.")
+    old = json.loads(KEY.read_text(encoding="utf-8"))["cases"]
+    rng = random.Random(config.SEED + 2)
+    pick = [c for qt in ("single", "multihop")
+            for c in rng.sample(sorted(c for c, v in old.items() if v["type"] == qt), N_RECHECK // 2)]
+    rng.shuffle(pick)
+    answers = {s: load_jsonl(SRC / f"answers_{s}.jsonl") for s in SYSTEMS}
+    items = {t["id"]: t for qt in eligible().values() for t in qt}
+    data, key_cases = [], {}
+    for n, oc in enumerate(pick, 1):
+        code, c = f"R{n:02d}", old[oc]
+        t, a = items[c["id"]], answers[c["system"]][c["id"]]
+        key_cases[code] = {"id": c["id"], "type": c["type"], "system": c["system"], "n_passages": len(a["contexts"]),
+                           "claims": [], "orig_code": oc}
+        data.append({"code": code, "question": t["question"], "reference": t["ground_truth"], "answer": a["answer"],
+                     "kg": a.get("kg_context") or None,
+                     "passages": [{"source": p["source"], "page": p.get("page"),
+                                   "text": re.sub(r"(?<!\n)\n(?!\n)", " ", p["text"])} for p in a["contexts"]],
+                     "claims": []})
+    sheet_id = hashlib.sha256(json.dumps(data, ensure_ascii=False).encode()).hexdigest()[:12]
+    payload = json.dumps({"sheet_id": sheet_id, "guide": GUIDE_RC, "cases": data}, ensure_ascii=False)
+    html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/", payload.replace("</", "<\\/"), 1)
+    RC_DIR.mkdir(parents=True, exist_ok=True)
+    RC_SHEET.write_text(html, encoding="utf-8")
+    RC_KEY.write_text(json.dumps({"seed": config.SEED + 2, "source": "results/kg30", "sheet_id": sheet_id,
+                                  "cases": key_cases}, ensure_ascii=False, indent=1), encoding="utf-8")
+    n_lab = sum(c["n_passages"] + 1 for c in key_cases.values())
+    print(f"Đã tạo {RC_SHEET} ({len(pick)} câu trả lời, {n_lab} ô cần chấm) và {RC_KEY}")
+
+
+def score_recheck(path=RC_LABELS):
+    """So nhãn chấm lại với nhãn đợt 1 của cùng ô (độ nhất quán), và cả hai với judge trên cùng các ô."""
+    new = read_labels(path, RC_KEY)
+    if new.human.isna().any():
+        raise SystemExit(f"Còn {int(new.human.isna().sum())} ô chưa chấm.")
+    rc = json.loads(RC_KEY.read_text(encoding="utf-8"))["cases"]
+    old = read_labels(LABELS, KEY).set_index(["code", "kind", "index"]).human
+    sc = {s: load_jsonl(SRC / f"scores_{s}.jsonl") for s in SYSTEMS}
+    new["old"] = [old[(rc[r.code]["orig_code"], r.kind, r["index"])] for _, r in new.iterrows()]
+    new["judge"] = [sc[r.system][r.id]["useful"][r["index"]] if r.kind == "useful" else sc[r.system][r.id]["answer_correctness"]
+                    for _, r in new.iterrows()]
+    rows = []
+    for kind, name in (("useful", "Passage hữu ích"), ("correct", "Câu trả lời đúng")):
+        g = new[new.kind == kind]
+        for a, b, lab in (("human", "old", "lần chấm lại – đợt 1"), ("human", "judge", "lần chấm lại – judge"),
+                          ("old", "judge", "đợt 1 – judge")):
+            d = g[[a, b, "code"]].rename(columns={a: "human", b: "other"})
+            rows.append({"nhãn": name, "so sánh": lab, **boot_agreement(d, "other")})
+    ag = pd.DataFrame(rows)
+    ag = ag.rename(columns={"human_pos": "tỉ lệ 'có' (vế 1)", "judge_pos": "tỉ lệ 'có' (vế 2)"})
+    ag["mức (Landis & Koch)"] = ag.kappa.map(landis_koch)
+    flips = new[new.human != new.old]
+    RC_OUT.mkdir(parents=True, exist_ok=True)
+    new.to_csv(RC_OUT / "labels.csv", index=False, encoding="utf-8-sig")
+    ag.to_csv(RC_OUT / "agreement.csv", index=False, encoding="utf-8-sig")
+    u = new[new.kind == "useful"]
+    lines = ["# Chấm lại một phần đợt 1 (nội dung 2): độ nhất quán của người chấm\n",
+             f"{len(rc)} câu trả lời của đợt 1 ({u.code.nunique()} câu trả lời có passage, {len(u)} passage), chấm lại mù; "
+             "so với nhãn đợt 1 của đúng các ô đó và với judge gốc (results/kg30).\n", ag.to_markdown(index=False), "",
+             f"Tỉ lệ passage hữu ích: lần chấm lại {u.human.mean():.3f}, đợt 1 {u.old.mean():.3f}, judge "
+             f"{u.judge.mean():.3f}. Ô đổi nhãn: {len(flips)} (passage 0 → 1: "
+             f"{int(((flips.kind == 'useful') & (flips.human == 1)).sum())}, 1 → 0: "
+             f"{int(((flips.kind == 'useful') & (flips.human == 0)).sum())}; đúng / sai đổi: "
+             f"{int((flips.kind == 'correct').sum())}).\n"]
+    (RC_OUT / "recheck.md").write_text("\n".join(lines), encoding="utf-8")
+    print("\n".join(lines))
 
 
 # ---------------- So sánh với judge ----------------
-def read_labels(path=LABELS) -> pd.DataFrame:
-    key = json.loads(KEY.read_text(encoding="utf-8"))
+def read_labels(path=LABELS, key_path=KEY) -> pd.DataFrame:
+    key = json.loads(key_path.read_text(encoding="utf-8"))
     d = json.loads(path.read_text(encoding="utf-8"))
     if d.get("sheet_id") != key["sheet_id"]:
         raise SystemExit(f"{path} không khớp phiếu hiện tại (sheet_id {d.get('sheet_id')} ≠ {key['sheet_id']}).")
@@ -149,12 +289,15 @@ def landis_koch(k: float) -> str:
                                        (0.8, "khá"), (1.01, "gần như hoàn toàn")) if k < lim)
 
 
-def score(path=LABELS):
-    lab = read_labels(path)
+def score(path=LABELS, sheets=None, out=OUT, title="ý 2"):
+    """sheets: danh sách (file nhãn, key.json); mặc định chỉ phiếu đợt 1. Mã câu trả lời (H.., E..) không trùng nhau."""
+    sheets = sheets or [(path, KEY)]
+    lab = pd.concat([read_labels(p, k) for p, k in sheets], ignore_index=True)
     missing = lab[lab.human.isna()]
     if len(missing):
         raise SystemExit(f"Còn {len(missing)} ô chưa chấm, ví dụ ở câu {sorted(set(missing.code))[:5]}.")
-    key = json.loads(KEY.read_text(encoding="utf-8"))
+    key = {"cases": {c: v for _, k in sheets for c, v in json.loads(k.read_text(encoding="utf-8"))["cases"].items()}}
+    OUT = out  # noqa: N806 (thư mục đầu ra của lần chấm này)
     sc = {s: load_jsonl(SRC / f"scores_{s}.jsonl") for s in SYSTEMS}
 
     def judge_label(r):
@@ -242,7 +385,7 @@ def score(path=LABELS):
              "agreement": {k: v for k, v in agree.items()}, "faithfulness": faith, "breakdown": breakdown,
              "paired": diffs.to_dict(orient="records")}
     (OUT / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
-    lines = ["# Human judge so với LLM-judge (ý 2)\n",
+    lines = [f"# Human judge so với LLM-judge ({title})\n",
              f"{len(per)} câu trả lời ({per.id.nunique()} câu hỏi × 2 hệ; single-hop {stats['by_type'].get('single')}, "
              f"multi-hop {stats['by_type'].get('multihop')} câu hỏi), judge gốc `{config.JUDGE_MODEL}` (results/kg30).\n",
              "## 1. Mức agreement\n", ag.to_markdown(index=False), "",
@@ -275,14 +418,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--make", action="store_true")
     ap.add_argument("--score", action="store_true")
+    ap.add_argument("--score-all", action="store_true", help="gộp nhãn đợt 1 và đợt 2 -> results/human_judge_all/")
+    ap.add_argument("--ext", action="store_true", help="phiếu đợt 2 (testset/human_judge_ext/)")
+    ap.add_argument("--recheck", action="store_true", help="chấm lại mù 10 câu trả lời đợt 1 (testset/human_judge_recheck/)")
     ap.add_argument("--force", action="store_true", help="tạo lại phiếu dù đã có human_labels.json")
-    ap.add_argument("--labels", default=str(LABELS), help="file JSON xuất từ phiếu chấm")
+    ap.add_argument("--labels", default=None, help="file JSON xuất từ phiếu chấm")
     args = ap.parse_args()
-    if args.make:
-        make(args.force)
+    from pathlib import Path
+    if args.make and args.recheck:
+        make_recheck(args.force)
+    elif args.score and args.recheck:
+        score_recheck(Path(args.labels or RC_LABELS))
+    elif args.make:
+        make(args.force, ext=args.ext)
+    elif args.score and args.ext:
+        score(sheets=[(Path(args.labels or EXT_LABELS), EXT_KEY)], out=EXT_OUT, title="ý 2, đợt 2")
     elif args.score:
-        from pathlib import Path
-        score(Path(args.labels))
+        score(Path(args.labels or LABELS))
+    elif args.score_all:
+        score(sheets=[(LABELS, KEY), (EXT_LABELS, EXT_KEY)], out=ALL_OUT, title="ý 2, gộp đợt 1 và đợt 2")
     else:
         ap.print_help()
 

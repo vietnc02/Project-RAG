@@ -5,82 +5,82 @@
       1,
       2
     ],
-    "n_ids": 85,
+    "n_ids": 277,
     "agreement": {
       "answer_correctness": {
-        "n": 85,
+        "n": 277,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
         "mean_sd": 0.0
       },
       "answer_relevancy": {
-        "n": 85,
+        "n": 277,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
         "mean_sd": 0.0
       },
       "context_recall": {
-        "n": 62,
+        "n": 253,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
-        "mean_sd": 8.953411488912552e-18
+        "mean_sd": 5.046468293750712e-18
       },
       "context_tokens": {
-        "n": 85,
+        "n": 277,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
         "mean_sd": 0.0
       },
       "faithfulness": {
-        "n": 52,
+        "n": 190,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
-        "mean_sd": 1.2810265668751807e-17
+        "mean_sd": 8.764918615461762e-18
       },
       "faithfulness_full": {
-        "n": 52,
+        "n": 190,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
-        "mean_sd": 1.708035422500241e-17
+        "mean_sd": 8.764918615461762e-18
       },
       "hallucination": {
-        "n": 85,
+        "n": 277,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
         "mean_sd": 0.0
       },
       "hallucination_full": {
-        "n": 85,
+        "n": 277,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
         "mean_sd": 0.0
       },
       "n_claims": {
-        "n": 85,
+        "n": 277,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
         "mean_sd": 0.0
       },
       "n_judged": {
-        "n": 52,
+        "n": 190,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
         "mean_sd": 0.0
       },
       "n_unsupported": {
-        "n": 52,
+        "n": 190,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
         "mean_sd": 0.0
       },
       "prompt_tokens": {
-        "n": 85,
+        "n": 277,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
         "mean_sd": 0.0
       },
       "refusal": {
-        "n": 85,
+        "n": 277,
         "all_equal": 1.0,
         "mean_abs_diff": 0.0,
         "mean_sd": 0.0

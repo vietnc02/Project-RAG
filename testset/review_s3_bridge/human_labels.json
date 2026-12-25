@@ -1,0 +1,80 @@
+{
+ "sheet_id": "7f4d2fdb2876",
+ "exported_at": "2026-12-13T08:09:09.268Z",
+ "n_total": 12,
+ "n_done": 12,
+ "labels": [
+  {
+   "code": "Q001",
+   "key": "keep",
+   "label": 2,
+   "note": ""
+  },
+  {
+   "code": "Q002",
+   "key": "keep",
+   "label": 1,
+   "note": ""
+  },
+  {
+   "code": "Q003",
+   "key": "keep",
+   "label": 0,
+   "note": ""
+  },
+  {
+   "code": "Q004",
+   "key": "keep",
+   "label": 1,
+   "note": ""
+  },
+  {
+   "code": "Q005",
+   "key": "keep",
+   "label": 2,
+   "note": ""
+  },
+  {
+   "code": "Q006",
+   "key": "keep",
+   "label": 1,
+   "note": ""
+  },
+  {
+   "code": "Q007",
+   "key": "keep",
+   "label": 1,
+   "note": ""
+  },
+  {
+   "code": "Q008",
+   "key": "keep",
+   "label": 1,
+   "note": ""
+  },
+  {
+   "code": "Q009",
+   "key": "keep",
+   "label": 1,
+   "note": ""
+  },
+  {
+   "code": "Q010",
+   "key": "keep",
+   "label": 1,
+   "note": ""
+  },
+  {
+   "code": "Q011",
+   "key": "keep",
+   "label": 1,
+   "note": ""
+  },
+  {
+   "code": "Q012",
+   "key": "keep",
+   "label": 0,
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+\chapter{THIẾT KẾ HỆ THỐNG VÀ PHƯƠNG PHÁP THỰC NGHIỆM}
+\label{ch:thietke}
+
+Chương này mô tả dữ liệu (mục~\ref{sec:dulieu}), các hệ thống được xây dựng (mục~\ref{sec:hethong}),
+quy trình xây dựng bộ câu hỏi (mục~\ref{sec:bocauhoi}), khung đánh giá (mục~\ref{sec:khungdanhgia}) và môi
+trường thực nghiệm (mục~\ref{sec:moitruong}).
+
+\section{Dữ liệu}
+\label{sec:dulieu}
+
+\subsection{Kho bài báo}
+
+Kho tài liệu gồm 95 bài báo khoa học tiếng Anh ở định dạng PDF, thuộc các chủ đề an toàn thông tin lượng
+tử, học máy lượng tử, kỹ thuật đánh lừa (deception) trong an ninh mạng, tường lửa ứng dụng web (WAF), xung
+đột chính sách Kubernetes, chất lượng dịch vụ và một nhóm bài tham khảo về mô hình ngôn ngữ, truy xuất
+thông tin (Hình~\ref{fig:corpus}). Quy trình nạp tài liệu (\texttt{ingest.py}) gồm các bước:
+\begin{enumerate}
+  \item Trích văn bản từng trang bằng PyMuPDF, giữ số trang làm metadata.
+  \item Bỏ phần \textit{References} ở cuối bài và bỏ các tệp PDF trùng nhau từng byte.
+  \item Chia đoạn theo ký tự với độ dài 1\,000 và chồng lấn 150 ký tự, thu được 6\,649 đoạn.
+  \item Tính embedding bằng \texttt{nomic-embed-text} và lưu vào Chroma (khoảng cách cosine).
+\end{enumerate}
+Bản sao cơ sở dữ liệu vector được đóng gói kèm mã băm SHA-256 để mọi lần chạy dùng đúng cùng một chỉ mục.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig9_corpus}
+  \caption{Phân bố 95 bài báo và 6\,649 đoạn theo chủ đề}
+  \label{fig:corpus}
+\end{figure}
+
+\subsection{Tập 30 bài chủ đề lượng tử cho Y2--Y4}
+
+Để các bài trong KG có thực thể và khái niệm chung, Y2--Y4 dùng một chủ đề chính là lượng tử, gồm hai
+nhánh gần nhau: an toàn thông tin lượng tử (21 bài) và học máy lượng tử (9 bài). Sau khi loại bài trùng,
+kho 95 bài có 23 bài thuộc chủ đề này; đồ án bổ sung 7 bài truy cập mở trên arXiv là bài gốc của các khái
+niệm mà 23 bài kia nhắc đến nhiều nhất (thuật toán Shor, giao thức BB84, QKD decoy-state, phân tích RSA-2048,
+barren plateau, thuật toán lượng tử biến phân và kỷ nguyên NISQ). Bảy bài này được chia đoạn cùng cách và
+lưu trong chỉ mục riêng, nên dữ liệu của Y1 không thay đổi.
+
+Ba mươi bài được sắp theo một thứ tự phân tầng theo chủ đề, để $k$ bài đầu tiên giữ tỉ lệ hai nhánh;
+KG10, KG20 là KG dựng từ 10, 20 bài đầu theo thứ tự này. Để kiểm tra kết quả Y3 có phụ thuộc vào việc chọn
+bài nào vào KG hay không, đồ án dùng thêm hai thứ tự khác, ký hiệu o1 và o2.
+
+\section{Các hệ thống}
+\label{sec:hethong}
+
+Mọi hệ thống dùng chung mô hình sinh \texttt{qwen2.5:7b}, chung prompt sinh câu trả lời (yêu cầu chỉ trả
+lời dựa trên ngữ cảnh, trả lời ``không tìm thấy'' khi ngữ cảnh không có đáp án) và chung số đoạn văn đưa
+vào ngữ cảnh ($k = 4$). Hình~\ref{fig:y1arch} và Hình~\ref{fig:y2pipeline} minh hoạ các luồng xử lý.
+
+\subsection{LangChain RAG thuần}
+
+Hệ A (\texttt{rag\_langchain.py}) truy xuất 4 đoạn gần câu hỏi nhất theo cosine trong Chroma, ghép vào
+prompt và gọi LLM một lần (Hình~\ref{fig:y1arch}a). Hệ này cũng là \emph{Vector RAG} trong Y2--Y4, khi
+chỉ mục được giới hạn trong 30 bài (hoặc $k$ bài ở Y3).
+
+\subsection{LangGraph Self-RAG}
+
+Hệ B (\texttt{rag\_selfrag.py}) xấp xỉ Self-RAG bằng prompt, cài đặt dưới dạng đồ thị trạng thái của
+LangGraph (Hình~\ref{fig:y1arch}b):
+\begin{enumerate}
+  \item \texttt{retrieve}: truy xuất top-4 như hệ A.
+  \item \texttt{grade\_documents}: LLM chấm từng đoạn có liên quan đến câu hỏi hay không, chỉ giữ đoạn liên
+        quan. Nếu không còn đoạn nào, chuyển sang viết lại truy vấn.
+  \item \texttt{generate}: sinh câu trả lời từ các đoạn đã lọc.
+  \item \texttt{grade\_generation}: LLM kiểm tra câu trả lời có căn cứ trong tài liệu (grounded, prompt có
+        ví dụ mẫu) và có trả lời đúng câu hỏi (useful) hay không. Nếu không có căn cứ, sinh lại với prompt
+        chặt hơn; nếu không hữu ích, viết lại truy vấn rồi truy xuất lại.
+  \item \texttt{abstain}: từ chối trả lời khi đã hết lượt (tối đa 2 lần viết lại truy vấn và 2 lần sinh
+        lại).
+\end{enumerate}
+Trung bình hệ B gọi LLM 8,2 lần mỗi câu hỏi, so với 1 lần của hệ A.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig1_architecture}
+  \caption{Hai hệ thống của Y1: (a) LangChain RAG thuần; (b) LangGraph Self-RAG xấp xỉ bằng prompt}
+  \label{fig:y1arch}
+\end{figure}
+
+\subsection{Xây dựng đồ thị tri thức}
+
+KG được dựng một lần cho 30 bài (\texttt{kg\_build.py}):
+\begin{enumerate}
+  \item \textbf{Trích xuất}: với mỗi đoạn, \texttt{qwen2.5:7b} liệt kê các thực thể (thuộc 11 loại:
+        ALGORITHM, PROTOCOL, ATTACK, DEFENSE, SYSTEM, CONCEPT, METRIC, DATASET, ORGANIZATION, STANDARD,
+        HARDWARE) kèm mô tả, và các quan hệ giữa chúng kèm mô tả. Kết quả trích xuất được lưu đệm theo
+        từng đoạn.
+  \item \textbf{Gộp thực thể}: chuẩn hoá tên (chữ thường, dạng số ít, tên viết tắt và tên đầy đủ) để gộp
+        các thực thể trùng; mỗi thực thể và quan hệ giữ danh sách đoạn nguồn.
+  \item \textbf{Embedding}: tính embedding cho tên và mô tả của thực thể, quan hệ.
+\end{enumerate}
+KG30 có 8\,352 thực thể và 9\,337 quan hệ. Vì KG10 và KG20 được gộp lại từ cùng bộ đệm trích xuất, ba
+KG lồng nhau (KG10 $\subset$ KG20 $\subset$ KG30) và khác biệt giữa chúng chỉ đến từ số bài.
+
+\subsection{GraphRAG}
+
+GraphRAG (\texttt{rag\_graphrag.py}) cài đặt local search không gọi thêm LLM
+(Hình~\ref{fig:y2pipeline}c):
+\begin{enumerate}
+  \item Khớp câu hỏi với thực thể bằng cosine giữa embedding và bằng tên thực thể xuất hiện nguyên văn
+        trong câu hỏi; chọn 8 thực thể hạt giống.
+  \item Mở rộng một bước trên đồ thị, chọn 12 quan hệ liên quan nhất.
+  \item Chọn 4 đoạn văn gắn với nhiều thực thể, quan hệ đã chọn nhất.
+  \item Ngữ cảnh gồm mô tả thực thể, mô tả quan hệ và 4 đoạn văn.
+\end{enumerate}
+Như vậy GraphRAG và Vector RAG có cùng số đoạn văn trong ngữ cảnh; GraphRAG có thêm phần mô tả KG.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{y2_fig1_pipeline}
+  \caption{Luồng xử lý của Y2: (a) dựng KG; (b) Vector RAG; (c) GraphRAG local search}
+  \label{fig:y2pipeline}
+\end{figure}
+
+\subsection{Nén ngữ cảnh}
+
+Bộ nén (\texttt{compress.py}) chỉ xoá bớt, nên ngữ cảnh nén luôn là tập con của ngữ cảnh gốc:
+\begin{itemize}
+  \item \textbf{Nén KG}: giữ 50\% số thực thể và 50\% số quan hệ gần câu hỏi nhất theo cosine; mỗi dòng mô
+        tả chỉ giữ mảnh gần câu hỏi nhất, tối đa 110 ký tự.
+  \item \textbf{Nén đoạn văn}: bỏ nhiễu (số trích dẫn, URL, email, dòng arXiv), sau đó giữ 50\% số câu
+        gần câu hỏi nhất trong mỗi đoạn, theo thứ tự xuất hiện ban đầu.
+\end{itemize}
+Bốn chế độ được so sánh: \emph{base} (không nén), \emph{kg} (chỉ nén KG), \emph{text} (chỉ nén đoạn
+văn) và \emph{both} (nén cả hai). Mức nén được chọn chỉ dựa trên độ dài ngữ cảnh, trước khi sinh câu trả
+lời. Để biết cách chọn theo độ liên quan có tốt hơn cách xoá đơn giản hay không, đồ án dùng thêm hai
+baseline ở cùng ngân sách token: xoá ngẫu nhiên (3 seed) và cắt đầu (giữ phần đầu), cùng hai mức nén
+nhẹ hơn cho chế độ \emph{both}.
+
+\section{Bộ câu hỏi}
+\label{sec:bocauhoi}
+
+\subsection{Quy trình sinh và duyệt}
+
+Câu hỏi có đáp án được sinh bán tự động: LLM đọc một đoạn văn (single-hop) hoặc một cặp đoạn từ hai bài
+khác nhau (multi-hop) và đề xuất câu hỏi kèm đáp án chuẩn. Người duyệt đối chiếu từng câu với đoạn nguồn,
+gán một trong ba nhãn: giữ nguyên, giữ nhưng sửa (ghi rõ câu hỏi hoặc đáp án thay thế), hoặc loại (câu
+mơ hồ, đáp án sai, câu không cần đến tài liệu\ldots). Câu ngoài kho được viết tay và kiểm tra bằng từ
+khoá rằng đáp án không xuất hiện trong bất kỳ đoạn nào.
+
+\subsection{Bộ câu hỏi Y1}
+
+Bộ câu hỏi Y1 (trên kho 95 bài) gồm 86 câu single-hop (sinh 93, giữ sau duyệt 86), 35 câu multi-hop
+(sinh 71, giữ 35) và 23 câu ngoài kho, tổng 144 câu.
+
+\subsection{Bộ câu hỏi Y2--Y4}
+
+Bộ câu hỏi ban đầu của Y2--Y4 có 85 câu (27 single-hop, 35 multi-hop, 23 ngoài kho), trong đó mọi câu có
+đáp án đều thuộc 30 bài. Với 62 câu có đáp án, khoảng tin cậy của nhiều phép so sánh quá rộng, đặc biệt ở
+tập câu về 10 bài đầu (chỉ 15 câu). Vì vậy đồ án sinh thêm 255 câu (206 single-hop, 49 multi-hop); sau
+khi duyệt tay, 99 câu được giữ nguyên, 93 câu được giữ có sửa và 63 câu bị loại. Bộ câu hỏi cuối cùng
+được dùng cho mọi kết quả Y2--Y4 trong Chương~\ref{ch:ketqua} có 277 câu (Bảng~\ref{tab:bocauhoi}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bộ câu hỏi Y2--Y4 sau khi duyệt}
+  \label{tab:bocauhoi}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Loại câu & Bộ ban đầu & Bổ sung sau duyệt & Tổng \\
+    \midrule
+    Single-hop & 27 & 172 & 199 \\
+    Multi-hop & 35 & 20 & 55 \\
+    Ngoài kho (out-of-corpus) & 23 & 0 & 23 \\
+    \midrule
+    Tổng & 85 & 192 & 277 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Với Y3, mỗi câu được gắn tập bài nguồn để xác định câu có thuộc phạm vi của KG$k$ hay không. Tập cố định
+S10 gồm 83 câu có mọi bài nguồn thuộc 10 bài đầu; S20 gồm 161 câu thuộc 20 bài đầu.
+
+Đồ án cũng đã sinh hai nhóm câu bổ sung: câu multi-hop nối hai bài qua một thực thể chung (12 câu qua
+bộ lọc tự động sau khi đã thử hết 2\,826 cặp đoạn ứng viên) và câu ngoài kho nhưng gần chủ đề (35 câu).
+Hai nhóm này đang chờ duyệt tay, nên \emph{không} có trong các kết quả của Chương~\ref{ch:ketqua}.
+
+\section{Khung đánh giá}
+\label{sec:khungdanhgia}
+
+\subsection{Chỉ số}
+
+Bảng~\ref{tab:chiso} tóm tắt các chỉ số chính. Faithfulness chỉ tính trên câu không bị từ chối; các chỉ
+số còn lại tính trên mọi câu có đáp án. Ở Y1, faithfulness và hallucination của \emph{cả hai} hệ được chấm
+trên cùng một ngữ cảnh: 4 đoạn truy xuất ban đầu của câu hỏi gốc. Nếu chấm Self-RAG trên tập tài liệu đã
+lọc, hệ này sẽ có lợi thế không công bằng. Ở Y2--Y4, các chỉ số được chấm trên đúng ngữ cảnh đưa vào LLM.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các chỉ số đánh giá}
+  \label{tab:chiso}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c Y@{}}
+    \toprule
+    Chỉ số & Hướng tốt & Cách tính \\
+    \midrule
+    Faithfulness & $\uparrow$ & Số claim được ngữ cảnh hỗ trợ / số claim \\
+    Answer relevancy & $\uparrow$ & Trung bình cosine giữa câu hỏi gốc và 3 câu hỏi sinh ngược từ câu trả lời; từ chối = 0 \\
+    Hallucination rate & $\downarrow$ & \% câu hỏi có câu trả lời chứa $\ge 1$ claim không được hỗ trợ \\
+    Answer correctness & $\uparrow$ & \% câu trả lời được judge xác nhận khớp đáp án chuẩn \\
+    Retrieval precision & $\uparrow$ & Tỉ lệ đoạn (trong 4 đoạn) giúp suy ra đáp án chuẩn \\
+    Context recall & $\uparrow$ & Tỉ lệ claim của đáp án chuẩn có trong ngữ cảnh \\
+    Refusal rate & tuỳ loại câu & \% câu hệ từ chối; cao là tốt ở câu ngoài kho, thấp là tốt ở câu có đáp án \\
+    Token reduction & $\uparrow$ & $1 - $ số token ngữ cảnh nén / số token ngữ cảnh gốc (tokenizer của \texttt{qwen2.5:7b}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Để tách hallucination khỏi việc từ chối, mỗi câu có đáp án còn được xếp vào một nhóm kết cục: đúng và có
+căn cứ; đúng nhưng có claim không được hỗ trợ; sai; từ chối nhầm. Một hệ giảm tỉ lệ hallucination chỉ vì
+từ chối nhiều hơn sẽ thể hiện rõ ở nhóm ``từ chối nhầm''.
+
+\subsection{Chất lượng KG (Y3)}
+
+Chất lượng KG được đo trên bộ chuẩn gồm 262 thực thể và 250 quan hệ cần thiết để trả lời 62 câu có đáp án
+của bộ ban đầu, được judge trích từ câu hỏi và đáp án rồi duyệt tay:
+\begin{itemize}
+  \item \textbf{Entity coverage}: tỉ lệ thực thể chuẩn có trong KG, khớp theo tên sau chuẩn hoá (cùng quy
+        tắc gộp thực thể của bước dựng KG).
+  \item \textbf{Relation completeness}: tỉ lệ quan hệ chuẩn có cạnh trực tiếp trong KG nối hai thực thể đã
+        khớp. Bản hiệu chỉnh nhân thêm tỉ lệ cạnh nói đúng quan hệ chuẩn, ước lượng bằng kiểm tra tay 40
+        cạnh mỗi KG.
+  \item \textbf{Fact retention} (theo MINE~\cite{mo2025kggen}): tỉ lệ sự kiện trong văn bản gốc suy ra được
+        từ phần KG mà local search lấy ra, hiệu chỉnh theo 60 cặp chấm tay.
+\end{itemize}
+
+\subsection{Quy trình chấm bằng LLM-judge}
+
+Judge \texttt{llama3.1:8b} chạy với temperature 0 và cửa sổ ngữ cảnh 4\,096 token. Mỗi câu trả lời được
+chấm ba lượt độc lập: nhãn nhị phân lấy theo đa số, điểm liên tục lấy trung bình. Một lần gọi judge bị coi
+là lỗi khi đầu ra không phải JSON hợp lệ, Ollama huỷ lần sinh (thường do lặp token) hoặc thiếu kết luận
+cho một mục; lần gọi lỗi được thử lại tối đa 3 lần với seed khác. Mục vẫn thiếu kết luận sau khi thử lại
+bị loại khỏi mẫu số, không bị tính là ``không''. Mọi lần gọi judge được ghi nhật ký (trạng thái, số mục
+thiếu, số token của prompt) để phát hiện prompt bị cắt do vượt cửa sổ ngữ cảnh.
+
+\subsection{Đánh giá của người chấm}
+
+Để kiểm chứng judge, người chấm (tác giả đồ án) chấm mù trên phiếu HTML, không biết câu trả lời thuộc hệ
+nào và không xem nhãn của judge:
+\begin{itemize}
+  \item Y2: 40 câu hỏi (20 single-hop, 20 multi-hop) $\times$ 2 hệ = 80 câu trả lời, chấm từng đoạn có hữu
+        ích không, câu trả lời có đúng không và có claim không được hỗ trợ không.
+  \item Y1, Y3, Y4: 100 câu trả lời, chấm từng claim và độ đúng.
+  \item Y4: 30 cặp câu trả lời (ngữ cảnh gốc và ngữ cảnh nén cả hai).
+  \item Chấm lại mù 10 câu trả lời của Y2 để đo độ nhất quán của chính người chấm.
+\end{itemize}
+
+\subsection{Phân tích thống kê}
+
+Mọi chênh lệch giữa hai cấu hình được tính ghép cặp trên cùng câu hỏi, kèm CI 95\% bootstrap (5\,000 lần,
+seed cố định 42) và $p$ hai phía. Mỗi bảng chênh lệch là một họ so sánh, $p$ được hiệu chỉnh theo Holm.
+Hai biên non-inferiority được đặt trước: 10 điểm phần trăm answer correctness (Y3) và 0,05 faithfulness
+(Y4).
+
+\section{Môi trường thực nghiệm}
+\label{sec:moitruong}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Môi trường thực nghiệm}
+  \label{tab:moitruong}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y@{}}
+    \toprule
+    Thành phần & Phiên bản / cấu hình \\
+    \midrule
+    Phần cứng & Intel Core i3-12100F, RAM 16\,GB, NVIDIA GTX 1660 Ti 6\,GB \\
+    Python & 3.14.6 \\
+    LangChain / LangChain Core & 1.4.3 / 1.6.6 \\
+    LangGraph & 1.2.12 \\
+    langchain-ollama / langchain-chroma & 1.1.0 / 1.1.0 \\
+    ChromaDB & 1.5.9 \\
+    Ollama server & 0.40.4 \\
+    Mô hình sinh & \texttt{qwen2.5:7b}, lượng tử Q4\_K\_M \\
+    Judge & \texttt{llama3.1:8b}, lượng tử Q4\_K\_M \\
+    Embedding & \texttt{nomic-embed-text}, F16 \\
+    Cửa sổ ngữ cảnh & 4\,096 token \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Để kết quả tái lập được, mỗi lần chạy ghi lại phiên bản thư viện, phiên bản Ollama, mã băm (digest) của
+từng mô hình và mã băm của bộ câu hỏi. Trình điều phối (\texttt{run\_stage3.py}) chạy tuần tự các công
+việc sinh câu trả lời và chấm điểm, dùng khoá để tránh chạy trùng, chặn việc đổi bộ câu hỏi hay mô hình
+giữa chừng, và cho phép chạy tiếp từ câu đã lưu khi bị gián đoạn. Toàn bộ mã nguồn, dữ liệu đã xử lý và
+kết quả được lưu trong kho mã của đồ án (Phụ lục~\ref{pl:chaylai}).

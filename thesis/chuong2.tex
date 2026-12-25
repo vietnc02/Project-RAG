@@ -1,0 +1,196 @@
+\chapter{CƠ SỞ LÝ THUYẾT VÀ CÁC NGHIÊN CỨU LIÊN QUAN}
+\label{ch:lythuyet}
+
+Chương này trình bày các khái niệm nền tảng được dùng trong đồ án: mô hình ngôn ngữ lớn và hiện tượng
+hallucination (mục~\ref{sec:llm}), kiến trúc RAG và các thành phần (mục~\ref{sec:rag}), các biến thể
+Self-RAG, GraphRAG và nén ngữ cảnh (mục~\ref{sec:selfrag}--\ref{sec:nen}), phương pháp đánh giá hệ RAG
+(mục~\ref{sec:danhgia}) và các công cụ thống kê (mục~\ref{sec:thongke}).
+
+\section{Mô hình ngôn ngữ lớn và hiện tượng hallucination}
+\label{sec:llm}
+
+Mô hình ngôn ngữ lớn là mạng nơ-ron dựa trên kiến trúc Transformer~\cite{vaswani2017attention}, được
+huấn luyện trên lượng văn bản rất lớn để dự đoán token tiếp theo. Sau giai đoạn huấn luyện trước, mô
+hình được tinh chỉnh theo chỉ dẫn để trả lời câu hỏi và làm theo yêu cầu của người dùng. Các họ mô hình
+mở như Qwen2.5~\cite{qwen2025} và Llama~3~\cite{dubey2024llama3} có các phiên bản 7--8 tỉ tham số; khi
+lượng tử hoá xuống 4 bit (định dạng Q4\_K\_M), một mô hình cỡ này cần khoảng 4,5--5\,GB bộ nhớ và chạy
+được trên GPU phổ thông. Đồ án dùng Ollama để chạy các mô hình này cục bộ.
+
+\emph{Hallucination} là hiện tượng mô hình sinh ra nội dung không đúng với thực tế hoặc không được nguồn
+hỗ trợ~\cite{ji2023survey}. Trong bối cảnh hỏi đáp trên tài liệu, đồ án dùng định nghĩa hẹp và đo được:
+một câu trả lời \emph{có hallucination} nếu chứa ít nhất một mệnh đề (claim) không suy ra được từ ngữ
+cảnh đã cung cấp cho mô hình. Định nghĩa này không đòi hỏi biết sự thật ngoài tài liệu, nên có thể chấm
+tự động.
+
+\section{Sinh văn bản tăng cường truy xuất (RAG)}
+\label{sec:rag}
+
+\subsection{Kiến trúc cơ bản}
+
+RAG~\cite{lewis2020rag,gao2023ragsurvey} gồm hai bước. Bước \emph{truy xuất} (retrieval) tìm $k$ đoạn
+tài liệu liên quan nhất đến câu hỏi $q$. Bước \emph{sinh} (generation) đưa câu hỏi cùng các đoạn đó vào
+prompt và yêu cầu LLM trả lời chỉ dựa trên ngữ cảnh, hoặc từ chối khi ngữ cảnh không chứa đáp án. Trước
+khi truy xuất, tài liệu được xử lý một lần (indexing): trích văn bản, cắt thành các đoạn (chunk), tính
+embedding cho từng đoạn và lưu vào cơ sở dữ liệu vector.
+
+\subsection{Chia đoạn và embedding}
+
+Văn bản được cắt thành các đoạn có độ dài cố định, có phần chồng lấn giữa hai đoạn liên tiếp để một ý
+không bị cắt rời. Mỗi đoạn được ánh xạ thành vector $\mathbf{e} \in \mathbb{R}^d$ bởi một mô hình
+embedding; đồ án dùng \texttt{nomic-embed-text}~\cite{nussbaum2024nomic}. Độ liên quan giữa câu hỏi và
+đoạn văn được đo bằng độ tương đồng cosine:
+\begin{equation}
+  \cos(\mathbf{e}_q, \mathbf{e}_c) = \frac{\mathbf{e}_q \cdot \mathbf{e}_c}{\lVert \mathbf{e}_q \rVert \, \lVert \mathbf{e}_c \rVert}.
+\end{equation}
+Cơ sở dữ liệu vector (đồ án dùng Chroma~\cite{chroma}) trả về $k$ đoạn có cosine cao nhất.
+
+\subsection{Khung phần mềm}
+
+LangChain~\cite{langchain} cung cấp các thành phần dựng sẵn (bộ nạp tài liệu, bộ chia đoạn, kết nối vector
+store, prompt template) để ghép thành một chuỗi xử lý tuyến tính. LangGraph~\cite{langgraph} mở rộng
+LangChain bằng cách biểu diễn luồng xử lý thành đồ thị trạng thái có điều kiện rẽ nhánh và vòng lặp,
+phù hợp để cài đặt các hệ có bước tự kiểm tra như Self-RAG.
+
+\section{Self-RAG và các biến thể tự kiểm tra}
+\label{sec:selfrag}
+
+Self-RAG~\cite{asai2024selfrag} huấn luyện mô hình sinh thêm các \emph{reflection token} để tự quyết định
+có cần truy xuất hay không, đoạn nào liên quan, câu trả lời có được tài liệu hỗ trợ và có hữu ích hay
+không. Corrective RAG~\cite{yan2024crag} theo hướng tương tự nhưng dùng một bộ đánh giá truy xuất riêng
+và có thể viết lại truy vấn. Khi không huấn luyện được mô hình, cách làm phổ biến là \emph{xấp xỉ} Self-RAG
+bằng prompt: dùng chính LLM để chấm độ liên quan của tài liệu, kiểm tra câu trả lời có căn cứ (grounded)
+và có trả lời đúng câu hỏi (useful) hay không, rồi rẽ nhánh sinh lại, viết lại truy vấn hoặc từ chối.
+Đồ án cài đặt theo cách xấp xỉ này bằng LangGraph. Cần lưu ý rằng kết quả của Self-RAG xấp xỉ phụ thuộc
+vào khả năng tự đánh giá của mô hình nhỏ, không đại diện cho mô hình Self-RAG đã được huấn luyện.
+
+\section{Đồ thị tri thức và GraphRAG}
+\label{sec:graphrag}
+
+\subsection{Đồ thị tri thức}
+
+Đồ thị tri thức biểu diễn kiến thức dưới dạng các nút là \emph{thực thể} (entity: thuật toán, giao
+thức, khái niệm, tổ chức\ldots) và các cạnh là \emph{quan hệ} (relation) giữa chúng, thường ở dạng bộ ba
+(chủ thể, quan hệ, đối tượng). Với văn bản tự do, KG có thể được trích xuất tự động bằng LLM: mô hình
+đọc từng đoạn và liệt kê thực thể, quan hệ kèm mô tả, sau đó các thực thể trùng tên được gộp lại.
+KGGen~\cite{mo2025kggen} chỉ ra rằng chất lượng KG trích bằng LLM phụ thuộc mạnh vào bước gộp thực thể và
+đề xuất thước đo MINE: kiểm tra xem các sự kiện trong văn bản gốc có còn suy ra được từ KG hay không.
+
+\subsection{GraphRAG}
+
+GraphRAG~\cite{edge2024graphrag} dùng KG làm chỉ mục truy xuất. Ở chế độ \emph{local search}, câu hỏi được
+khớp với các thực thể trong KG, sau đó hệ thống mở rộng sang các thực thể và quan hệ lân cận, rồi lấy các
+đoạn văn gốc gắn với chúng; ngữ cảnh đưa vào LLM gồm mô tả thực thể, quan hệ và các đoạn văn. Ở chế độ
+\emph{global search}, hệ thống tóm tắt các cộng đồng thực thể để trả lời câu hỏi tổng quát về cả kho.
+Đồ án dùng local search vì câu hỏi tập trung vào sự kiện cụ thể trong bài báo.
+
+\subsection{Các đánh giá GraphRAG đã công bố}
+
+Các nghiên cứu so sánh gần đây cho thấy GraphRAG không vượt trội Vector RAG một cách đồng đều. Han và
+cộng sự~\cite{han2025ragvsgraphrag} so sánh có hệ thống trên nhiều bộ dữ liệu và ghi nhận Vector RAG thường
+tốt hơn ở câu hỏi chi tiết một đoạn, còn GraphRAG có lợi thế ở một số câu hỏi multi-hop và câu hỏi tổng
+hợp. GraphRAG-Bench~\cite{xiang2025graphragbench} phân tích khi nào nên dùng đồ thị và ghi nhận ảnh hưởng
+của quy mô, chất lượng KG. HybridRAG~\cite{sarmah2024hybridrag} kết hợp truy xuất qua KG và qua vector,
+cho kết quả tốt hơn từng cách riêng lẻ trên tài liệu tài chính. Peng và cộng sự~\cite{peng2024graphragsurvey}
+tổng quan các hướng tiếp cận Graph RAG.
+
+\section{Nén ngữ cảnh}
+\label{sec:nen}
+
+Ngữ cảnh dài làm tăng chi phí tính toán, và thông tin quan trọng nằm giữa ngữ cảnh dài dễ bị mô hình bỏ
+qua~\cite{liu2024lost}. Nén ngữ cảnh chia thành hai nhóm. \emph{Nén trích xuất} (extractive) chỉ giữ lại
+một tập con câu hoặc token của ngữ cảnh gốc, nên không đưa thêm thông tin sai; RECOMP~\cite{xu2024recomp}
+có một bộ nén trích xuất chọn câu theo độ liên quan với câu hỏi, LongLLMLingua~\cite{jiang2024longllmlingua}
+và LLMLingua-2~\cite{pan2024llmlingua2} xoá token dựa trên mô hình ngôn ngữ nhỏ. \emph{Nén trừu tượng}
+(abstractive) viết lại ngữ cảnh thành bản tóm tắt, có thể nén mạnh hơn nhưng có nguy cơ thêm nội dung
+không có trong nguồn. KG-RAG~\cite{soman2024kgrag} cắt tỉa ngữ cảnh lấy từ đồ thị tri thức theo độ tương
+đồng với câu hỏi và báo cáo giảm đáng kể số token. Đồ án dùng nén trích xuất để ngữ cảnh nén luôn là tập
+con của ngữ cảnh gốc.
+
+Một khía cạnh liên quan là \emph{ngữ cảnh đủ} (sufficient context)~\cite{joren2025sufficient}: khi ngữ
+cảnh thiếu thông tin, mô hình có thể từ chối, hoặc vẫn trả lời bằng kiến thức có sẵn. Hành vi này giúp
+giải thích vì sao nén ngữ cảnh có thể làm thay đổi tỉ lệ từ chối mà không làm giảm faithfulness.
+
+\section{Đánh giá hệ thống RAG}
+\label{sec:danhgia}
+
+\subsection{Các chỉ số theo RAGAS}
+
+RAGAS~\cite{es2024ragas} định nghĩa các chỉ số đánh giá hệ RAG không cần đáp án do người viết cho từng
+câu trả lời, dựa trên LLM-judge. Đồ án dùng các chỉ số sau (định nghĩa chi tiết ở mục~\ref{sec:khungdanhgia}):
+\begin{itemize}
+  \item \textbf{Faithfulness}: tách câu trả lời thành các claim nguyên tử, judge kiểm tra từng claim có suy
+        ra được từ ngữ cảnh hay không:
+        \begin{equation}
+          \text{Faithfulness} = \frac{\#\,\text{claim được ngữ cảnh hỗ trợ}}{\#\,\text{claim}}.
+        \end{equation}
+  \item \textbf{Answer relevancy}: judge sinh ngược $n$ câu hỏi từ câu trả lời; điểm là trung bình cosine
+        giữa embedding của các câu hỏi này và câu hỏi gốc. Câu trả lời né tránh hoặc từ chối có điểm 0.
+  \item \textbf{Context precision} (retrieval precision): tỉ lệ đoạn được truy xuất có ích cho việc suy ra
+        đáp án chuẩn.
+  \item \textbf{Context recall}: tỉ lệ claim của đáp án chuẩn có mặt trong ngữ cảnh.
+\end{itemize}
+Ngoài ra, đồ án dùng \textbf{tỉ lệ hallucination} (tỉ lệ câu hỏi có câu trả lời chứa ít nhất một claim không
+được hỗ trợ) và \textbf{answer correctness} (judge so câu trả lời với đáp án chuẩn).
+
+\subsection{LLM làm giám khảo}
+
+Dùng LLM làm giám khảo (LLM-as-a-judge) cho phép chấm hàng nghìn câu trả lời với chi phí thấp. Zheng và
+cộng sự~\cite{zheng2023judging} cho thấy judge mạnh đạt mức đồng thuận với người tương đương mức đồng
+thuận giữa hai người, nhưng judge có các thiên lệch như ưu tiên câu trả lời dài, ưu tiên vị trí và ưu
+tiên câu trả lời do chính mình sinh. Để giảm thiên lệch tự chấm, đồ án dùng judge khác họ với mô hình sinh
+(\texttt{llama3.1:8b} chấm câu trả lời của \texttt{qwen2.5:7b}). Vì judge là mô hình nhỏ, đồ án đối chiếu
+judge với người chấm trên một mẫu câu trả lời.
+
+\subsection{Đo mức đồng thuận}
+
+Với nhãn nhị phân từ hai người chấm (hoặc người và judge), tỉ lệ đồng ý $p_o$ chưa tính đến phần trùng
+khớp do ngẫu nhiên. Hệ số Cohen's kappa~\cite{cohen1960kappa} hiệu chỉnh điều này:
+\begin{equation}
+  \kappa = \frac{p_o - p_e}{1 - p_e},
+\end{equation}
+trong đó $p_e$ là tỉ lệ đồng ý kỳ vọng nếu hai bên gán nhãn độc lập theo tần suất riêng của mình. Theo
+thang Landis--Koch~\cite{landis1977}, $\kappa < 0{,}2$ là rất thấp, $0{,}2$--$0{,}4$ là thấp,
+$0{,}4$--$0{,}6$ là trung bình. Khi một nhãn chiếm phần lớn, $\kappa$ có thể thấp dù $p_o$ cao
+(prevalence paradox~\cite{feinstein1990kappa}), nên đồ án luôn báo cáo $\kappa$ cùng tỉ lệ đồng ý và tỉ
+lệ nhãn dương của mỗi bên.
+
+\section{Công cụ thống kê}
+\label{sec:thongke}
+
+\subsection{Khoảng tin cậy bootstrap ghép cặp}
+
+Với $n$ câu hỏi và hai hệ A, B, gọi $d_i = x_i^{B} - x_i^{A}$ là chênh lệch của câu $i$. Bootstrap
+ghép cặp~\cite{efron1993bootstrap} lấy mẫu có hoàn lại $n$ giá trị $d_i$ nhiều lần (đồ án dùng 5\,000 lần),
+tính trung bình mỗi lần; khoảng tin cậy 95\% là phân vị 2,5\% và 97,5\% của các trung bình này. Ghép cặp
+trên cùng câu hỏi loại bỏ biến thiên do độ khó khác nhau giữa các câu, nên nhạy hơn so sánh hai trung
+bình độc lập. Giá trị $p$ hai phía được ước lượng bằng $2\min\big(\Pr(\bar d^{*} \le 0), \Pr(\bar d^{*}
+\ge 0)\big)$ trên phân phối bootstrap.
+
+\subsection{Hiệu chỉnh đa so sánh Holm}
+
+Khi thực hiện $m$ phép kiểm định trong một bảng, xác suất có ít nhất một kết quả dương tính giả tăng
+nhanh theo $m$. Phương pháp Holm~\cite{holm1979} sắp xếp các giá trị $p$ tăng dần
+$p_{(1)} \le \ldots \le p_{(m)}$ và tính
+\begin{equation}
+  p^{\text{Holm}}_{(j)} = \max_{i \le j} \min\big(1, (m - i + 1)\, p_{(i)}\big),
+\end{equation}
+kiểm soát xác suất sai lầm loại I của cả họ so sánh ở mức $\alpha = 0{,}05$. Trong đồ án, một chênh lệch
+chỉ được gọi là \emph{có ý nghĩa thống kê} khi $p^{\text{Holm}} < 0{,}05$; chênh lệch có khoảng tin cậy
+không chứa 0 nhưng không qua hiệu chỉnh được ghi là ``gợi ý''.
+
+\subsection{Kiểm định non-inferiority}
+
+Không bác bỏ được giả thuyết ``hai hệ như nhau'' không có nghĩa là hai hệ tương đương: có thể đơn giản là
+mẫu quá nhỏ. Để kết luận một phương án (chẳng hạn ngữ cảnh nén) \emph{không kém hơn} phương án gốc, cần
+đặt trước một biên $\delta$ và kiểm tra cận dưới của khoảng tin cậy chênh lệch có lớn hơn $-\delta$ hay
+không~\cite{wellek2010}. Đồ án dùng biên $\delta = 0{,}05$ cho faithfulness ở Y4 và $\delta = 10$ điểm
+phần trăm cho answer correctness ở Y3; hai biên này được đặt trước khi xem kết quả trên bộ câu hỏi mở
+rộng.
+
+\section{Kết chương}
+
+Chương này đã trình bày nền tảng về RAG và ba nhóm biến thể được đánh giá trong đồ án, các chỉ số đánh
+giá theo RAGAS, vai trò và hạn chế của LLM-judge, cùng các công cụ thống kê dùng để so sánh. Các nghiên
+cứu liên quan cho thấy lợi ích của GraphRAG và Self-RAG phụ thuộc vào loại câu hỏi và chất lượng thành
+phần, và phần lớn được đo với mô hình lớn. Chương tiếp theo mô tả cách đồ án thiết kế hệ thống và thực
+nghiệm để kiểm tra các biến thể này trong điều kiện mô hình nhỏ chạy cục bộ.

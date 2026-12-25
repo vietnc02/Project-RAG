@@ -1,0 +1,178 @@
+\chapter{TRIỂN KHAI THỰC TẾ VÀ ĐÁNH GIÁ CỦA NGƯỜI DÙNG}
+\label{ch:trienkhai}
+
+Các chương trước so sánh các kiến trúc RAG trong điều kiện thí nghiệm. Chương này trình bày việc đưa cấu
+hình được khuyến nghị thành một ứng dụng hỏi đáp dùng được trên máy tính cá nhân
+(mục~\ref{sec:app-thietke}--\ref{sec:app-chucnang}), kết quả kiểm thử (mục~\ref{sec:app-kiemthu}) và đánh giá
+của người dùng thử (mục~\ref{sec:app-nguoidung}).
+
+\section{Mục tiêu và lựa chọn cấu hình}
+\label{sec:app-thietke}
+
+Ứng dụng nhắm tới tình huống nêu trong Chương~\ref{ch:gioithieu}: một nhóm nghiên cứu hoặc một tổ chức có tài
+liệu nhạy cảm cần hỏi đáp nhanh trên tài liệu của mình, nhưng không được gửi tài liệu ra dịch vụ bên ngoài.
+Yêu cầu đặt ra là: (1) chạy hoàn toàn trên một máy tính cá nhân với GPU 6\,GB; (2) mỗi câu trả lời kèm đoạn
+văn nguồn để người dùng tự kiểm tra; (3) từ chối khi kho tài liệu không có câu trả lời; (4) thu được phản
+hồi của người dùng để đánh giá.
+
+Cấu hình của ứng dụng lấy trực tiếp từ các khuyến nghị ở mục~\ref{sec:khuyennghi}:
+\begin{itemize}
+  \item \textbf{Vector RAG thuần} trên chỉ mục 95 bài, cùng mô hình \texttt{qwen2.5:7b}, cùng prompt sinh câu trả
+        lời như Y1. Self-RAG và GraphRAG không được dùng vì không cải thiện chất lượng câu trả lời mà tốn thêm
+        lần gọi LLM hoặc truy xuất kém hơn.
+  \item \textbf{Từ chối theo ngưỡng cosine}: nếu độ tương đồng giữa câu hỏi và đoạn đứng đầu nhỏ hơn $\tau$, ứng
+        dụng trả lời ``không tìm thấy'' ngay mà không gọi LLM. Trên bộ câu hỏi Y1, đoạn đứng đầu của câu có đáp án
+        có độ tương đồng từ 0,763 trở lên, còn câu ngoài kho từ 0,605 đến 0,785. Với $\tau = 0{,}76$, mọi câu có
+        đáp án vẫn được trả lời và 17/23 câu ngoài kho bị từ chối sẵn; các câu ngoài kho còn lại vẫn được
+        prompt sinh câu trả lời chặn (ở Y1, RAG thuần từ chối đúng 23/23 câu). Ngưỡng này được chọn trên chính bộ
+        câu hỏi Y1 nên có thể lạc quan; người dùng có thể điều chỉnh $\tau$ trong giao diện.
+  \item \textbf{Nén đoạn văn tuỳ chọn}: giữ 50\% số câu gần câu hỏi nhất trong mỗi đoạn, dùng lại bộ nén của Y4
+        (cách nén giữ được faithfulness theo tiêu chí non-inferiority). Mặc định tắt; lý do được trình bày ở
+        mục~\ref{sec:app-danhgiacauhinh}.
+\end{itemize}
+
+\subsection{Đánh giá cấu hình trên bộ câu hỏi Y1}
+\label{sec:app-danhgiacauhinh}
+
+Do Y4 chỉ đánh giá nén trên GraphRAG, cấu hình của ứng dụng được đánh giá riêng. Câu trả lời được sinh bằng chính
+hàm xử lý câu hỏi của ứng dụng (cùng chỉ mục, top-$k = 4$, prompt và giới hạn 400 token) trên 144 câu của Y1, ở
+hai chế độ có và không nén đoạn văn, và được chấm theo quy trình của Y4 (một lượt chấm, temperature 0). Ngưỡng
+$\tau = 0{,}76$ được áp dụng khi tổng hợp, dựa trên độ tương đồng top-1 đã ghi lại (Bảng~\ref{tab:app-cauhinh}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cấu hình của ứng dụng trên 144 câu Y1 (chỉ số tính trên 121 câu có đáp án)}
+  \label{tab:app-cauhinh}
+  \small\setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Cấu hình & Giảm token & Faithfulness & Correctness & Ctx.\ recall & Từ chối & Gọi LLM \\
+    \midrule
+    Không nén & -- & 0,866 & 86,0\% & 0,796 & 9,9\% & 144 \\
+    Không nén, $\tau = 0{,}76$ & -- & 0,866 & 86,0\% & 0,796 & 9,9\% & 127 \\
+    Nén đoạn văn & 39,2\% & 0,866 & 81,8\% & 0,684 & 9,9\% & 144 \\
+    Nén đoạn văn, $\tau = 0{,}76$ & 39,2\% & 0,866 & 81,8\% & 0,684 & 9,9\% & 127 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Với Vector RAG, ngữ cảnh chỉ gồm đoạn văn, nên nén đoạn văn giảm 39,2\% số token ngữ cảnh, cao hơn mức giảm
+tương ứng ở GraphRAG. Faithfulness được giữ nguyên ($-0{,}001$ $[-0{,}038;\ +0{,}038]$, đạt non-inferiority với
+biên 0,05) và tỉ lệ từ chối không đổi. Ngược lại, context recall giảm 11,7\,đpt $[-15{,}0;\ -8{,}6]$, có ý nghĩa
+thống kê sau hiệu chỉnh Holm cho 18 so sánh; answer correctness giảm 4,1\,đpt $[-9{,}1;\ +0{,}8]$, chưa đủ bằng
+chứng để kết luận. Độ trễ trung bình gần như không đổi (10,7 so với 10,8\,s), có thể do phần lớn thời gian xử lý
+dành cho bước sinh câu trả lời, trong khi bước nén phát sinh thêm chi phí tính embedding cho từng câu. Vì vậy,
+nén đoạn văn được \emph{tắt} theo mặc định: trên cấu hình phần cứng này, mức giảm token không chuyển thành mức
+giảm độ trễ, trong khi ngữ cảnh mất một phần thông tin. Tuỳ chọn nén phù hợp khi độ dài cửa sổ ngữ cảnh là ràng
+buộc, chẳng hạn khi tăng top-$k$.
+
+Ngưỡng $\tau$ không làm thay đổi các chỉ số chất lượng trên bộ câu hỏi này, vì mọi câu có đáp án đều vượt ngưỡng
+và RAG thuần đã từ chối đúng 23/23 câu ngoài kho. Lợi ích của ngưỡng là giảm 17/144 lần gọi LLM (11,8\%) và tạo
+một lớp kiểm soát thứ hai cho trường hợp mô hình trả lời câu ngoài kho bằng kiến thức có sẵn, như đã ghi nhận ở
+câu ngoài phạm vi KG trong Y3.
+
+\section{Kiến trúc ứng dụng}
+\label{sec:app-kientruc}
+
+Ứng dụng (\texttt{app.py}) gồm một máy chủ HTTP viết bằng thư viện chuẩn của Python và một trang web tĩnh,
+không cần cài thêm gói nào ngoài các gói của phần thực nghiệm. Luồng xử lý một câu hỏi:
+\begin{enumerate}
+  \item Trình duyệt gửi câu hỏi và tuỳ chọn (số đoạn $k$, ngưỡng $\tau$, có nén hay không) tới \texttt{/api/ask}.
+  \item Máy chủ truy xuất $k$ đoạn gần nhất trong Chroma kèm độ tương đồng.
+  \item Nếu độ tương đồng cao nhất nhỏ hơn $\tau$: trả về câu từ chối và lý do, không gọi LLM.
+  \item Nếu không: (tuỳ chọn) nén từng đoạn, ghép ngữ cảnh, gọi \texttt{qwen2.5:7b} qua Ollama với giới hạn 400
+        token đầu ra (prompt yêu cầu tối đa 5 câu).
+  \item Trả về câu trả lời, lý do (nếu từ chối hoặc bị cắt), độ trễ, số token đầu vào và danh sách đoạn nguồn.
+  \item Ghi nhật ký câu hỏi vào \texttt{results/app/queries.jsonl}; đánh giá của người dùng gửi tới
+        \texttt{/api/feedback} được ghi vào \texttt{feedback.jsonl}.
+\end{enumerate}
+Vì chỉ có một GPU, máy chủ xử lý tuần tự từng câu hỏi bằng một khoá.
+
+\textbf{An toàn và quyền riêng tư.} Máy chủ mặc định chỉ nghe ở địa chỉ \texttt{127.0.0.1}, nên chỉ truy cập
+được từ chính máy đó; tài liệu, câu hỏi và nhật ký không rời khỏi máy. Đường dẫn mở tệp PDF được kiểm tra để
+chỉ trả về tệp \texttt{.pdf} nằm trong thư mục tài liệu, chặn truy cập tệp khác qua chuỗi \texttt{../}. Câu hỏi
+dài quá 1\,000 ký tự hoặc dữ liệu không hợp lệ bị từ chối. Nhật ký sử dụng được loại khỏi kho mã công khai.
+
+\section{Chức năng}
+\label{sec:app-chucnang}
+
+Giao diện (\dien{[chèn ảnh chụp màn hình giao diện: \texttt{hinh/app\_giaodien.png}]}) gồm:
+\begin{itemize}
+  \item Ô nhập câu hỏi, các câu hỏi mẫu, lựa chọn số đoạn truy xuất (4, 6, 8), ngưỡng $\tau$ và nén đoạn văn.
+  \item Kết quả: trạng thái (``Đã trả lời'' hoặc ``Không tìm thấy trong tài liệu''), câu trả lời, lý do từ chối,
+        độ trễ, số lần gọi LLM, độ tương đồng cao nhất và số token đầu vào.
+  \item Đoạn văn nguồn: tên bài, trang, chủ đề, độ tương đồng, nội dung đoạn (bản đã nén nếu bật nén) và liên
+        kết mở tệp PDF đúng trang đó để người dùng kiểm tra.
+  \item Phiếu đánh giá cho từng câu trả lời: mức hữu ích (1--5 sao), độ đúng (đúng, đúng một phần, sai, không
+        chắc), đoạn nguồn có giúp kiểm tra hay không, và nhận xét.
+\end{itemize}
+Hướng dẫn cài đặt và sử dụng được viết trong \texttt{README.md} của kho mã (Phụ lục~\ref{pl:chaylai}).
+
+\section{Kiểm thử}
+\label{sec:app-kiemthu}
+
+Ứng dụng được kiểm thử trên chính máy thực nghiệm (Bảng~\ref{tab:moitruong}), GPU không chạy tác vụ nào khác
+(Bảng~\ref{tab:kiemthu}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả kiểm thử ứng dụng ($k = 4$, $\tau = 0{,}76$)}
+  \label{tab:kiemthu}
+  \small\setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}Y c c c Y@{}}
+    \toprule
+    Câu hỏi & Độ tương đồng & Token vào & Độ trễ & Kết quả \\
+    \midrule
+    What is a network tarpit? (lần đầu) & 0,79 & 1\,003 & 23,1\,s & Đúng; thời gian gồm cả nạp mô hình lên GPU \\
+    What is a network tarpit? (lần sau) & 0,79 & 1\,003 & 6,2\,s & Đúng, nguồn: \textit{Uncovering Network Tarpits with Degreaser} \\
+    Lược đồ chữ ký NIST chọn cho chuẩn hậu lượng tử & 0,86 & 1\,144 & 8,1\,s & Đúng (ML-DSA, SLH-DSA) \\
+    Như trên, bật nén đoạn văn & 0,86 & 644 & 8,4\,s & Đúng; ngữ cảnh giảm 44\% \\
+    Who won the 2018 FIFA World Cup? & 0,59 & -- & 2,2\,s & Từ chối theo ngưỡng, không gọi LLM \\
+    InPars dùng T5 thế nào và VulnBot truy xuất tác vụ cũ ra sao (multi-hop) & 0,77 & 993 & 9,0\,s & Đúng phần InPars, sai phần VulnBot \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Sau lần đầu nạp mô hình, mỗi câu hỏi mất 6--9 giây, tương đương độ trễ trung bình 10,6 giây của RAG thuần ở
+Y1; câu bị từ chối theo ngưỡng chỉ mất khoảng 2 giây vì không gọi LLM. Nén đoạn văn giảm 44\% token đầu vào
+nhưng không rút ngắn độ trễ trên máy này, có thể do bước nén phải tính thêm embedding cho từng câu. Câu multi-hop cuối cùng
+minh hoạ điểm yếu đã ghi nhận ở Y1: mô hình trả lời đúng phần lấy được đoạn nguồn và suy diễn sai phần còn lại,
+nên người dùng cần đọc đoạn nguồn đi kèm để kiểm tra. Về an toàn, các yêu cầu mở tệp ngoài thư mục tài liệu
+(\texttt{../config.py}, kể cả dạng mã hoá URL) đều trả về mã 404; dữ liệu JSON sai và câu hỏi rỗng trả về mã
+400.
+
+\section{Đánh giá của người dùng thử}
+\label{sec:app-nguoidung}
+
+\textbf{Cách tiến hành.} \dien{[Số người dùng thử, ví dụ 3--5 người (sinh viên, giảng viên hướng dẫn); mỗi người
+đặt khoảng 10 câu hỏi của chính họ về các bài báo trong kho (không dùng câu trong bộ đánh giá), đọc đoạn nguồn và
+đánh giá từng câu trả lời trên giao diện.]} Kết quả được tổng hợp tự động bằng \texttt{app\_feedback.py}, kèm
+khoảng tin cậy bootstrap theo câu trả lời.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả đánh giá của người dùng thử}
+  \label{tab:nguoidung}
+  \small
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    Chỉ tiêu & Kết quả \\
+    \midrule
+    Số người dùng thử / số câu hỏi & \dien{[...]} \\
+    Tỉ lệ câu hỏi bị từ chối & \dien{[...]} \\
+    Điểm hữu ích trung bình (1--5) & \dien{[...]} \\
+    Tỉ lệ câu trả lời đúng hoặc đúng một phần & \dien{[...]} \\
+    Tỉ lệ câu trả lời mà đoạn nguồn giúp kiểm tra & \dien{[...]} \\
+    Độ trễ trung vị & \dien{[...]} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Nhận xét của người dùng.} \dien{[Tóm tắt các nhận xét chính, các trường hợp trả lời sai hoặc từ chối nhầm,
+và những chỉnh sửa đã thực hiện sau phản hồi.]}
+
+\section{Kết chương}
+
+Chương này đã đưa cấu hình rút ra từ thực nghiệm thành một ứng dụng hỏi đáp chạy hoàn toàn cục bộ, trả lời
+kèm đoạn nguồn có thể mở đúng trang PDF, từ chối khi kho không có câu trả lời, và thu phản hồi của người dùng.
+Ứng dụng không cần cài thêm thư viện và không gửi dữ liệu ra ngoài, phù hợp với tổ chức có tài liệu nhạy cảm.

@@ -1,0 +1,33 @@
+{
+ "single": {
+  "n": 86,
+  "trang_thai": {
+   "qua kiểm tra": 78,
+   "vòng lặp từ chối (không còn đoạn liên quan)": 7,
+   "vòng lặp từ chối (không có căn cứ)": 1
+  },
+  "doan_con_lai_sau_cham_dau": 1.93
+ },
+ "multihop": {
+  "n": 35,
+  "trang_thai": {
+   "qua kiểm tra": 18,
+   "vòng lặp từ chối (không còn đoạn liên quan)": 10,
+   "bộ sinh từ chối": 6,
+   "vòng lặp từ chối (không có căn cứ)": 1
+  },
+  "doan_con_lai_sau_cham_dau": 1.37,
+  "du_hai_bai_nguon": {
+   "selfrag": 0.171,
+   "rag_thuan": 0.6
+  }
+ },
+ "unanswerable": {
+  "n": 23,
+  "trang_thai": {
+   "vòng lặp từ chối (không còn đoạn liên quan)": 21,
+   "bộ sinh từ chối": 2
+  },
+  "doan_con_lai_sau_cham_dau": 0.09
+ }
+}

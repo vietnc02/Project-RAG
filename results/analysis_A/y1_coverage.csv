@@ -1,0 +1,4 @@
+﻿loại câu,n câu có đáp án,RAG thuần trả lời,Self-RAG trả lời,cả hai trả lời (tập giao),chỉ RAG thuần trả lời,chỉ Self-RAG trả lời,cả hai từ chối
+single-hop,86,79,78,77,2,1,6
+multi-hop,35,30,18,18,12,0,5
+cả hai loại,121,109,96,95,14,1,11

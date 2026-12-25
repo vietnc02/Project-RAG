@@ -1,0 +1,88 @@
+\chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+\label{ch:ketluan}
+
+\section{Kết luận}
+
+Đồ án đã xây dựng một hệ thống thực nghiệm RAG chạy hoàn toàn cục bộ trên máy tính cá nhân với GPU 6\,GB,
+gồm bốn kiến trúc: LangChain RAG thuần, LangGraph Self-RAG, GraphRAG và GraphRAG có nén ngữ cảnh. Các hệ
+được đánh giá trên kho 95 bài báo khoa học với bộ câu hỏi đã duyệt tay (144 câu cho Y1, 277 câu cho
+Y2--Y4), bằng LLM-judge chấm ba lượt, so sánh ghép cặp có khoảng tin cậy và hiệu chỉnh Holm, và đối chiếu
+với người chấm. Các kết luận chính:
+
+\begin{enumerate}
+  \item \textbf{Y1.} Self-RAG xấp xỉ bằng prompt với mô hình 7B không cải thiện câu trả lời ở câu single-hop.
+        Ở câu multi-hop, hệ này giảm tỉ lệ hallucination 34,3\,đpt nhưng chủ yếu bằng cách từ chối nhiều
+        hơn (48,6\% so với 14,3\%), làm answer correctness giảm từ 82,9\% xuống 48,6\% và số lần gọi LLM tăng
+        khoảng 8 lần. Từ chối theo ngưỡng cosine cho đánh đổi tương đương với chi phí thấp hơn nhiều.
+  \item \textbf{Y2.} GraphRAG truy xuất kém chính xác hơn Vector RAG có ý nghĩa thống kê (retrieval precision
+        0,435 so với 0,506), và chỉ số theo gold chunk không qua judge cho cùng kết luận. Theo judge, chất lượng
+        câu trả lời của hai hệ chưa phân biệt được; theo người chấm trên 40 câu hỏi, Vector RAG trả lời đúng
+        nhiều hơn.
+  \item \textbf{Y3.} KG dựng từ 10 hoặc 20 bài đủ cho câu hỏi về chính các bài đó (đạt non-inferiority với biên
+        10\,đpt so với KG30, trên ba thứ tự bài), nhưng không đủ cho câu hỏi về cả chủ đề. Sự phụ thuộc này
+        cũng xuất hiện ở Vector RAG, cho thấy nguyên nhân là phạm vi tài liệu, không phải đặc điểm riêng của KG. Điểm yếu chung của
+        mọi KG là quan hệ: chỉ khoảng một phần ba quan hệ cần thiết được trích ra.
+  \item \textbf{Y4.} Cả ba chế độ nén đạt mục tiêu giảm 19--53\% token (22,6\%, 25,2\%, 47,8\%). Nén KG và nén
+        đoạn văn giữ được faithfulness theo tiêu chí non-inferiority; với nén cả hai, kết luận này chưa được
+        chứng minh theo judge. Nén mô tả KG làm tăng tỉ lệ từ chối ở câu có đáp án, có ý nghĩa thống kê. So với
+        xoá ngẫu nhiên và cắt đầu ở cùng ngân sách token, chọn câu theo độ liên quan cho context recall cao hơn
+        3--7\,đpt ở phần đoạn văn; ở phần mô tả KG, tiêu chí chọn không tạo khác biệt phát hiện được.
+  \item \textbf{Công cụ đánh giá.} Judge 8B có mức đồng thuận thấp với người chấm ($\kappa$ 0,13--0,23): khắt
+        khe khi kiểm tra claim và dễ dãi khi chấm độ đúng. Judge thứ hai thuộc họ mô hình khác (Mistral 7B) đồng
+        thuận cao với Llama về độ đúng ($\kappa = 0{,}82$) và lệch so với người theo cùng chiều; xu hướng khắt khe
+        khi kiểm tra claim chỉ xuất hiện ở Llama. Giá trị tuyệt đối do judge cỡ nhỏ chấm cần được diễn giải thận
+        trọng; so sánh tương đối đáng tin cậy hơn nhưng vẫn cần được kiểm chứng bằng người chấm.
+  \item \textbf{Triển khai.} Cấu hình được khuyến nghị (Vector RAG, từ chối theo ngưỡng cosine, nén đoạn văn tuỳ
+        chọn) được đóng gói thành ứng dụng hỏi đáp chạy cục bộ; mỗi câu trả lời kèm đoạn nguồn có liên kết tới
+        đúng trang PDF, và ứng dụng thu thập phản hồi của người dùng thử. Trên 144 câu Y1, nén đoạn văn cho
+        Vector RAG giảm 39\% token và giữ được faithfulness, nhưng làm context recall giảm 11,7\,đpt và không
+        rút ngắn độ trễ; do đó tuỳ chọn này được tắt theo mặc định.
+\end{enumerate}
+
+Đối với việc triển khai hệ hỏi đáp trên tài liệu riêng với tài nguyên hạn chế, kết quả cho thấy một hệ Vector
+RAG đơn giản kèm ngưỡng từ chối là lựa chọn hợp lý hơn các kiến trúc phức tạp phụ thuộc vào khả năng tự đánh
+giá hoặc trích xuất của chính mô hình nhỏ; nén đoạn văn ở mức vừa phải chỉ nên dùng khi độ dài ngữ cảnh là
+ràng buộc.
+
+\section{Hạn chế}
+
+\begin{itemize}
+  \item \textbf{Một người chấm.} Toàn bộ nhãn của người do một người (tác giả) gán; chưa có người chấm thứ hai để
+        đo mức đồng thuận giữa các người chấm. Lần chấm lại cho thấy nhãn ``đoạn hữu ích'' kém ổn định ngay cả
+        với cùng một người chấm.
+  \item \textbf{Judge nhỏ.} Judge 8B có $\kappa \approx 0{,}2$ với người. Judge thứ hai (Mistral 7B) mới được
+        đánh giá trên 80 câu trả lời Y2: hai judge đồng thuận với nhau về độ đúng nhưng cùng lệch so với người,
+        do đó chưa có judge tự động nào đủ tin cậy để thay thế người chấm.
+  \item \textbf{Câu hỏi sinh bởi LLM.} Dù đã duyệt tay, câu hỏi được sinh từ một hoặc hai đoạn văn nên có thể
+        thiên về dạng câu mà Vector RAG truy xuất tốt. Bộ câu multi-hop có 55 câu, ít hơn mục tiêu 100 câu;
+        nhóm câu multi-hop nối qua thực thể chung và nhóm câu ngoài kho gần chủ đề đã được sinh nhưng chưa
+        duyệt xong, nên chưa có trong kết quả.
+  \item \textbf{Phạm vi bộ chuẩn KG.} Bộ chuẩn thực thể, quan hệ chỉ phủ 62 câu của bộ ban đầu; chất lượng KG
+        chưa được đo trên các câu bổ sung.
+  \item \textbf{Self-RAG xấp xỉ.} Self-RAG được cài đặt bằng prompt, không phải mô hình đã huấn luyện với
+        reflection token; kết luận không áp dụng cho Self-RAG gốc.
+  \item \textbf{Một cấu hình phần cứng và một mô hình sinh.} Kết quả gắn với \texttt{qwen2.5:7b} và
+        \texttt{llama3.1:8b}; với mô hình lớn hơn, lợi ích của Self-RAG và GraphRAG có thể khác.
+  \item \textbf{Nén ở ít mức giữ.} Nén được đánh giá chủ yếu ở mức giữ 50\% mỗi thành phần, cùng hai mức nhẹ hơn
+        cho GraphRAG; với Vector RAG, mới có một mức nén được đánh giá, trên 144 câu Y1 với một lượt chấm.
+  \item \textbf{Ngưỡng từ chối của ứng dụng} được chọn trên chính bộ câu hỏi Y1, chưa kiểm tra trên bộ câu hỏi
+        độc lập.
+\end{itemize}
+
+\section{Hướng phát triển}
+
+\begin{itemize}
+  \item \textbf{Hoàn thiện bộ câu hỏi}: duyệt và đưa vào đánh giá nhóm câu multi-hop nối qua thực thể chung và
+        nhóm câu ngoài kho gần chủ đề; mở rộng bộ chuẩn KG cho câu mới.
+  \item \textbf{Kiểm chứng đánh giá}: thêm người chấm thứ hai cho ít nhất 20\% mẫu; mở rộng judge thứ hai ra toàn
+        bộ câu trả lời Y1--Y4 và thử judge lớn hơn để biết độ lệch so với người có giảm theo cỡ mô hình không.
+  \item \textbf{Cải thiện truy xuất qua KG}: giảm trọng số các thực thể xuất hiện ở quá nhiều đoạn; thử
+        HybridRAG~\cite{sarmah2024hybridrag} kết hợp truy xuất vector và đồ thị ở cùng ngân sách ngữ cảnh.
+  \item \textbf{Nén có kiểm soát}: lưới mức giữ 30/50/70\% cho từng thành phần, nén cho cả Vector RAG, và một
+        phương pháp nén học máy như LLMLingua-2~\cite{pan2024llmlingua2}; thử khôi phục phần bị cắt để kiểm
+        chứng nguyên nhân của việc từ chối tăng.
+  \item \textbf{Khả năng khái quát}: chạy thăm dò trên một bộ multi-hop công khai như HotpotQA~\cite{yang2018hotpotqa}
+        với chỉ mục riêng.
+  \item \textbf{Mở rộng ứng dụng}: cho phép người dùng tự thêm tài liệu và cập nhật chỉ mục, hỗ trợ câu hỏi tiếng
+        Việt bằng mô hình embedding đa ngôn ngữ, và chọn lại ngưỡng từ chối trên dữ liệu sử dụng thực tế.
+\end{itemize}

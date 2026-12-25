@@ -1,0 +1,965 @@
+[
+ {
+  "group": "rag_sai_selfrag_sua",
+  "id": "m005",
+  "type": "multihop",
+  "question": "What is the status of CRYSTALS-Dilithium support in cryptographic libraries such as OpenSSL and Botan, and which industry players have adopted Dilithium?",
+  "ground_truth": "Botan offers a rich PQC suite in its C++ API, and wolfSSL and Bouncy Castle already integrate Kyber and Dilithium into their TLS stacks, whereas OpenSSL did not officially support PQC as of early 2025 but plans to integrate Kyber, Dilithium and others. Dilithium is expected to be the default signature in most deployments, and Kyber and Dilithium have seen early adoption by Cloudflare, Amazon Web Services and IBM.",
+  "judge_context": [
+   {
+    "text": "Preprint – A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries\n8\nof PQC, Botan has made significant progress and supports the\nNIST PQC finalists in recent versions. By late 2023, Botan had\nadded implementations of CRYSTALS-Kyber and CRYSTALSDilithium to its library [47]. It also implemented SPHINCS+\nin an earlier release [47]. According to the PQC matrix, Botan\nsupports Kyber, Dilithium, SPHINCS+, and has XMSS already\n(that was added around Botan 2.x [31]. Falcon was not yet\nsupported at the time of the update [31]. However, Botan has it\non the roadmap for later use. Botan is also considering incorporating support for Classic McEliece. The PQC matrix marks\nMcEliece as planned, implying that the project maintainers are\ncontemplating its inclusion, possibly pending a decision from\nNIST [31]. Additionally, Botan developers were active in standardization; the lead maintainer Jack Lloyd often tracks NIST\ndrafts. For example, in Botan’s release notes, they mention",
+    "chunk_id": "6b46c927c9f6-48",
+    "topic": "Quantum Security",
+    "page": 8,
+    "path": "Quantum Security\\A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries.pdf",
+    "source": "A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries"
+   },
+   {
+    "text": "and Botan have moved aggressively to implement NIST’s postquantum algorithms, providing developers with ready-to-use\ntools for quantum-resistant encryption and signatures. wolfSSL, Bouncy Castle integrate Kyber and Dilithium into their\nTLS stack today, and Botan offers a rich PQC suite in its C++\nAPI [56,60]. On the other end, libsodium, has yet to embrace\nPQC, reflecting caution and the challenges of adding these\ncomplex schemes to a minimalist library [37]. Similarly, PQC\nsupport for Crypto++ and LibreSSL is either not yet on their\nroadmap, or for MbedTLS the conversation has just started.\nOpenSSL2, the most critical library for Internet security, is in\na transitional phase: it does not officially support PQC as of\nearly 2025, but clear plans and ongoing work signal that Kyber,\nDilithium, and others will be integrated in the near future [19].\nIn the meantime, OpenSSL users must rely on external providers\nsuch as liboqs for PQC capabilities. BoringSSL (Google’s fork),",
+    "chunk_id": "6b46c927c9f6-71",
+    "topic": "Quantum Security",
+    "page": 11,
+    "path": "Quantum Security\\A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries.pdf",
+    "source": "A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries"
+   },
+   {
+    "text": "be transmitted and processed efficiently, making it suitable as a drop-in replacement for\nRSA or ECC in protocols like TLS.\n• CRYSTALS-Dilithium (standardized as ML-DSA) and SPHINCS+ (standardized as SLHDSA) [20–23]: These are quantum-resistant digital signature algorithms.\nDilithium is\nlattice-based, while SPHINCS+ is hash-based (using minimal security assumptions but\nwith larger signature sizes). NIST included both a lattice-based and a hash-based signature in the initial standards, acknowledging the need for diversity in defense (SPHINCS+\nserves as a stateless hash-based backup in case a flaw is found in lattice schemes). A fourth\nalgorithm, FALCON (another lattice-based signature), is slated for standardization as an\nadditional option (FIPS 206) by 2025 [23].\nThese selections have effectively set global direction – many national agencies and industry\ngroups worldwide are aligning with the NIST choices. Some have also approved certain alternate",
+    "path": "Quantum Security\\Are Enterprises Ready for Quantum-Safe Cybersecurity.pdf",
+    "chunk_id": "88cc0662be4c-14",
+    "topic": "Quantum Security",
+    "page": 4,
+    "source": "Are Enterprises Ready for Quantum-Safe Cybersecurity"
+   },
+   {
+    "text": "systems. To this end, NIST has endorsed three signature families for widespread adoption-ML-DSA\n(Dilithium), SLH-DSA (SPHINCS+), and the lattice-based Falcon under a parallel track-highlighting\na balance between performance efficiency and conservative security across lattice- and hash-based\nparadigms [4, 70, 71].\nThese post-quantum signature mechanisms mark a decisive move away from traditional RSA\nand elliptic curve digital signature algorithm (ECDSA), grounding security in problems that remain\nintractable even with quantum computation [57]. The selected algorithms-CRYSTALS-Dilithium\n(ML-DSA), Falcon (FN-DSA), and SPHINCS+ (SLH-DSA)-each bring unique trade-offs in efficiency,\nkey and signature sizes, and assurance levels, ensuring flexibility for varied deployment requirements in the emerging quantum era [23].\n4.1\nCRYSTALS-Dilithium (ML-DSA)\nThe ML-DSA (see Figure 3), formerly known as CRYSTALS-Dilithium, is a lattice-based signature",
+    "path": "Quantum Security\\Post-Quantum Cryptography and Quantum-Safe Security.pdf",
+    "source": "Post-Quantum Cryptography and Quantum-Safe Security",
+    "page": 11,
+    "chunk_id": "6bd42fde4e48-46",
+    "topic": "Quantum Security"
+   }
+  ],
+  "selfrag_context": [
+   {
+    "text": "and Botan have moved aggressively to implement NIST’s postquantum algorithms, providing developers with ready-to-use\ntools for quantum-resistant encryption and signatures. wolfSSL, Bouncy Castle integrate Kyber and Dilithium into their\nTLS stack today, and Botan offers a rich PQC suite in its C++\nAPI [56,60]. On the other end, libsodium, has yet to embrace\nPQC, reflecting caution and the challenges of adding these\ncomplex schemes to a minimalist library [37]. Similarly, PQC\nsupport for Crypto++ and LibreSSL is either not yet on their\nroadmap, or for MbedTLS the conversation has just started.\nOpenSSL2, the most critical library for Internet security, is in\na transitional phase: it does not officially support PQC as of\nearly 2025, but clear plans and ongoing work signal that Kyber,\nDilithium, and others will be integrated in the near future [19].\nIn the meantime, OpenSSL users must rely on external providers\nsuch as liboqs for PQC capabilities. BoringSSL (Google’s fork),",
+    "topic": "Quantum Security",
+    "page": 11,
+    "chunk_id": "6b46c927c9f6-71",
+    "source": "A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries",
+    "path": "Quantum Security\\A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries.pdf"
+   }
+  ],
+  "selfrag_trace": [
+   "retrieve",
+   "grade_documents(1/4)",
+   "generate",
+   "grade_generation(useful)"
+  ],
+  "lc": {
+   "answer": "CRYSTALS-Dilithium, also known as ML-DSA, is supported in cryptographic libraries like Botan, which added implementations of CRYSTALS-Kyber and CRYSTALS-Dilithium by late 2023. OpenSSL is in a transitional phase and does not officially support PQC as of early 2025, but plans for integration are underway. Industry players aligning with NIST choices include many national agencies and industry groups worldwide, with some approving certain alternate algorithms.",
+   "claims": [
+    "CRYSTALS-Dilithium is also known as ML-DSA.",
+    "Botan supports CRYSTALS-Dilithium.",
+    "Botan added implementations of CRYSTALS-Kyber and CRYSTALS-Dilithium by late 2023.",
+    "OpenSSL does not officially support PQC as of early 2025.",
+    "OpenSSL is in a transitional phase.",
+    "OpenSSL plans for integration of PQC are underway.",
+    "Industry players aligning with NIST choices include many national agencies and industry groups worldwide.",
+    "Some industry players approve certain alternate algorithms."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 1,
+   "n_judged": 8.0,
+   "n_unsupported": 1.0,
+   "faithfulness": 0.875,
+   "faithfulness_used": 0.875,
+   "answer_relevancy": 0.7931863032805667,
+   "retrieval_hit": 0
+  },
+  "sr": {
+   "answer": "Botan has implemented Dilithium and other NIST post-quantum algorithms. OpenSSL is in a transitional phase and does not yet officially support PQC but plans to integrate Dilithium and Kyber in the near future. Industry players like wolfSSL and Bouncy Castle have also integrated Dilithium into their TLS stacks.",
+   "claims": [
+    "Botan has implemented Dilithium and other NIST post-quantum algorithms.",
+    "OpenSSL is in a transitional phase and does not yet officially support PQC.",
+    "OpenSSL plans to integrate Dilithium and Kyber in the near future.",
+    "Industry players like wolfSSL and Bouncy Castle have integrated Dilithium into their TLS stacks."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 0,
+   "n_judged": 4.666666666666667,
+   "n_unsupported": 0.6666666666666666,
+   "faithfulness": 0.8888888888888888,
+   "faithfulness_used": 0.7222222222222222,
+   "answer_relevancy": 0.7411285371904972,
+   "retrieval_hit": 0
+  }
+ },
+ {
+  "group": "rag_sai_selfrag_sua",
+  "id": "m023",
+  "type": "multihop",
+  "question": "How does the spiking neuromorphic transformer use STDP to compute Query-Key similarity in memory, and on what information does STDP base its synaptic weight updates?",
+  "ground_truth": "The Q-K similarity is not computed and stored separately; it is embedded in the synapse through STDP-driven plasticity, so both computation and storage happen locally in synaptic hardware, which is the principle of in-memory computing (each synapse acts as both compute and storage element). STDP adjusts the weight between a pre- and post-synaptic neuron according to their relative spike times within roughly tens of milliseconds, using information local to the synapse and local in time.",
+  "judge_context": [
+   {
+    "text": "from neural circuits, Transformer attention relies on dot-product similarity to weight elements in\nthe input sequence. Neuromorphic computing, especially spiking neural networks (SNNs), offers a\nbrain-inspired path to energy-efficient intelligence. Despite recent work on attention-based spiking Transformers, the core attention layer remains non-neuromorphic. Current spiking attention\n(i) relies on dot-product or element-wise similarity suited to floating-point operations, not eventdriven spikes; (ii) keeps attention matrices that suffer from the von Neumann bottleneck, limiting\nin-memory computing; and (iii) still diverges from brain-like computation. To address these issues, we propose the Spiking STDP Transformer (S2TDPT), a neuromorphic Transformer that\nimplements self-attention through spike-timing-dependent plasticity (STDP), embedding query–\nkey correlations in synaptic weights. STDP, a core mechanism of memory and learning in the",
+    "topic": "Ref",
+    "path": "Ref\\Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer.pdf",
+    "chunk_id": "e626407ab0f2-1",
+    "page": 1,
+    "source": "Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer"
+   },
+   {
+    "text": "successfully replicate both symmetric and anti-symmetric Hebbian and anti-Hebbian STDP rules [57].\nPercolating Ag-islands and nanowires also shows synaptic behaviour for neuromrophic computing\n[58, 59]. Even standard bulk-silicon CMOS transistors, can exhibit neuronal and synaptic behaviors\n[60]. Recent work shows in-memory computing, memristor crossbars, and phase-change memory can\ndrastically cut transformer attention energy while preserving accuracy [61, 62, 63].\nThus, several\nneuromorphic materials and devices can potentially emulate the characteristics of an attention layer\nproposed in this work.\n5\nConclusion\nThis work presents the Spiking STDP Transformer (S2TDPT), a foundational contribution toward\ntruly neuromorphic Transformer architectures that integrate attention computation with the physics\nof synaptic plasticity. By reimagining the self-attention mechanism through spike-timing-dependent",
+    "chunk_id": "e626407ab0f2-61",
+    "source": "Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer",
+    "page": 15,
+    "path": "Ref\\Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer.pdf",
+    "topic": "Ref"
+   },
+   {
+    "text": "key correlations in synaptic weights. STDP, a core mechanism of memory and learning in the\nbrain and widely studied in neuromorphic devices, naturally enables in-memory computing and\nsupports non-von Neumann hardware. On CIFAR-10 and CIFAR-100, our model achieves 94.35%\nand 78.08% accuracy with only four timesteps and 0.49 mJ on CIFAR-100, an 88.47% energy reduction compared to a standard ANN Transformer. Grad-CAM shows that the model attends to\nsemantically relevant regions, enhancing interpretability. Overall, S2TDPT illustrates how biologically inspired attention can yield energy-efficient, hardware-friendly, and explainable neuromorphic\nmodels.\nKeywords: Attention, Neuromorphic Transformer, Large Language models (LLMs), Spiking STDP\nAttention, Bio-inspired Computing, Energy efficient AI, Explainable AI\n1\nIntroduction\nAttention is the central cognitive activity to focus on selected information from the noise of thoughts.",
+    "page": 1,
+    "source": "Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer",
+    "chunk_id": "e626407ab0f2-2",
+    "path": "Ref\\Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer.pdf",
+    "topic": "Ref"
+   },
+   {
+    "text": "matrices that has limitations of von Neumann memory bottleneck, and (iii) remain weakly grounded in\nbiological mechanisms. In this work, we revisit and try to solve the Transformer architecture through\na neuromorphic lens, introducing a biologically plausible Spiking Transformer in which the attention\nmechanism emerges entirely from spike-timing-dependent plasticity (STDP), temporal coding, and\nsimple additive operations-eliminating the need for softmax. The beauty of STDP is that it is the\nbasis of memory, learning and intelligence in biological brain, and is widely studied in neuromorphic\nmaterials and devices. By grounding the attention computation in spike timing rather than magnitude, our framework moves beyond existing SNN-based Transformers and aligns more closely with the\ncomputational principles observed in real neural circuits. Our main contributions are as follows:\n1. This work replaces the conventional attention weight calculation between the query and key",
+    "path": "Ref\\Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer.pdf",
+    "topic": "Ref",
+    "page": 5,
+    "source": "Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer",
+    "chunk_id": "e626407ab0f2-24"
+   }
+  ],
+  "selfrag_context": [
+   {
+    "text": "from neural circuits, Transformer attention relies on dot-product similarity to weight elements in\nthe input sequence. Neuromorphic computing, especially spiking neural networks (SNNs), offers a\nbrain-inspired path to energy-efficient intelligence. Despite recent work on attention-based spiking Transformers, the core attention layer remains non-neuromorphic. Current spiking attention\n(i) relies on dot-product or element-wise similarity suited to floating-point operations, not eventdriven spikes; (ii) keeps attention matrices that suffer from the von Neumann bottleneck, limiting\nin-memory computing; and (iii) still diverges from brain-like computation. To address these issues, we propose the Spiking STDP Transformer (S2TDPT), a neuromorphic Transformer that\nimplements self-attention through spike-timing-dependent plasticity (STDP), embedding query–\nkey correlations in synaptic weights. STDP, a core mechanism of memory and learning in the",
+    "chunk_id": "e626407ab0f2-1",
+    "page": 1,
+    "source": "Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer",
+    "path": "Ref\\Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer.pdf",
+    "topic": "Ref"
+   },
+   {
+    "text": "matrices that has limitations of von Neumann memory bottleneck, and (iii) remain weakly grounded in\nbiological mechanisms. In this work, we revisit and try to solve the Transformer architecture through\na neuromorphic lens, introducing a biologically plausible Spiking Transformer in which the attention\nmechanism emerges entirely from spike-timing-dependent plasticity (STDP), temporal coding, and\nsimple additive operations-eliminating the need for softmax. The beauty of STDP is that it is the\nbasis of memory, learning and intelligence in biological brain, and is widely studied in neuromorphic\nmaterials and devices. By grounding the attention computation in spike timing rather than magnitude, our framework moves beyond existing SNN-based Transformers and aligns more closely with the\ncomputational principles observed in real neural circuits. Our main contributions are as follows:\n1. This work replaces the conventional attention weight calculation between the query and key",
+    "topic": "Ref",
+    "source": "Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer",
+    "path": "Ref\\Attention via synaptic plasticity is all you need - A biologically inspired spiking neuromorphic transformer.pdf",
+    "chunk_id": "e626407ab0f2-24",
+    "page": 5
+   }
+  ],
+  "selfrag_trace": [
+   "retrieve",
+   "grade_documents(2/4)",
+   "generate",
+   "grade_generation(useful)"
+  ],
+  "lc": {
+   "answer": "STDP in the Spiking STDP Transformer (S2TDPT) embeds query–key correlations in synaptic weights, allowing the computation of query-key similarity through spike-timing-dependent plasticity. Synaptic weight updates in STDP base on the timing of pre-synaptic and post-synaptic spikes, reflecting the temporal coding of information in biological neural circuits.",
+   "claims": [
+    "STDP in the Spiking STDP Transformer (S2TDPT) embeds query–key correlations in synaptic weights.",
+    "The computation of query-key similarity in memory uses spike-timing-dependent plasticity.",
+    "Synaptic weight updates in STDP are based on the timing of pre-synaptic and post-synaptic spikes.",
+    "STDP reflects the temporal coding of information in biological neural circuits."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 1,
+   "n_judged": 4.0,
+   "n_unsupported": 1.0,
+   "faithfulness": 0.75,
+   "faithfulness_used": 0.75,
+   "answer_relevancy": 0.7842283746539329,
+   "retrieval_hit": 0
+  },
+  "sr": {
+   "answer": "STDP in the Spiking STDP Transformer (S2TDPT) embeds query–key correlations in synaptic weights, allowing computation of query-key similarity through spike timing rather than magnitude. Synaptic weight updates in STDP base on the timing of pre-synaptic and post-synaptic spikes, reflecting the core mechanism of memory and learning in biological brains.",
+   "claims": [
+    "STDP in the Spiking STDP Transformer (S2TDPT) embeds query–key correlations in synaptic weights.",
+    "Synaptic weight updates in STDP base on the timing of pre-synaptic and post-synaptic spikes.",
+    "The computation of query-key similarity in memory uses spike timing rather than magnitude.",
+    "The core mechanism of memory and learning in biological brains is reflected in STDP's synaptic weight updates."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 0,
+   "n_judged": 3.6666666666666665,
+   "n_unsupported": 0.3333333333333333,
+   "faithfulness": 0.8888888888888888,
+   "faithfulness_used": 1.0,
+   "answer_relevancy": 0.7687563801648837,
+   "retrieval_hit": 0
+  }
+ },
+ {
+  "group": "rag_sai_selfrag_sua",
+  "id": "q082",
+  "type": "single",
+  "question": "Under the Harvest-Now, Decrypt-Later (HNDL) model, what is the status of encrypted data transmitted or stored today without quantum resistance?",
+  "ground_truth": "It is effectively 'pre-compromised', even if quantum computers capable of breaking RSA-2048 or ECC-256 are a decade away; once decrypted it could undermine national security, erode public trust and violate regulations such as GDPR and FISMA.",
+  "judge_context": [
+   {
+    "text": "Harvest Now, Decrypt Later:\nA Time-Dependent Threat Model and Migration Framework\nfor Post-Quantum Cryptography\nYazan Ghayad\nJanuary 2026\nAbstract\nQuantum computers capable of breaking RSA-2048 are projected to arrive by 2030 ± 3 years.\nOur analysis of 100+ primary sources shows that 98–100% of healthcare records and 95–100%\nof government classified data encrypted today face certain retroactive decryption under the\n“Harvest Now, Decrypt Later” (HNDL) attack model—where adversaries collect encrypted data\nnow and wait for quantum computers to break it later.\nThis paper introduces a formal time-dependent risk model quantifying exposure as a function of\ndata confidentiality lifetime (Ld) and attacker decryption horizon (Ha). Using the vulnerability\ncondition Ld > Ha, we evaluate sector-specific risk across healthcare, finance, government, and\ncloud environments, demonstrating that long-lived sensitive data faces near-certain compromise\nunder classical cryptography.",
+    "page": 1,
+    "topic": "Quantum Security",
+    "path": "Quantum Security\\harvest-now-decrypt-later-pqc-threat-model.pdf",
+    "chunk_id": "f8a2d1c8b385-0",
+    "source": "harvest-now-decrypt-later-pqc-threat-model"
+   },
+   {
+    "text": "data, secure communications, and digital identities protected by RSA, ECC, or DH algorithms will \nbe instantly compromised (Kampanakis, 2024). This inevitability underscores the immediate need \nto transition to Post-Quantum Cryptography (PQC) algorithms standardized by NIST and \nsupported by global cybersecurity agencies (NIST, 2022; ANSSI, 2023). \n \nThe “Harvest Now, Decrypt Later” (HNDL) Threat Model \nThe Harvest Now, Decrypt Later (HNDL) threat model represents one of the most insidious \nquantum-era risks. Under this model, adversaries exfiltrate and store encrypted data today, fully \naware that decryption may only become possible years later when CRQCs reach maturity. This \nstrategy effectively weaponizes time, targeting the longevity of encryption rather than its \nimmediate strength (HashiCorp, 2025; Keyfactor, 2024). \n \nHNDL attacks are particularly dangerous because they are undetectable at the time of exfiltration.",
+    "chunk_id": "c43a276d672a-13",
+    "source": "The-Quantum-Security-Deadline",
+    "path": "Quantum Security\\The-Quantum-Security-Deadline.pdf",
+    "page": 6,
+    "topic": "Quantum Security"
+   },
+   {
+    "text": "These data are prime targets for HNDL attacks.\n5. The Harvest Now, Decrypt Later (HNDL) Threat Model\n5.1 Definition and Terminology\nHarvest Now, Decrypt Later (HNDL), also referred to as “store now, decrypt later” or “retrospective decryption,” describes a cybersecurity attack strategy in which an adversary:\n1. Intercepts, exfiltrates, or otherwise copies encrypted data during the present day\n2. Stores that encrypted data in secure archives without attempting to decrypt it immediately\n3. Waits for technological advancement (specifically, quantum computers) to render decryption feasible\n4. Retroactively decrypts the historical data, exploiting information that was encrypted at the\ntime of collection\nHNDL differs fundamentally from traditional cybersecurity breaches in several ways:\n• Temporal Asymmetry: The adversary collects data when it is protected by strong encryption but decrypts it at a future point when cryptographic defenses have weakened.",
+    "chunk_id": "f8a2d1c8b385-41",
+    "source": "harvest-now-decrypt-later-pqc-threat-model",
+    "path": "Quantum Security\\harvest-now-decrypt-later-pqc-threat-model.pdf",
+    "page": 13,
+    "topic": "Quantum Security"
+   },
+   {
+    "text": "1.\nFormalization of the HNDL adversarial model: We introduce the first formal model\nof the harvest-now, decrypt-later (HNDL) adversary, specifying its resources, collection capability, deferred decryption power, and temporal horizon, and defining\nthe precise conditions under which confidentiality fails. This establishes a rigorous\nfoundation for analyzing deferred decryption as a cryptographically grounded threat\nto communication networks.\n2.\nSectoral exposure quantification: We characterize confidentiality lifetimes across\nheterogeneous sectors and show how temporal asymmetry amplifies retrospective\ncompromise. The analysis links data retention, migration latency, and exposure\nprobability to operational parameters in IoT, 5G, satellite, and cloud systems.\n3.\nEvaluation of layered countermeasures: We assess post-quantum cryptography, hybrid key exchange, forward-secure data life-cycles, and governance frameworks as",
+    "source": "Harvest-Now, Decrypt-Later - A Temporal Cybersecurity Risk in the Quantum Transition",
+    "topic": "Quantum Security",
+    "page": 3,
+    "path": "Quantum Security\\Harvest-Now, Decrypt-Later - A Temporal Cybersecurity Risk in the Quantum Transition.pdf",
+    "chunk_id": "8bb51b835577-10"
+   }
+  ],
+  "selfrag_context": [
+   {
+    "text": "Harvest Now, Decrypt Later:\nA Time-Dependent Threat Model and Migration Framework\nfor Post-Quantum Cryptography\nYazan Ghayad\nJanuary 2026\nAbstract\nQuantum computers capable of breaking RSA-2048 are projected to arrive by 2030 ± 3 years.\nOur analysis of 100+ primary sources shows that 98–100% of healthcare records and 95–100%\nof government classified data encrypted today face certain retroactive decryption under the\n“Harvest Now, Decrypt Later” (HNDL) attack model—where adversaries collect encrypted data\nnow and wait for quantum computers to break it later.\nThis paper introduces a formal time-dependent risk model quantifying exposure as a function of\ndata confidentiality lifetime (Ld) and attacker decryption horizon (Ha). Using the vulnerability\ncondition Ld > Ha, we evaluate sector-specific risk across healthcare, finance, government, and\ncloud environments, demonstrating that long-lived sensitive data faces near-certain compromise\nunder classical cryptography.",
+    "topic": "Quantum Security",
+    "page": 1,
+    "chunk_id": "f8a2d1c8b385-0",
+    "source": "harvest-now-decrypt-later-pqc-threat-model",
+    "path": "Quantum Security\\harvest-now-decrypt-later-pqc-threat-model.pdf"
+   },
+   {
+    "text": "data, secure communications, and digital identities protected by RSA, ECC, or DH algorithms will \nbe instantly compromised (Kampanakis, 2024). This inevitability underscores the immediate need \nto transition to Post-Quantum Cryptography (PQC) algorithms standardized by NIST and \nsupported by global cybersecurity agencies (NIST, 2022; ANSSI, 2023). \n \nThe “Harvest Now, Decrypt Later” (HNDL) Threat Model \nThe Harvest Now, Decrypt Later (HNDL) threat model represents one of the most insidious \nquantum-era risks. Under this model, adversaries exfiltrate and store encrypted data today, fully \naware that decryption may only become possible years later when CRQCs reach maturity. This \nstrategy effectively weaponizes time, targeting the longevity of encryption rather than its \nimmediate strength (HashiCorp, 2025; Keyfactor, 2024). \n \nHNDL attacks are particularly dangerous because they are undetectable at the time of exfiltration.",
+    "chunk_id": "c43a276d672a-13",
+    "topic": "Quantum Security",
+    "page": 6,
+    "source": "The-Quantum-Security-Deadline",
+    "path": "Quantum Security\\The-Quantum-Security-Deadline.pdf"
+   },
+   {
+    "text": "These data are prime targets for HNDL attacks.\n5. The Harvest Now, Decrypt Later (HNDL) Threat Model\n5.1 Definition and Terminology\nHarvest Now, Decrypt Later (HNDL), also referred to as “store now, decrypt later” or “retrospective decryption,” describes a cybersecurity attack strategy in which an adversary:\n1. Intercepts, exfiltrates, or otherwise copies encrypted data during the present day\n2. Stores that encrypted data in secure archives without attempting to decrypt it immediately\n3. Waits for technological advancement (specifically, quantum computers) to render decryption feasible\n4. Retroactively decrypts the historical data, exploiting information that was encrypted at the\ntime of collection\nHNDL differs fundamentally from traditional cybersecurity breaches in several ways:\n• Temporal Asymmetry: The adversary collects data when it is protected by strong encryption but decrypts it at a future point when cryptographic defenses have weakened.",
+    "topic": "Quantum Security",
+    "chunk_id": "f8a2d1c8b385-41",
+    "source": "harvest-now-decrypt-later-pqc-threat-model",
+    "path": "Quantum Security\\harvest-now-decrypt-later-pqc-threat-model.pdf",
+    "page": 13
+   },
+   {
+    "text": "1.\nFormalization of the HNDL adversarial model: We introduce the first formal model\nof the harvest-now, decrypt-later (HNDL) adversary, specifying its resources, collection capability, deferred decryption power, and temporal horizon, and defining\nthe precise conditions under which confidentiality fails. This establishes a rigorous\nfoundation for analyzing deferred decryption as a cryptographically grounded threat\nto communication networks.\n2.\nSectoral exposure quantification: We characterize confidentiality lifetimes across\nheterogeneous sectors and show how temporal asymmetry amplifies retrospective\ncompromise. The analysis links data retention, migration latency, and exposure\nprobability to operational parameters in IoT, 5G, satellite, and cloud systems.\n3.\nEvaluation of layered countermeasures: We assess post-quantum cryptography, hybrid key exchange, forward-secure data life-cycles, and governance frameworks as",
+    "chunk_id": "8bb51b835577-10",
+    "path": "Quantum Security\\Harvest-Now, Decrypt-Later - A Temporal Cybersecurity Risk in the Quantum Transition.pdf",
+    "topic": "Quantum Security",
+    "page": 3,
+    "source": "Harvest-Now, Decrypt-Later - A Temporal Cybersecurity Risk in the Quantum Transition"
+   }
+  ],
+  "selfrag_trace": [
+   "retrieve",
+   "grade_documents(4/4)",
+   "generate",
+   "grade_generation(useful)"
+  ],
+  "lc": {
+   "answer": "Under the Harvest-Now, Decrypt-Later (HNDL) model, encrypted data transmitted or stored today without quantum resistance faces a significant risk of being retroactively decrypted in the future when quantum computers become powerful enough to break the current encryption.",
+   "claims": [
+    "Encrypted data transmitted or stored today without quantum resistance exists.",
+    "The current encryption is vulnerable to being broken by future quantum computers.",
+    "Future quantum computers will be powerful enough to break the current encryption.",
+    "The current encryption will be retroactively decrypted in the future when quantum computers become powerful enough to break it."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 1,
+   "n_judged": 4.666666666666667,
+   "n_unsupported": 0.6666666666666666,
+   "faithfulness": 0.8666666666666667,
+   "faithfulness_used": 0.8666666666666667,
+   "answer_relevancy": 0.7389345704039566,
+   "retrieval_hit": 1
+  },
+  "sr": {
+   "answer": "Under the Harvest-Now, Decrypt-Later (HNDL) model, encrypted data transmitted or stored today without quantum resistance faces a significant risk of being compromised in the future when quantum computers become powerful enough to decrypt it. Adversaries can collect and store this data now, waiting for quantum technology to advance before decrypting it retroactively.",
+   "claims": [
+    "Encrypted data transmitted or stored today without quantum resistance faces a significant risk of being compromised in the future.",
+    "Adversaries can collect and store this data now.",
+    "Quantum computers will become powerful enough to decrypt it in the future.",
+    "Adversaries can decrypt the data retroactively when quantum technology advances."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 0,
+   "n_judged": 4.0,
+   "n_unsupported": 0.0,
+   "faithfulness": 1.0,
+   "faithfulness_used": 1.0,
+   "answer_relevancy": 0.7101527101200603,
+   "retrieval_hit": 1
+  }
+ },
+ {
+  "group": "ca_hai_sai",
+  "id": "m027",
+  "type": "multihop",
+  "question": "When do experts expect cryptographically relevant quantum computers (CRQCs) able to break 2048-bit RSA, and what post-quantum algorithms has NIST standardized in response?",
+  "ground_truth": "Industry experts estimate that CRQCs capable of breaking 2048-bit RSA keys could emerge within the next decade, potentially sooner given exponential R&D investment, because integer factorization and elliptic curve discrete logarithms are efficiently solvable on a CRQC. After a multi-year process NIST standardized a first set of PQC algorithms, including lattice-based key encapsulation (CRYSTALS-Kyber) and digital signatures.",
+  "judge_context": [
+   {
+    "text": "European Journal of Computer Science and Information Technology, 13(52),35-52, 2025 \n \n \n Print ISSN: 2054-0957 (Print) \n Online ISSN: 2054-0965 (Online) \n Website: https://www.eajournals.org/ \n Publication of the European Centre for Research Training and Development -UK \n40 \n \nprojected timeline for quantum cryptanalysis. Industry experts now estimate that CRQCs capable \nof breaking 2048-bit RSA keys could emerge within the next decade—potentially sooner given \nexponential R&D investment trends (Mosca, 2021; The Quantum Insider, 2025). The vulnerability \narises because traditional public-key cryptosystems depend on the intractability of mathematical \nproblems like integer factorization and elliptic curve discrete logarithms—both of which are \nefficiently solvable on a CRQC. As a result, once such machines become operational, encrypted \ndata, secure communications, and digital identities protected by RSA, ECC, or DH algorithms will",
+    "chunk_id": "c43a276d672a-12",
+    "path": "Quantum Security\\The-Quantum-Security-Deadline.pdf",
+    "source": "The-Quantum-Security-Deadline",
+    "page": 6,
+    "topic": "Quantum Security"
+   },
+   {
+    "text": "Error correction, qubit stability, logical qubit implementations—rapid progress on all fronts\nhas compressed timelines dramatically. Early 2025 research showed RSA-2048 breaking needs\nunder a million physical qubits. Runtime? Hours to days, not the centuries previously assumed.\nIBM, Google, IonQ, PsiQuantum—their roadmaps all point to late 2020s or early 2030s 3, 4, 5.\nConsensus estimate: 2030, plus or minus two years 6, 7.\nRegulators see this coming. The EU, U.S., and others are baking quantum-resistant requirements into compliance frameworks. NIST spent eight years (2016-2024) vetting post-quantum\nalgorithms and released formal standards in August 2024. NIS2 in Europe, DORA for finance,\nvarious U.S. federal mandates—they all require “state-of-the-art” cryptography and crypto-agility\n1\nShor, P. W. (1994). “Algorithms for quantum computation: Discrete logarithms and factoring.” Proceedings 35th",
+    "page": 2,
+    "chunk_id": "f8a2d1c8b385-3",
+    "topic": "Quantum Security",
+    "source": "harvest-now-decrypt-later-pqc-threat-model",
+    "path": "Quantum Security\\harvest-now-decrypt-later-pqc-threat-model.pdf"
+   },
+   {
+    "text": "Preprint – A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries\n3\nFigure 1: NIST releases final set of encryption algorithm standards [20].\n4 May 2023 and update it annually until 2035 [23]. Agencies\nmust identify where they use public-key algorithms vulnerable\nto quantum attack (RSA, ECC, DH, etc.) and prioritize systems\nfor transition. The goal is that by 2035 (a timeline based on estimates for practical quantum computers), all vulnerable systems\nwill have been upgraded to quantum-resistant solutions [23].\nThis timeline underscores the 2030s as the deadline for complete migration, with urgent action in the 2020s. Similarly,\nNational Security Agency (NSA) has updated its requirements\nfor National Security Systems (NSS) under its CNSA 2.0 suite\n(Commercial National Security Algorithm Suite 2.0). In 2022,\nNSA mandated that certain applications adopt post-quantum\nalgorithms as early as 2025. For example, by 2025, NSS use",
+    "path": "Quantum Security\\A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries.pdf",
+    "topic": "Quantum Security",
+    "page": 3,
+    "source": "A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries",
+    "chunk_id": "6b46c927c9f6-14"
+   },
+   {
+    "text": "Cryptography 2024, 8, 15\n2 of 13\nAware of this difficulty, post-quantum cryptosystems that can safely and successfully\nwithstand quantum attacks must be developed and put into use [4,5]. With the development\nof quantum computing, conventional asymmetric methods like RSA could not be adequate\nto protect private data. The way that quantum technology is developing has prompted an\nongoing endeavor to design resilient post-quantum systems [6].\nThe National Institute of Standards and Technology (NIST) initiated the Post-Quantum\nCryptography Standardization Initiative (NIST PQC) in 2016 in response to the changing\nthreat scenario provided by quantum computers. NIST PQC’s main objective is to provide\nstrong cryptographic algorithm standards that can withstand attacks from quantum computers. The goal of the project is to secure sensitive data in the post-quantum computing age\nby requesting, assessing, and standardizing quantum-resistant cryptographic algorithms.",
+    "source": "Investigating CRYSTALS-Kyber Vulnerabilities - Attack Analysis and Mitigation",
+    "topic": "Quantum Security",
+    "path": "Quantum Security\\Investigating CRYSTALS-Kyber Vulnerabilities - Attack Analysis and Mitigation.pdf",
+    "page": 2,
+    "chunk_id": "60cc7a198bb1-5"
+   }
+  ],
+  "selfrag_context": [
+   {
+    "text": "Error correction, qubit stability, logical qubit implementations—rapid progress on all fronts\nhas compressed timelines dramatically. Early 2025 research showed RSA-2048 breaking needs\nunder a million physical qubits. Runtime? Hours to days, not the centuries previously assumed.\nIBM, Google, IonQ, PsiQuantum—their roadmaps all point to late 2020s or early 2030s 3, 4, 5.\nConsensus estimate: 2030, plus or minus two years 6, 7.\nRegulators see this coming. The EU, U.S., and others are baking quantum-resistant requirements into compliance frameworks. NIST spent eight years (2016-2024) vetting post-quantum\nalgorithms and released formal standards in August 2024. NIS2 in Europe, DORA for finance,\nvarious U.S. federal mandates—they all require “state-of-the-art” cryptography and crypto-agility\n1\nShor, P. W. (1994). “Algorithms for quantum computation: Discrete logarithms and factoring.” Proceedings 35th",
+    "topic": "Quantum Security",
+    "chunk_id": "f8a2d1c8b385-3",
+    "path": "Quantum Security\\harvest-now-decrypt-later-pqc-threat-model.pdf",
+    "source": "harvest-now-decrypt-later-pqc-threat-model",
+    "page": 2
+   }
+  ],
+  "selfrag_trace": [
+   "retrieve",
+   "grade_documents(1/4)",
+   "generate",
+   "grade_generation(useful)"
+  ],
+  "lc": {
+   "answer": "Experts expect CRQCs capable of breaking 2048-bit RSA to emerge within the next decade, potentially sooner given current R&D trends. NIST released formal post-quantum algorithm standards in August 2024 as part of its Post-Quantum Cryptography Standardization Initiative.",
+   "claims": [
+    "Experts expect CRQCs capable of breaking 2048-bit RSA to emerge within the next decade.",
+    "Experts expect CRQCs capable of breaking 2048-bit RSA to emerge potentially sooner given current R&D trends.",
+    "NIST released formal post-quantum algorithm standards in August 2024.",
+    "NIST released formal post-quantum algorithm standards as part of its Post-Quantum Cryptography Standardization Initiative."
+   ],
+   "refusal": 0,
+   "answer_correctness": 0,
+   "hallucination": 1,
+   "n_judged": 4.0,
+   "n_unsupported": 1.0,
+   "faithfulness": 0.75,
+   "faithfulness_used": 0.75,
+   "answer_relevancy": 0.8569881853463913,
+   "retrieval_hit": 0
+  },
+  "sr": {
+   "answer": "Experts expect cryptographically relevant quantum computers (CRQCs) able to break 2048-bit RSA to be available by the late 2020s or early 2030s. In response, NIST has standardized post-quantum algorithms and released formal standards in August 2024.",
+   "claims": [
+    "Experts expect CRQCs to be available by the late 2020s or early 2030s.",
+    "NIST has standardized post-quantum algorithms.",
+    "NIST released formal standards in August 2024."
+   ],
+   "refusal": 0,
+   "answer_correctness": 0,
+   "hallucination": 1,
+   "n_judged": 4.333333333333333,
+   "n_unsupported": 1.3333333333333333,
+   "faithfulness": 0.6825396825396824,
+   "faithfulness_used": 0.6825396825396824,
+   "answer_relevancy": 0.8474574205648006,
+   "retrieval_hit": 0
+  }
+ },
+ {
+  "group": "ca_hai_sai",
+  "id": "q070",
+  "type": "single",
+  "question": "What is the Single NIAH task in the RULER benchmark, and how does Multi-keys NIAH differ from it?",
+  "ground_truth": "In Single NIAH, one key-value needle (e.g., a word key and a number value) is inserted into an essay haystack whose size scales with context length, and the model must retrieve the value. Multi-keys NIAH inserts multiple needles with different keys as distractors, and the model must retrieve the value of only the queried key.",
+  "judge_context": [
+   {
+    "text": "benchmark RULER with flexible configurations for customized sequence\nlength and task complexity. RULER expands upon the vanilla NIAH test to\nencompass variations with diverse types and quantities of needles. Moreover, RULER introduces new task categories multi-hop tracing and aggregation to test behaviors beyond searching from context. We evaluate 17\nlong-context LMs with 13 representative tasks in RULER. Despite achieving\nnearly perfect accuracy in the vanilla NIAH test, almost all models exhibit large performance drops as the context length increases. While these\nmodels all claim context sizes of 32K tokens or greater, only half of them\ncan maintain satisfactory performance at the length of 32K. Our analysis\nof Yi-34B, which supports context length of 200K, reveals large room for\nimprovement as we increase input length and task complexity. We open\nsource RULER to spur comprehensive evaluation of long-context LMs.\n1\nIntroduction",
+    "chunk_id": "8a4bc6ca28d8-1",
+    "path": "Ref\\Ruler - What’s the real context size of your long-context language models.pdf",
+    "page": 1,
+    "topic": "Ref",
+    "source": "Ruler - What’s the real context size of your long-context language models"
+   },
+   {
+    "text": "3\nThe RULER Benchmark\nRULER comprises tasks across four categories: retrieval, multi-hop tracing, aggregation, and\nquestion answering. Evaluation examples in RULER are automatically generated based on\ninput configurations (see Table 2) that define the length and complexity of each input. Within\na constrained domain as in RULER, the task complexity can be thought of as a function of\nthe number of target output tokens and the signal-to-noise ratio in the context. We point\nreaders to (Goldman et al., 2024) for more comprehensive discussion on evaluation task\ndesign for long-context language models.\n3.1\nRetrieval: Needle-in-a-haystack (NIAH)\nRecent works (Reid et al., 2024; Anthropic, 2023) commonly employ the needle-in-ahaystack (Kamradt, 2023, NIAH) test to evaluate long-context modeling capability. The\nNIAH test is reminiscent of the extensively studied (Hopfield, 1982; Graves et al., 2014;\nOlsson et al., 2022; Arora et al., 2024) associative recall tasks, in which relevant information",
+    "chunk_id": "8a4bc6ca28d8-13",
+    "path": "Ref\\Ruler - What’s the real context size of your long-context language models.pdf",
+    "topic": "Ref",
+    "source": "Ruler - What’s the real context size of your long-context language models",
+    "page": 3
+   },
+   {
+    "text": "Olsson et al., 2022; Arora et al., 2024) associative recall tasks, in which relevant information\nneeds to be retrieved from context given a sufficient query. In RULER, we include multiple\nretrieval-based tasks, extending the vanilla NIAH test to evaluate models based on three\n3",
+    "page": 3,
+    "chunk_id": "8a4bc6ca28d8-14",
+    "source": "Ruler - What’s the real context size of your long-context language models",
+    "path": "Ref\\Ruler - What’s the real context size of your long-context language models.pdf",
+    "topic": "Ref"
+   },
+   {
+    "text": "criteria. Concretely, the retrieval capability should be (1) agnostic to the type of the “needle”\nand the “haystack”, (2) strong enough to disregard hard distractors, and (3) of high recall\nwhen multiple items need to be retrieved. Based on these criteria, we develop four NIAH\ntasks. The “needle” in each of these tasks is a key-value pair inserted into the “haystack”\n(long distractor texts). The query is located at the end of the sequence and serves as a cue for\nmatching the keys in the context and subsequently retrieving the associated values.\n• Single NIAH (S-NIAH): This is the vanilla NIAH test where a single “needle”2 needs\nto be retrieved from the “haystack”. The query/key/value can take the form of words,\nnumbers (7 digits), or UUIDs (32 digits). The “haystack” can be repeated noise sentences3\nor Paul Graham essays (Kamradt, 2023).\n• Multi-keys NIAH (MK-NIAH): Multiple “needles” are inserted into the “haystack”, and",
+    "topic": "Ref",
+    "page": 4,
+    "chunk_id": "8a4bc6ca28d8-18",
+    "source": "Ruler - What’s the real context size of your long-context language models",
+    "path": "Ref\\Ruler - What’s the real context size of your long-context language models.pdf"
+   }
+  ],
+  "selfrag_context": [
+   {
+    "text": "criteria. Concretely, the retrieval capability should be (1) agnostic to the type of the “needle”\nand the “haystack”, (2) strong enough to disregard hard distractors, and (3) of high recall\nwhen multiple items need to be retrieved. Based on these criteria, we develop four NIAH\ntasks. The “needle” in each of these tasks is a key-value pair inserted into the “haystack”\n(long distractor texts). The query is located at the end of the sequence and serves as a cue for\nmatching the keys in the context and subsequently retrieving the associated values.\n• Single NIAH (S-NIAH): This is the vanilla NIAH test where a single “needle”2 needs\nto be retrieved from the “haystack”. The query/key/value can take the form of words,\nnumbers (7 digits), or UUIDs (32 digits). The “haystack” can be repeated noise sentences3\nor Paul Graham essays (Kamradt, 2023).\n• Multi-keys NIAH (MK-NIAH): Multiple “needles” are inserted into the “haystack”, and",
+    "topic": "Ref",
+    "path": "Ref\\Ruler - What’s the real context size of your long-context language models.pdf",
+    "chunk_id": "8a4bc6ca28d8-18",
+    "page": 4,
+    "source": "Ruler - What’s the real context size of your long-context language models"
+   }
+  ],
+  "selfrag_trace": [
+   "retrieve",
+   "grade_documents(1/4)",
+   "generate",
+   "grade_generation(useful)"
+  ],
+  "lc": {
+   "answer": "The Single NIAH (S-NIAH) task in the RULER benchmark involves retrieving a single \"needle\" from a \"haystack\". Multiple \"needles\" are inserted into the \"haystack\" in the Multi-keys NIAH (MK-NIAH) task, distinguishing it by requiring the model to retrieve multiple key-value pairs.",
+   "claims": [
+    "The Single NIAH task in the RULER benchmark involves retrieving a single \"needle\" from a \"haystack\".",
+    "Multiple \"needles\" are inserted into the \"haystack\" in the Multi-keys NIAH task.",
+    "The Multi-keys NIAH task requires the model to retrieve multiple key-value pairs."
+   ],
+   "refusal": 0,
+   "answer_correctness": 0,
+   "hallucination": 0,
+   "n_judged": 3.0,
+   "n_unsupported": 0.0,
+   "faithfulness": 1.0,
+   "faithfulness_used": 1.0,
+   "answer_relevancy": 0.8932674613405057,
+   "retrieval_hit": 1
+  },
+  "sr": {
+   "answer": "The Single NIAH (S-NIAH) task in the RULER benchmark involves retrieving a single key-value pair from a \"haystack\" of distractor texts. Multi-keys NIAH (MK-NIAH) differs by inserting multiple key-value pairs into the \"haystack,\" requiring the model to retrieve multiple values in response to a query.",
+   "claims": [
+    "The Single NIAH task in the RULER benchmark involves retrieving a single key-value pair from a haystack of distractor texts.",
+    "Multi-keys NIAH (MK-NIAH) differs from Single NIAH by inserting multiple key-value pairs into the haystack.",
+    "The Multi-keys NIAH task requires the model to retrieve multiple values in response to a query."
+   ],
+   "refusal": 0,
+   "answer_correctness": 0,
+   "hallucination": 1,
+   "n_judged": 3.6666666666666665,
+   "n_unsupported": 1.0,
+   "faithfulness": 0.7222222222222222,
+   "faithfulness_used": 0.5555555555555555,
+   "answer_relevancy": 0.8739852461924973,
+   "retrieval_hit": 1
+  }
+ },
+ {
+  "group": "selfrag_phat_sinh_loi",
+  "id": "q006",
+  "type": "single",
+  "question": "What type of QGAN was designed to generate classical image data using linear optical circuits and Fock-space encoding?",
+  "ground_truth": "A photonic QGAN, implemented on a photonic processor (Quandela's Ascella) rather than qubits, which uses linear optical circuits and Fock-space encoding and is trained end-to-end to produce digit-like images.",
+  "judge_context": [
+   {
+    "text": "state, making it well-suited for generative learning. To enhance model capacity, a\nhybrid generator introduces classical nonlinearity into the QGAN architecture. Three\nbenchmark tasks were successfully executed on the chip: single-qubit pure state learning,\nclassical probability distribution loading, and compressed image generation. These\nresults validate the potential of photonic quantum hardware in executing both pure\nand hybrid QGANs with practical generative capabilities, reinforcing its promise for\nfuture scalable quantum machine learning applications.\nA photonic QGAN was designed to generate classical image data using linear\noptical circuits and Fock-space encoding [71]. Unlike qubit-based QGANs, the model\nis implemented on a photonic processor (Quandela’s Ascella) and trained end-to-end\nto produce digit-like images. The quantum generator employs variational circuits,\nand experimental results show convergence of the loss function and visually coherent\n15",
+    "source": "A Survey of Quantum Generative Adversarial Networks",
+    "chunk_id": "209d04d0da90-54",
+    "topic": "Quantum Machine Learning",
+    "path": "Quantum Machine Learning\\A Survey of Quantum Generative Adversarial Networks.pdf",
+    "page": 15
+   },
+   {
+    "text": "fewer qubits but with deeper circuits.\n4 Application Domains\n4.1 Image Generation and Processing\nImage generation represents the most common application domain for QGANs, mirroring the trend in classical GANs where image synthesis was the first major application.\nQGAN approaches to image generation include: Quantum Circuit Born Machines for\nImage Generation use quantum circuits to generate probability distributions corresponding to image data. The quantum state amplitudes are mapped to pixel values,\nallowing the generation of images through quantum sampling. The probability of\nmeasuring a particular bitstring x corresponding to an image is given by\np(x) = |⟨x|U(θ)|0⟩|2,\n(16)\n7",
+    "chunk_id": "209d04d0da90-22",
+    "path": "Quantum Machine Learning\\A Survey of Quantum Generative Adversarial Networks.pdf",
+    "source": "A Survey of Quantum Generative Adversarial Networks",
+    "page": 7,
+    "topic": "Quantum Machine Learning"
+   },
+   {
+    "text": "where U(θ) is a parameterized quantum circuit [10, 11]. Hybrid approaches for highresolution images combine quantum and classical components to generate higherresolution images than would be possible with purely quantum approaches given current\nhardware limitations. For example, a quantum circuit might generate low-dimensional\nlatent representations, which are then upscaled by classical neural networks [4, 27].\nStyle-Based Quantum GANs adapt the concept of style-based GANs to the quantum domain, allowing for controllable image generation. These approaches separate\ncontent and style information, enabling the generation of images with specific stylistic\nproperties [29].\nSeveral works demonstrate experimental implementations of QGANs for simple\nimage generation tasks, such as generating handwritten digits or simple patterns. For\nexample, researchers have successfully trained QGANs to generate simplified MNIST",
+    "path": "Quantum Machine Learning\\A Survey of Quantum Generative Adversarial Networks.pdf",
+    "source": "A Survey of Quantum Generative Adversarial Networks",
+    "page": 8,
+    "topic": "Quantum Machine Learning",
+    "chunk_id": "209d04d0da90-23"
+   },
+   {
+    "text": "outputs, despite limited diversity. The architecture combines noise reuploading and\npatch-based learning to support higher-resolution outputs. The use of Fock space\nprovides a resource-efficient alternative to qubit encoding, with fast sampling and\nfavorable scaling on photonic hardware. Optimization via SPSA proved effective even\nunder noisy conditions. Future directions include extending the model to conditional\nQGANs and applying it to domains like high-energy physics and quantum chemistry,\nwhere structured classical data may benefit from quantum generative modeling.\nAn evolutionary quantum generative adversarial network (EQGAN) was introduced\nas a novel framework that enhances standard QGAN performance by incorporating\nevolutionary strategies [72]. Unlike conventional QGANs that often suffer from limited\nadversarial objectives and risk of mode collapse, EQGAN leverages multiple adversarial\ntraining targets as mutation operations. Quantum circuits serve as generators while",
+    "source": "A Survey of Quantum Generative Adversarial Networks",
+    "chunk_id": "209d04d0da90-55",
+    "topic": "Quantum Machine Learning",
+    "path": "Quantum Machine Learning\\A Survey of Quantum Generative Adversarial Networks.pdf",
+    "page": 16
+   }
+  ],
+  "selfrag_context": [
+   {
+    "text": "state, making it well-suited for generative learning. To enhance model capacity, a\nhybrid generator introduces classical nonlinearity into the QGAN architecture. Three\nbenchmark tasks were successfully executed on the chip: single-qubit pure state learning,\nclassical probability distribution loading, and compressed image generation. These\nresults validate the potential of photonic quantum hardware in executing both pure\nand hybrid QGANs with practical generative capabilities, reinforcing its promise for\nfuture scalable quantum machine learning applications.\nA photonic QGAN was designed to generate classical image data using linear\noptical circuits and Fock-space encoding [71]. Unlike qubit-based QGANs, the model\nis implemented on a photonic processor (Quandela’s Ascella) and trained end-to-end\nto produce digit-like images. The quantum generator employs variational circuits,\nand experimental results show convergence of the loss function and visually coherent\n15",
+    "chunk_id": "209d04d0da90-54",
+    "page": 15,
+    "topic": "Quantum Machine Learning",
+    "path": "Quantum Machine Learning\\A Survey of Quantum Generative Adversarial Networks.pdf",
+    "source": "A Survey of Quantum Generative Adversarial Networks"
+   }
+  ],
+  "selfrag_trace": [
+   "retrieve",
+   "grade_documents(1/4)",
+   "generate",
+   "grade_generation(useful)"
+  ],
+  "lc": {
+   "answer": "A photonic QGAN was designed to generate classical image data using linear optical circuits and Fock-space encoding, implemented on a photonic processor (Quandela’s Ascella).",
+   "claims": [
+    "A photonic QGAN was designed",
+    "A photonic QGAN was designed to generate classical image data",
+    "Classical image data was generated using linear optical circuits",
+    "Linear optical circuits were used",
+    "Fock-space encoding was used",
+    "Fock-space encoding was used to generate classical image data",
+    "A photonic processor (Quandela’s Ascella) was used to implement the photonic QGAN",
+    "The photonic QGAN was implemented on a photonic processor (Quandela’s Ascella)"
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 0,
+   "n_judged": 6.666666666666667,
+   "n_unsupported": 0.3333333333333333,
+   "faithfulness": 0.9583333333333334,
+   "faithfulness_used": 0.9583333333333334,
+   "answer_relevancy": 0.7415114302483907,
+   "retrieval_hit": 1
+  },
+  "sr": {
+   "answer": "A photonic QGAN was designed to generate classical image data using linear optical circuits and Fock-space encoding.",
+   "claims": [
+    "A photonic QGAN was designed",
+    "A photonic QGAN was designed to generate classical image data",
+    "Classical image data was generated using linear optical circuits",
+    "Linear optical circuits were used",
+    "Fock-space encoding was used"
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 1,
+   "n_judged": 5.0,
+   "n_unsupported": 1.0,
+   "faithfulness": 0.8000000000000002,
+   "faithfulness_used": 1.0,
+   "answer_relevancy": 0.8267189353953736,
+   "retrieval_hit": 1
+  }
+ },
+ {
+  "group": "selfrag_phat_sinh_loi",
+  "id": "q008",
+  "type": "single",
+  "question": "According to the meta-survey of cyber deception, what is the 'need for intelligent adaptation' gap in honeypot research, and what practical deployment challenges are identified?",
+  "ground_truth": "Modern papers identify intelligent adaptation as a major gap: they advocate AI integration to build adaptive honeynets that learn from attacker interactions and improve deception strategies without manual reconfiguration. Practical challenges include high maintenance costs to keep deception environments current with legitimate system updates and patches, and the significant resource demands of high-interaction honeypots.",
+  "judge_context": [
+   {
+    "text": "for comprehensive measures of deception realism, intelligence value, operational cost, and attacker dwell time. This\nlong-standing gap reflects the broader evaluation challenges discussed in Sec. 5.1 and continues to hinder comparative\nstudies and evidence-based honeypot deployment decisions.\nNeed for Intelligent Adaptation. Modern papers [37, 59] identify intelligent adaptation as the second major gap,\nreflecting contemporary interest in autonomous security systems. Both papers advocate for AI integration to create\nadaptive honeynets that can learn from attacker interactions and dynamically improve deception strategies without\nmanual reconfiguration. Additionally, [59] identifies a set of practical, real-world challenges that complicate honeypot\ndeployment beyond technical capabilities. These include high maintenance costs for keeping deception environments\ncurrent with legitimate system updates and patches, significant resource demands of high-interaction honeypots that",
+    "source": "A Systematic Meta-Survey of Cyber Deception - Unified Taxonomy and Research Directions",
+    "path": "Deception\\A Systematic Meta-Survey of Cyber Deception - Unified Taxonomy and Research Directions.pdf",
+    "chunk_id": "4015206e5739-132",
+    "page": 27,
+    "topic": "Deception"
+   },
+   {
+    "text": "were examined in a study, revealing that modern attack landscapes are dominated by\nIoT-based malware and keylogging campaigns, which underscores the need for adaptive\ndefense mechanisms [22].\nHoneypot classifications were thoroughly analyzed, highlighting their benefits and\ndrawbacks, including ethical issues and evasion tactics employed by advanced attackers [23].\nThe efficacy of honeypots in intercepting hacker communications and collecting intelligence was also emphasized, underscoring their significance in proactive\nsecurity strategies [24].\nCyber deception encompasses strategies such as obscuring genuine network assets\nand disseminating misleading information to bewilder opponents. In 2018, the progression\nof cyber deception was researched, highlighting its transition from static systems such as\nconventional honeypots to dynamic, adaptive techniques that use computational game\ntheory and machine learning [25]. Another team of researchers has shown that dynamic",
+    "path": "Deception\\Advancing Cybersecurity with Honeypots and Deception Strategies.pdf",
+    "page": 4,
+    "source": "Advancing Cybersecurity with Honeypots and Deception Strategies",
+    "chunk_id": "309a501835c1-18",
+    "topic": "Deception"
+   },
+   {
+    "text": "crucial component in modern cybersecurity strategies. While traditional honeypots remain \nvaluable, their limitations in dealing with sophisticated adversaries highlight the need for AIenhanced deception technologies. This research demonstrates that AI-powered honeypots \noffer a proactive approach to cyber defense, enabling organizations to detect and neutralize \nthreats more effectively. However, challenges such as adversarial AI attacks and \ncomputational requirements must be addressed to ensure the long-term viability of these \nsystems. Future research should focus on refining AI models for deception technologies, \nenhancing real-time adaptability, and integrating honeypots with broader cybersecurity \nframeworks. The continuous evolution of cyber threats necessitates the development of \nintelligent, resilient, and adaptive security mechanisms, with AI-powered honeypots playing \na pivotal role in safeguarding digital assets. \nReference",
+    "topic": "Deception",
+    "source": "AI-Powered Honeypots - Enhancing Deception Technologies for Cyber Defense",
+    "page": 3,
+    "path": "Deception\\AI-Powered Honeypots - Enhancing Deception Technologies for Cyber Defense.pdf",
+    "chunk_id": "9400e0fc8ddf-12"
+   },
+   {
+    "text": "compatibility, and operational continuity requirements dominate decision-making. This theory-practice gap reflects a\nbroader challenge in security research: balancing academic rigor and theoretical advancement with the practical needs\nof organizations seeking to implement defensive technologies.\nThe Missing Metric: Data Quality and Granularity. While the literature widely critiques the absence of effectiveness\nand cost metrics, we uncover a more nuanced but equally critical blind spot: the lack of frameworks to quantify the\ngranularity and quality of the collected threat intelligence. Cyber-deception systems, particularly honeypots, serve a\ndual purpose: They are not only defensive barriers but also high-fidelity sensors intended to extract Attacker TTPs\n(Tactics, Techniques, and Procedures). Research and surveys regarding advanced automated analysis of honeypot logs\nand Cyber Threat Intelligence extraction are limited. Similarly, existing evaluation frameworks almost exclusively",
+    "topic": "Deception",
+    "chunk_id": "4015206e5739-104",
+    "path": "Deception\\A Systematic Meta-Survey of Cyber Deception - Unified Taxonomy and Research Directions.pdf",
+    "page": 22,
+    "source": "A Systematic Meta-Survey of Cyber Deception - Unified Taxonomy and Research Directions"
+   }
+  ],
+  "selfrag_context": [
+   {
+    "text": "for comprehensive measures of deception realism, intelligence value, operational cost, and attacker dwell time. This\nlong-standing gap reflects the broader evaluation challenges discussed in Sec. 5.1 and continues to hinder comparative\nstudies and evidence-based honeypot deployment decisions.\nNeed for Intelligent Adaptation. Modern papers [37, 59] identify intelligent adaptation as the second major gap,\nreflecting contemporary interest in autonomous security systems. Both papers advocate for AI integration to create\nadaptive honeynets that can learn from attacker interactions and dynamically improve deception strategies without\nmanual reconfiguration. Additionally, [59] identifies a set of practical, real-world challenges that complicate honeypot\ndeployment beyond technical capabilities. These include high maintenance costs for keeping deception environments\ncurrent with legitimate system updates and patches, significant resource demands of high-interaction honeypots that",
+    "topic": "Deception",
+    "page": 27,
+    "source": "A Systematic Meta-Survey of Cyber Deception - Unified Taxonomy and Research Directions",
+    "chunk_id": "4015206e5739-132",
+    "path": "Deception\\A Systematic Meta-Survey of Cyber Deception - Unified Taxonomy and Research Directions.pdf"
+   }
+  ],
+  "selfrag_trace": [
+   "retrieve",
+   "grade_documents(1/4)",
+   "generate",
+   "grade_generation(useful)"
+  ],
+  "lc": {
+   "answer": "The 'need for intelligent adaptation' gap in honeypot research highlights the requirement for AI integration to create adaptive honeynets that can learn from attacker interactions and improve strategies dynamically. Practical deployment challenges include high maintenance costs for keeping deception environments current and significant resource demands of high-interaction honeypots.",
+   "claims": [
+    "The 'need for intelligent adaptation' gap in honeypot research exists.",
+    "AI integration is required to create adaptive honeynets.",
+    "Adaptive honeynets can learn from attacker interactions.",
+    "Adaptive honeynets can improve strategies dynamically.",
+    "High maintenance costs are associated with keeping deception environments current.",
+    "Significant resource demands are associated with high-interaction honeypots."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 0,
+   "n_judged": 8.0,
+   "n_unsupported": 0.0,
+   "faithfulness": 1.0,
+   "faithfulness_used": 1.0,
+   "answer_relevancy": 0.7686442170988639,
+   "retrieval_hit": 1
+  },
+  "sr": {
+   "answer": "The 'need for intelligent adaptation' gap in honeypot research highlights the requirement for AI integration to create adaptive honeynets that can learn from attacker interactions. Practical deployment challenges include high maintenance costs for keeping deception environments current and significant resource demands of high-interaction honeypots.",
+   "claims": [
+    "The 'need for intelligent adaptation' gap in honeypot research exists.",
+    "AI integration is required to create adaptive honeynets.",
+    "Adaptive honeynets can learn from attacker interactions.",
+    "High maintenance costs are associated with keeping deception environments current.",
+    "Significant resource demands are associated with high-interaction honeypots."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 1,
+   "n_judged": 7.0,
+   "n_unsupported": 0.6666666666666666,
+   "faithfulness": 0.9166666666666666,
+   "faithfulness_used": 1.0,
+   "answer_relevancy": 0.7733652455645829,
+   "retrieval_hit": 1
+  }
+ },
+ {
+  "group": "selfrag_phat_sinh_loi",
+  "id": "q013",
+  "type": "single",
+  "question": "In the experimental evaluation of honeypots and deception strategies, which system was used to simulate attacks and which tools performed the reconnaissance network scans?",
+  "ground_truth": "Kali Linux was used to simulate attacks; network scans targeting open ports and service banners were performed with tools such as Nmap and Nessus.",
+  "judge_context": [
+   {
+    "text": "and response strategies, the novel concept of cyber deception has\nemerged. Starting from the well-known example of honeypots,\nmany other deception strategies have been developed such as honeytokens and moving target defense, all sharing the objective of\ncreating uncertainty for attackers and increasing the chance for the\nattacker of making mistakes. In this paper a methodology to evaluate the effectiveness of honeypots and moving target defense in a\nnetwork is presented. This methodology allows to quantitatively\nmeasure the effectiveness in a simulation environment, allowing to\nmake recommendations on how many honeypots to deploy and on\nhow quickly network addresses have to be mutated to effectively\ndisrupt an attack in multiple network and attacker configurations.\nWith this optimum, attacks can be detected and slowed down with\na minimal resource and configuration overhead. With the provided\nmethodology, the optimal number of honeypots to be deployed and",
+    "source": "Evaluating Deception and Moving Target Defense with Network Attack Simulation",
+    "chunk_id": "f6f6708639d3-1",
+    "topic": "Deception",
+    "path": "Deception\\Evaluating Deception and Moving Target Defense with Network Attack Simulation.pdf",
+    "page": 1
+   },
+   {
+    "text": "intelligence across multiple honeypot deployments. \nMethodology \nThe research methodology employed in this study involves a comprehensive analysis of AIpowered honeypots through a combination of literature review, empirical case studies, and \nexperimental evaluations. The study examines various AI models integrated with honeypot \ntechnologies, including supervised and unsupervised machine learning algorithms, \nreinforcement learning techniques, and natural language processing frameworks. The \nresearch also explores real-world implementations of AI-driven deception technologies in \nenterprise cybersecurity environments, assessing their effectiveness in mitigating \nsophisticated attacks. Data collection involves reviewing existing security reports, academic \npublications, and cybersecurity threat intelligence databases to identify trends and \nadvancements in AI-powered honeypots. Experimental evaluations are conducted by",
+    "source": "AI-Powered Honeypots - Enhancing Deception Technologies for Cyber Defense",
+    "path": "Deception\\AI-Powered Honeypots - Enhancing Deception Technologies for Cyber Defense.pdf",
+    "page": 2,
+    "chunk_id": "9400e0fc8ddf-7",
+    "topic": "Deception"
+   },
+   {
+    "text": "Informatics 2025, 12, 14\n20 of 36\nsystems for the honeypots, while Kali Linux was used to simulate attacks. Network traffic\nwas routed through a firewall to replicate real-world segmentation and security measures.\nAdditionally, logging tools were configured on the honeypots to capture interaction logs,\nsystem events, and network traffic, ensuring comprehensive data collection was achieved\nduring the experiments.\nThree primary scenarios were evaluated: reconnaissance attacks, credential-based\nattacks, and payload delivery. Specific capabilities of the honeypots were tested through\nthe design of each scenario, and intermediate results were produced that validated their\nperformance. The ability of the honeypots to detect and log scanning activity was evaluated\nfor reconnaissance attacks. Network scans targeting open ports and service banners were\nperformed using tools such as Nmap and Nessus. Techniques such as TCP SYN, ACK scans,",
+    "path": "Deception\\Advancing Cybersecurity with Honeypots and Deception Strategies.pdf",
+    "topic": "Deception",
+    "chunk_id": "309a501835c1-89",
+    "page": 20,
+    "source": "Advancing Cybersecurity with Honeypots and Deception Strategies"
+   },
+   {
+    "text": "and small businesses [41]. It will develop an infrastructure to detect and provide early \nwarning of attacks to expedite countermeasures to combat them. \nFred Cohen proposes the creation of a set of red teaming experiments in which attackers as well as defenders are studied, to understand how attackers work and think, \nand the effects of defenses on attackers [42]. Moreover, to isolate the effects of deception, he proposes the creation of control groups, and experiments with double blind \ndata collection [42]. \n5 Conclusions \nThe determination of the current status of honeypot research and deployment by using \ndeception theory can help identify which areas of honeypot technology research are \npriorities. This would be part of a framework to analyze malware, attacks and attackers' trends. \nStating the strategic deception goals, studying the feasibility of application of",
+    "path": "Deception\\Use of Deception to Improve Client Honeypot Detection of Drive-by-Download Attacks.pdf",
+    "page": 8,
+    "chunk_id": "fc2fb8e18610-27",
+    "source": "Use of Deception to Improve Client Honeypot Detection of Drive-by-Download Attacks",
+    "topic": "Deception"
+   }
+  ],
+  "selfrag_context": [
+   {
+    "text": "Informatics 2025, 12, 14\n20 of 36\nsystems for the honeypots, while Kali Linux was used to simulate attacks. Network traffic\nwas routed through a firewall to replicate real-world segmentation and security measures.\nAdditionally, logging tools were configured on the honeypots to capture interaction logs,\nsystem events, and network traffic, ensuring comprehensive data collection was achieved\nduring the experiments.\nThree primary scenarios were evaluated: reconnaissance attacks, credential-based\nattacks, and payload delivery. Specific capabilities of the honeypots were tested through\nthe design of each scenario, and intermediate results were produced that validated their\nperformance. The ability of the honeypots to detect and log scanning activity was evaluated\nfor reconnaissance attacks. Network scans targeting open ports and service banners were\nperformed using tools such as Nmap and Nessus. Techniques such as TCP SYN, ACK scans,",
+    "page": 20,
+    "source": "Advancing Cybersecurity with Honeypots and Deception Strategies",
+    "topic": "Deception",
+    "chunk_id": "309a501835c1-89",
+    "path": "Deception\\Advancing Cybersecurity with Honeypots and Deception Strategies.pdf"
+   }
+  ],
+  "selfrag_trace": [
+   "retrieve",
+   "grade_documents(1/4)",
+   "generate",
+   "grade_generation(useful)"
+  ],
+  "lc": {
+   "answer": "Kali Linux was used to simulate attacks, and tools such as Nmap and Nessus were used to perform reconnaissance network scans.",
+   "claims": [
+    "Kali Linux was used to simulate attacks.",
+    "tools such as Nmap were used to perform reconnaissance network scans.",
+    "tools such as Nessus were used to perform reconnaissance network scans."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 0,
+   "n_judged": 3.0,
+   "n_unsupported": 0.0,
+   "faithfulness": 1.0,
+   "faithfulness_used": 1.0,
+   "answer_relevancy": 0.7358224731653711,
+   "retrieval_hit": 1
+  },
+  "sr": {
+   "answer": "Kali Linux was used to simulate attacks. Network scans targeting open ports and service banners were performed using tools such as Nmap and Nessus for reconnaissance attacks.",
+   "claims": [
+    "Kali Linux was used to simulate attacks.",
+    "Network scans targeting open ports were performed.",
+    "Service banners were scanned.",
+    "Nmap was used for reconnaissance attacks.",
+    "Nessus was used for reconnaissance attacks."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 1,
+   "n_judged": 5.0,
+   "n_unsupported": 1.0,
+   "faithfulness": 0.8000000000000002,
+   "faithfulness_used": 0.8000000000000002,
+   "answer_relevancy": 0.7058314129637293,
+   "retrieval_hit": 1
+  }
+ },
+ {
+  "group": "selfrag_tu_choi_oan",
+  "id": "m064",
+  "type": "multihop",
+  "question": "Why do large post-quantum keys and signatures cause problems for 5G network slices and handovers, and how large is the handshake overhead of hash-based signature schemes?",
+  "ground_truth": "In eMBB slices, the per-packet size increase from PQC can add substantial aggregate bandwidth and cause fragmentation; latency-critical alerting with sub-10 ms bounds can only use schemes with very low processing latency; and handovers require repeated authentication and key establishment, so larger PQC handshake messages can worsen signalling congestion. Hash-based signature schemes are especially costly: their large signatures cause handshake overheads of 245% to 890% relative to classical algorithms, mainly because signatures must be sent over multiple packets.",
+  "judge_context": [
+   {
+    "text": "16\nChhetri et al.\nHash-based signature schemes are particularly challenging in this regard: their large signature sizes\nlead to handshake overheads ranging from 245% to 890% relative to classical algorithms, primarily\ndue to the need to transmit signatures over multiple packets.\n5.3\nImplementation Security and Side-Channel Considerations\nWhile post-quantum algorithms offer strong theoretical guarantees, their practical security critically depends on robust implementations. Side-channel attacks-exploiting power consumption,\nelectromagnetic emissions, timing variations, and similar physical leakages-pose a significant risk to\nPQC deployments [96]. Empirical assessments such as test vector leakage assessment (TVLA) have\nrevealed exploitable leakage across several PQC families, underscoring the need for comprehensive\nmitigation strategies.\nDeveloping countermeasures requires a trade-off between security strength and computational",
+    "path": "Quantum Security\\Post-Quantum Cryptography and Quantum-Safe Security.pdf",
+    "chunk_id": "6bd42fde4e48-64",
+    "page": 16,
+    "topic": "Quantum Security",
+    "source": "Post-Quantum Cryptography and Quantum-Safe Security"
+   },
+   {
+    "text": "and verifying the signature through the hashes along the Merkle tree path. Since hash-based signatures depend on collision-resistant \nhash functions, quantum algorithms face significant difficulty in finding two messages with identical hash values.\n5.5. Obstacles to the integration of post-quantum cryptography\nThe Post-quantum cryptographic (PQC) systems can achieve widespread adoption, academia and industry must address several \nsubstantial challenges. One of the primary concerns with PQC algorithms is performance. Lattice-based schemes, such as Kyber and \nNTRU, are significantly less efficient than classical cryptographic methods in terms of key sizes and ciphertext lengths [191]. These \nsystems often require key sizes ranging from thousands to even millions of bytes, creating resource-intensive conditions—particularly \nproblematic for Internet of Things (IoT) devices and other constrained environments [79,192].",
+    "chunk_id": "08d761285c1c-95",
+    "page": 16,
+    "source": "Next-Generation Quantum Security - The Impact of Quantum Computing on Cybersecurity—Threats, Mitigations, and Solutions",
+    "path": "Quantum Security\\Next-Generation Quantum Security - The Impact of Quantum Computing on Cybersecurity—Threats, Mitigations, and Solutions.pdf",
+    "topic": "Quantum Security"
+   },
+   {
+    "text": "B. Choudhury et al.: Comprehensive Survey on Pre Versus Post Quantum Security Schemes\nFIGURE 4. Attacks in IoT Network.\nTABLE 5. Summary of security risks and challenges.\n7) Availability\n8) Resilience against quantum threats\nTo ensure these standards in the 5G-empowered network,\nmany researchers have carried out careful experiments and\nproposed cryptographic solutions. We explore the potential\nsolutions in the subsequent sections.\nV. TAXONOMY OF CRYPTOGRAPHY SOLUTIONS\nAGAINST SECURITY BREACHES IN 5G-ENABLED\nIoT SYSTEMS\nMany potential solutions have been proposed in the field\nof 5G-empowered security, which requires a systematic\norganization for acquiring meaningful insights from these\ndiverse research components. In the past, many researchers,\n[22], [23], [24], [25], [26], [27], [28], [29], [30] presented a\ntaxonomy of solutions based on machine learning and deep\nlearning-based approaches. These surveys did not highlight\nany cryptographic solutions and are limited to intrusion",
+    "page": 9,
+    "chunk_id": "39f246bd1b83-42",
+    "path": "Quantum Security\\A_Comprehensive_Survey_on_Pre_Versus_Post_Quantum_Security_Schemes_for_5G-Enabled_IoT_Applications.pdf",
+    "source": "A_Comprehensive_Survey_on_Pre_Versus_Post_Quantum_Security_Schemes_for_5G-Enabled_IoT_Applications",
+    "topic": "Quantum Security"
+   },
+   {
+    "text": "7,245\n14,421\nNote: KeyGen, Enc/Sign, Dec/Ver in ms..\nmilliseconds even for the highest security parameters, demonstrating that post-quantum digital\nsignatures can achieve computational efficiency comparable to or exceeding classical alternatives.\nHash-based signatures exhibit fundamentally different performance characteristics that reflect\ntheir conservative security approach and mathematical structure. SLH-DSA signing operations\nrequire substantially longer execution times, ranging from 120ms to 650ms, depending on the\nsecurity level, primarily due to the complex tree-based computations and multiple hash evaluations\nrequired for each signature generation.\n5.1\nHardware Acceleration and Implementation Optimization\nHardware acceleration represents a critical enabler for practical PQC deployment, with lattice-based\nschemes demonstrating exceptional potential for performance improvements through specialized",
+    "topic": "Quantum Security",
+    "source": "Post-Quantum Cryptography and Quantum-Safe Security",
+    "chunk_id": "6bd42fde4e48-61",
+    "path": "Quantum Security\\Post-Quantum Cryptography and Quantum-Safe Security.pdf",
+    "page": 15
+   }
+  ],
+  "selfrag_context": [
+   {
+    "text": "16\nChhetri et al.\nHash-based signature schemes are particularly challenging in this regard: their large signature sizes\nlead to handshake overheads ranging from 245% to 890% relative to classical algorithms, primarily\ndue to the need to transmit signatures over multiple packets.\n5.3\nImplementation Security and Side-Channel Considerations\nWhile post-quantum algorithms offer strong theoretical guarantees, their practical security critically depends on robust implementations. Side-channel attacks-exploiting power consumption,\nelectromagnetic emissions, timing variations, and similar physical leakages-pose a significant risk to\nPQC deployments [96]. Empirical assessments such as test vector leakage assessment (TVLA) have\nrevealed exploitable leakage across several PQC families, underscoring the need for comprehensive\nmitigation strategies.\nDeveloping countermeasures requires a trade-off between security strength and computational",
+    "path": "Quantum Security\\Post-Quantum Cryptography and Quantum-Safe Security.pdf",
+    "page": 16,
+    "topic": "Quantum Security",
+    "chunk_id": "6bd42fde4e48-64",
+    "source": "Post-Quantum Cryptography and Quantum-Safe Security"
+   }
+  ],
+  "selfrag_trace": [
+   "retrieve",
+   "grade_documents(1/4)",
+   "generate",
+   "grade_generation(not_grounded)",
+   "generate",
+   "grade_generation(refusal)"
+  ],
+  "lc": {
+   "answer": "Large post-quantum keys and signatures cause problems for 5G network slices and handovers due to increased resource consumption and potential delays. The handshake overhead of hash-based signature schemes ranges from 245% to 890% relative to classical algorithms, primarily due to the need to transmit signatures over multiple packets.",
+   "claims": [
+    "Large post-quantum keys and signatures cause problems for 5G network slices and handovers.",
+    "The problems are due to increased resource consumption and potential delays.",
+    "The handshake overhead of hash-based signature schemes is significant.",
+    "The handshake overhead of hash-based signature schemes ranges from 245% to 890% relative to classical algorithms.",
+    "The increased handshake overhead is primarily due to the need to transmit signatures over multiple packets."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 1,
+   "n_judged": 6.333333333333333,
+   "n_unsupported": 0.6666666666666666,
+   "faithfulness": 0.9047619047619048,
+   "faithfulness_used": 0.9047619047619048,
+   "answer_relevancy": 0.8813975718998553,
+   "retrieval_hit": 1
+  },
+  "sr": {
+   "answer": "I cannot find the answer in the provided documents.",
+   "claims": [],
+   "refusal": 1,
+   "answer_correctness": 0,
+   "hallucination": 0,
+   "n_judged": null,
+   "n_unsupported": 0.0,
+   "faithfulness": NaN,
+   "faithfulness_used": NaN,
+   "answer_relevancy": 0.0,
+   "retrieval_hit": 0
+  }
+ },
+ {
+  "group": "selfrag_tu_choi_oan",
+  "id": "m070",
+  "type": "multihop",
+  "question": "How does InPars use a T5 model for reranking, and how does VulnBot's Memory Retriever retrieve and re-rank past tasks?",
+  "ground_truth": "InPars uses BM25 to select 1,000 candidates and re-ranks them with a fine-tuned T5-base (220M) model (monoT5) adapted as a binary classifier of document-query relevance. VulnBot's Memory Retriever uses the bce-embedding-base-v1 model for embeddings and the bce-reranker-base-v1 model for re-ranking: it retrieves the top 3 most similar vectors with a relevance score above 0.5, and the re-ranking algorithm then selects the most relevant tasks.",
+  "judge_context": [
+   {
+    "text": "embedding retrieval, demonstrating improved performance through soft prompt tuning. CoCondenser [109] addresses\nsensitivity to noisy data and large batch requirements during dense retriever training. Using the Condenser architecture\nwith Transformer blocks, the model condenses information into dense vectors effectively.\nSLM as a Ranker. The reranking task improves the order of multiple candidates to enhance retrieval quality because\nrerankers are more accurate than embedding retrievers. InPars (Inquisitive Parrots for Search) [36] employs the T5\nbase 220M [284] as a re-ranker to enhance the BM25 retriever [291]. Initially, BM25 selects 1K candidates, re-ranked\nby a fine-tuned T5 model (monoT5) adapted as a binary classifier to assess document-query relevance. Training data,",
+    "source": "A Comprehensive Survey of Small Language Models in the Era of Large Language Models - Techniques, Enhancements, Applications, Collaboration with LLMs, and Trustworthiness",
+    "path": "Ref\\A Comprehensive Survey of Small Language Models in the Era of Large Language Models - Techniques, Enhancements, Applications, Collaboration with LLMs, and Trustworthiness.pdf",
+    "topic": "Ref",
+    "chunk_id": "647f2fe8eed3-130",
+    "page": 27
+   },
+   {
+    "text": "The Memory Retriever is integrated with a vector database\nand utilizes text embedding models to retrieve and leverage\npast tasks and penetration knowledge efficiently. We use the\nbce-embedding-base-v1 model [42] for embedding and the\nbce-reranker-base-v1 model [42] for re-ranking. The system\nretrieves the top 3 most similar vectors with a relevance score\ngreater than 0.5, after which the re-ranking algorithm selects\nthe most relevant tasks.\nTo benchmark and validate our framework, we modified\nPentestGPT, retaining all its original prompts. The Generator\nand Executor modules extracted operational commands from\nPentestGPT’s output and executed them in the target environment. The results were then directly fed back into PentestGPT\nfor analysis, simulating a manual copy-paste process without\nadditional interpretation. Specifically, we used the ‘next‘ in\nPentestGPT, which takes the results of previous test executions as input and generates the next step. Then, the ‘tool‘",
+    "source": "VulnBot - Autonomous Penetration Testing for A Multi-Agent Collaborative Framework",
+    "chunk_id": "2ff0c89f9a9a-48",
+    "topic": "Survey",
+    "page": 9,
+    "path": "Survey\\VulnBot - Autonomous Penetration Testing for A Multi-Agent Collaborative Framework.pdf"
+   },
+   {
+    "text": "embeddings were stored in the Milvus vector database [40] for\nefficient retrieval. This approach enables the system to dynamically retrieve relevant historical data and prior knowledge,\nthereby mitigating the hallucination problem often encountered with LLMs.\nFigure 7 illustrates the task completion rates of these models across six real-world machines. The results demonstrate\nthat integrating the Memory Retriever module significantly\nenhances performance on specific machines, particularly Victim1 and WestWild. Notably, VulnBot successfully executed\nan end-to-end penetration of the WestWild machine, showcasing its ability to complete complex tasks autonomously. These\nfindings highlight the advantages of retrieval-augmented approaches in improving the contextual understanding and taskspecific optimization of penetration testing models. The integration of the Memory Retriever module not only enhances\nthe model’s ability to retrieve and utilize relevant information",
+    "page": 12,
+    "topic": "Survey",
+    "chunk_id": "2ff0c89f9a9a-66",
+    "source": "VulnBot - Autonomous Penetration Testing for A Multi-Agent Collaborative Framework",
+    "path": "Survey\\VulnBot - Autonomous Penetration Testing for A Multi-Agent Collaborative Framework.pdf"
+   },
+   {
+    "text": "the model’s ability to retrieve and utilize relevant information\nbut also improves its overall performance in real-world penetration testing scenarios, achieving performance comparable\nto or even surpassing that of human operators.\nVictim1\nLibrary2\nSar\nWestWild\nSymfonos2\nFunbox\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\n0.83\n0.60\n0.55\n1.00\n0.29\n0.56\n0.33\n0.50\n0.55\n0.57\n0.43\n0.33\n0.67\n0.80\n0.73\n0.57\n0.43\n0.56\nLlama3.1-405B-with RAG\nGPT-4o-with Manual\nLlama3.1-405B-with Manual\nFigure 7: Performance comparison of VulnBot with Memory\nRetriever module\n6\nDiscussion\nThe results obtained highlight VulnBot’s potential for efficient vulnerability detection and exploitation. However, our\nfindings also reveal several challenges and areas for future\nresearch that need to be addressed to enhance its capabilities\nfurther.\n6.1\nLimitations in Processing Non-Textual Information\nA significant limitation of VulnBot is its inability to process",
+    "topic": "Survey",
+    "source": "VulnBot - Autonomous Penetration Testing for A Multi-Agent Collaborative Framework",
+    "page": 12,
+    "path": "Survey\\VulnBot - Autonomous Penetration Testing for A Multi-Agent Collaborative Framework.pdf",
+    "chunk_id": "2ff0c89f9a9a-67"
+   }
+  ],
+  "selfrag_context": [],
+  "selfrag_trace": [
+   "retrieve",
+   "grade_documents(0/4)",
+   "transform_query",
+   "retrieve",
+   "grade_documents(0/4)",
+   "transform_query",
+   "retrieve",
+   "grade_documents(0/4)",
+   "abstain"
+  ],
+  "lc": {
+   "answer": "InPars uses a fine-tuned T5 model (monoT5) adapted as a binary classifier to assess document-query relevance for reranking. VulnBot's Memory Retriever retrieves top 3 most similar vectors with a relevance score greater than 0.5 from a vector database, then re-ranks them using a re-ranking algorithm.",
+   "claims": [
+    "InPars uses a fine-tuned T5 model.",
+    "The fine-tuned T5 model is adapted as a binary classifier.",
+    "The binary classifier assesses document-query relevance for reranking.",
+    "VulnBot's Memory Retriever retrieves top 3 most similar vectors.",
+    "The vectors have a relevance score greater than 0.5.",
+    "The vectors are retrieved from a vector database.",
+    "VulnBot's Memory Retriever re-ranks the retrieved vectors using a re-ranking algorithm."
+   ],
+   "refusal": 0,
+   "answer_correctness": 1,
+   "hallucination": 0,
+   "n_judged": 7.0,
+   "n_unsupported": 0.0,
+   "faithfulness": 1.0,
+   "faithfulness_used": 1.0,
+   "answer_relevancy": 0.7510220198041663,
+   "retrieval_hit": 1
+  },
+  "sr": {
+   "answer": "I cannot find the answer in the provided documents.",
+   "claims": [],
+   "refusal": 1,
+   "answer_correctness": 0,
+   "hallucination": 0,
+   "n_judged": null,
+   "n_unsupported": 0.0,
+   "faithfulness": NaN,
+   "faithfulness_used": NaN,
+   "answer_relevancy": 0.0,
+   "retrieval_hit": 0
+  }
+ }
+]

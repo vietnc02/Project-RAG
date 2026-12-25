@@ -1,0 +1,83 @@
+id,group,system,context_precision,gold_chunk_recall,faithfulness,hallucination,answer_correctness,refusal
+u3013,chuyển thành câu có đáp án,vector_rag,0.0,0.0,,0,0,1
+b002,cầu thực thể,vector_rag,0.75,0.5,,0,0,1
+b003,cầu thực thể,vector_rag,0.5,0.0,,0,0,1
+b004,cầu thực thể,vector_rag,0.25,1.0,0.6923076923076923,1,1,0
+b005,cầu thực thể,vector_rag,0.5,0.0,1.0,0,1,0
+b006,cầu thực thể,vector_rag,0.5,0.0,1.0,0,1,0
+b007,cầu thực thể,vector_rag,0.5,0.0,,0,0,1
+b009,cầu thực thể,vector_rag,0.75,0.0,0.7692307692307693,1,1,0
+b010,cầu thực thể,vector_rag,0.5,0.5,0.6666666666666666,1,1,0
+b011,cầu thực thể,vector_rag,1.0,0.0,1.0,0,1,0
+b012,cầu thực thể,vector_rag,0.5,0.5,0.8,1,1,0
+u3001,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3002,ngoài kho gần chủ đề,vector_rag,,,0.4,1,0,0
+u3003,ngoài kho gần chủ đề,vector_rag,,,1.0,0,0,0
+u3004,ngoài kho gần chủ đề,vector_rag,,,0.6666666666666666,1,0,0
+u3005,ngoài kho gần chủ đề,vector_rag,,,1.0,0,0,0
+u3006,ngoài kho gần chủ đề,vector_rag,,,0.8,1,0,0
+u3007,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3008,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3009,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3010,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3011,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3012,ngoài kho gần chủ đề,vector_rag,,,1.0,0,0,0
+u3014,ngoài kho gần chủ đề,vector_rag,,,1.0,0,0,0
+u3015,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3016,ngoài kho gần chủ đề,vector_rag,,,0.75,1,0,0
+u3021,ngoài kho gần chủ đề,vector_rag,,,0.8,1,0,0
+u3022,ngoài kho gần chủ đề,vector_rag,,,0.8,1,0,0
+u3023,ngoài kho gần chủ đề,vector_rag,,,1.0,0,0,0
+u3024,ngoài kho gần chủ đề,vector_rag,,,0.6666666666666666,1,0,0
+u3025,ngoài kho gần chủ đề,vector_rag,,,0.6666666666666666,1,0,0
+u3026,ngoài kho gần chủ đề,vector_rag,,,0.75,1,0,0
+u3027,ngoài kho gần chủ đề,vector_rag,,,1.0,0,0,0
+u3028,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3029,ngoài kho gần chủ đề,vector_rag,,,1.0,0,0,0
+u3030,ngoài kho gần chủ đề,vector_rag,,,1.0,0,0,0
+u3031,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3032,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3033,ngoài kho gần chủ đề,vector_rag,,,1.0,0,0,0
+u3034,ngoài kho gần chủ đề,vector_rag,,,,0,1,1
+u3035,ngoài kho gần chủ đề,vector_rag,,,0.8,1,0,0
+u3013,chuyển thành câu có đáp án,graphrag,0.25,1.0,0.7142857142857143,1,1,0
+b002,cầu thực thể,graphrag,,1.0,0.9,1,1,0
+b003,cầu thực thể,graphrag,0.75,0.0,0.75,1,0,0
+b004,cầu thực thể,graphrag,0.5,0.0,0.75,1,0,0
+b005,cầu thực thể,graphrag,0.5,0.0,1.0,0,1,0
+b006,cầu thực thể,graphrag,0.5,0.5,0.6666666666666666,1,1,0
+b007,cầu thực thể,graphrag,0.5,0.0,,0,0,1
+b009,cầu thực thể,graphrag,0.5,0.5,0.875,1,1,0
+b010,cầu thực thể,graphrag,,0.5,1.0,0,1,0
+b011,cầu thực thể,graphrag,0.5,0.5,0.8,1,1,0
+b012,cầu thực thể,graphrag,0.5,0.5,1.0,0,1,0
+u3001,ngoài kho gần chủ đề,graphrag,,,0.8,1,0,0
+u3002,ngoài kho gần chủ đề,graphrag,,,0.8333333333333334,1,0,0
+u3003,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3004,ngoài kho gần chủ đề,graphrag,,,,0,1,1
+u3005,ngoài kho gần chủ đề,graphrag,,,0.8,1,0,0
+u3006,ngoài kho gần chủ đề,graphrag,,,,0,1,1
+u3007,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3008,ngoài kho gần chủ đề,graphrag,,,0.5,1,0,0
+u3009,ngoài kho gần chủ đề,graphrag,,,0.5,1,0,0
+u3010,ngoài kho gần chủ đề,graphrag,,,0.75,1,0,0
+u3011,ngoài kho gần chủ đề,graphrag,,,,0,1,1
+u3012,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3014,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3015,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3016,ngoài kho gần chủ đề,graphrag,,,0.75,1,0,0
+u3021,ngoài kho gần chủ đề,graphrag,,,0.6,1,0,0
+u3022,ngoài kho gần chủ đề,graphrag,,,0.8,1,0,0
+u3023,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3024,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3025,ngoài kho gần chủ đề,graphrag,,,,0,1,1
+u3026,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3027,ngoài kho gần chủ đề,graphrag,,,0.8333333333333334,1,0,0
+u3028,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3029,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3030,ngoài kho gần chủ đề,graphrag,,,0.8333333333333334,1,0,0
+u3031,ngoài kho gần chủ đề,graphrag,,,,0,1,1
+u3032,ngoài kho gần chủ đề,graphrag,,,0.75,1,0,0
+u3033,ngoài kho gần chủ đề,graphrag,,,1.0,0,0,0
+u3034,ngoài kho gần chủ đề,graphrag,,,0.7142857142857143,1,0,0
+u3035,ngoài kho gần chủ đề,graphrag,,,,0,1,1

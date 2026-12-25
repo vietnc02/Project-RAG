@@ -1,0 +1,7 @@
+﻿run,hệ,id,số mục,mục được chấm,độ dài passage (ký tự),bách phân vị trong cùng hệ
+kg30,graphrag,g026,4,passage,3804,55.3
+kg30,graphrag,q015,4,passage,3843,68.2
+kg30,graphrag,q061,12,dòng relation của KG (context_recall / kg_relation_precision),3661,27.1
+kg30,graphrag,s002,12,dòng relation của KG (context_recall / kg_relation_precision),3707,34.1
+kg30,vector_rag,q044,4,passage,3783,69.4
+kg30,vector_rag,q092,4,passage,3416,23.5

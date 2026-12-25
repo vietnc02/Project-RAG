@@ -1,0 +1,3 @@
+# Phiếu chấm / duyệt do script sinh ra (human_judge.py, human_audit*.py, kg_audit.py, testset/review_*.py --make):
+# không tính vào thống kê ngôn ngữ của GitHub và thu gọn trong diff.
+testset/**/phieu_*.html linguist-generated=true

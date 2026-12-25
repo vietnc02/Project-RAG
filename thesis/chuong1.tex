@@ -1,0 +1,115 @@
+\chapter{GIỚI THIỆU ĐỀ TÀI}
+\label{ch:gioithieu}
+
+\section{Đặt vấn đề}
+
+Các mô hình ngôn ngữ lớn (Large Language Model, LLM) như GPT, Llama hay Qwen có khả năng trả lời câu
+hỏi bằng ngôn ngữ tự nhiên với chất lượng cao. Tuy vậy, kiến thức của mô hình bị giới hạn bởi dữ liệu
+huấn luyện, và mô hình có xu hướng sinh ra nội dung nghe hợp lý nhưng không có căn cứ, gọi là
+\emph{hallucination}~\cite{ji2023survey}. Vấn đề này đặc biệt nghiêm trọng khi người dùng hỏi về tài
+liệu chuyên ngành hoặc tài liệu nội bộ không có trong dữ liệu huấn luyện của mô hình, chẳng hạn một kho bài báo khoa học
+mới công bố.
+
+Sinh văn bản tăng cường truy xuất (Retrieval-Augmented Generation, RAG)~\cite{lewis2020rag} là cách
+tiếp cận phổ biến để giải quyết vấn đề trên: trước khi sinh câu trả lời, hệ thống tìm các đoạn tài liệu
+liên quan đến câu hỏi và đưa chúng vào ngữ cảnh của LLM, nhờ đó câu trả lời có thể dựa trên tài liệu
+thay vì chỉ dựa trên trí nhớ của mô hình~\cite{shuster2021retrieval}. Từ kiến trúc cơ bản này, nhiều
+biến thể đã được đề xuất, mỗi biến thể nhắm vào một điểm yếu của RAG thuần~\cite{gao2023ragsurvey}:
+\begin{itemize}
+  \item \textbf{Self-RAG}~\cite{asai2024selfrag} cho mô hình tự đánh giá tài liệu truy xuất được và tự
+        kiểm tra câu trả lời, nếu chưa đạt thì truy xuất lại hoặc từ chối trả lời.
+  \item \textbf{GraphRAG}~\cite{edge2024graphrag,peng2024graphragsurvey} dựng đồ thị tri thức
+        (Knowledge Graph, KG) từ tài liệu và truy xuất qua các thực thể, quan hệ, với kỳ vọng hỗ trợ tốt
+        hơn các câu hỏi cần nối thông tin từ nhiều nguồn.
+  \item \textbf{Nén ngữ cảnh}~\cite{xu2024recomp,jiang2024longllmlingua} loại bớt phần không cần thiết
+        trong ngữ cảnh trước khi đưa vào LLM để giảm chi phí tính toán.
+\end{itemize}
+
+Phần lớn các kết quả công bố về những biến thể này được đo với mô hình lớn chạy trên hạ tầng đám mây.
+Trong khi đó, nhiều tổ chức cần hệ hỏi đáp trên tài liệu riêng nhưng không muốn hoặc không được phép
+gửi dữ liệu ra ngoài, nên phải chạy mô hình cục bộ trên phần cứng phổ thông, thường là một GPU 6--8\,GB
+với mô hình 7--8 tỉ tham số. Ở quy mô mô hình này, các bước ``tự đánh giá'' của Self-RAG hay bước trích
+xuất đồ thị của GraphRAG đều do chính mô hình nhỏ thực hiện, nên chưa chắc mang lại lợi ích như kỳ
+vọng. Ngoài ra, việc đánh giá hệ RAG thường dựa vào một LLM khác làm giám khảo
+(LLM-as-a-judge)~\cite{zheng2023judging,es2024ragas}; khi giám khảo cũng là mô hình nhỏ, độ tin cậy của
+chính phép đo trở thành một câu hỏi cần kiểm chứng.
+
+Đồ án này đặt mục tiêu trả lời các câu hỏi trên bằng thực nghiệm có kiểm soát: xây dựng các kiến trúc
+RAG khác nhau trên cùng một kho bài báo khoa học, chạy hoàn toàn cục bộ, đánh giá trên bộ câu hỏi đã
+được duyệt tay, và báo cáo kết quả kèm độ bất định thống kê cũng như mức độ tin cậy của công cụ chấm.
+
+\section{Mục tiêu và phạm vi đề tài}
+\label{sec:muctieu}
+
+Đồ án gồm bốn nội dung nghiên cứu, ký hiệu Y1--Y4 trong toàn bộ quyển:
+
+\begin{enumerate}[label=\textbf{Y\arabic*.},leftmargin=1.4cm]
+  \item \textbf{LangChain RAG thuần so với LangGraph Self-RAG.} So sánh hai hệ theo faithfulness, answer
+        relevancy và tỉ lệ hallucination trên câu hỏi một đoạn (single-hop), câu hỏi tổng hợp nhiều bài
+        (multi-hop) và câu hỏi ngoài kho tài liệu (out-of-corpus).
+  \item \textbf{GraphRAG so với Vector RAG.} Dựng KG từ 30 bài báo cùng chủ đề (an toàn thông tin lượng tử
+        và học máy lượng tử), so sánh độ chính xác truy xuất (retrieval precision) và chất lượng câu trả
+        lời của GraphRAG với Vector RAG trên cùng tập bài.
+  \item \textbf{KG theo số bài $k$.} Dựng KG từ $k = 10, 20, 30$ bài, đo chất lượng KG (độ phủ thực thể,
+        độ đầy đủ quan hệ) và chất lượng câu trả lời, để trả lời câu hỏi: $k$ bài có đủ để KG hoạt động
+        tốt hay không.
+  \item \textbf{Nén ngữ cảnh cho GraphRAG.} Nén phần mô tả KG và phần đoạn văn trong ngữ cảnh, với mục tiêu
+        giảm 19--53\% số token mà vẫn giữ nguyên faithfulness.
+\end{enumerate}
+
+Từ kết quả bốn nội dung trên, đồ án xây dựng một ứng dụng hỏi đáp chạy cục bộ theo cấu hình được khuyến nghị
+và thu đánh giá của người dùng thử (Chương~\ref{ch:trienkhai}).
+
+\textbf{Phạm vi.} Kho tài liệu gồm 95 bài báo khoa học tiếng Anh (Y1) và tập con 30 bài chủ đề lượng tử
+(Y2--Y4). Toàn bộ hệ thống chạy cục bộ trên một máy tính cá nhân (CPU i3-12100F, RAM 16\,GB, GPU GTX
+1660 Ti 6\,GB) qua Ollama 0.40.4; không dùng dịch vụ LLM trên đám mây và không huấn luyện hay tinh chỉnh
+mô hình. Câu hỏi và câu trả lời bằng tiếng Anh, theo ngôn ngữ của tài liệu. Ứng dụng hỏi đáp
+phục vụ người dùng trên chính máy chạy mô hình, chưa hướng tới phục vụ nhiều người dùng đồng thời.
+
+\section{Định hướng giải pháp}
+
+Để các so sánh có ý nghĩa, đồ án đi theo năm nguyên tắc:
+\begin{enumerate}
+  \item \textbf{Chỉ thay đổi một yếu tố mỗi lần.} Các hệ được so sánh dùng chung kho chunk, chung mô hình
+        sinh, chung prompt sinh câu trả lời và chung số đoạn đưa vào ngữ cảnh; khác biệt chỉ nằm ở thành
+        phần đang được đánh giá (cách truy xuất, vòng tự kiểm tra, số bài của KG, mức nén).
+  \item \textbf{Bộ câu hỏi được duyệt tay.} Câu hỏi được LLM sinh từ tài liệu, sau đó người duyệt đối chiếu
+        với đoạn nguồn để giữ, sửa hoặc loại; câu ngoài kho được viết tay và kiểm tra không xuất hiện trong
+        tài liệu.
+  \item \textbf{Đo kèm độ bất định.} Mỗi câu trả lời được LLM-judge chấm ba lượt; mọi chênh lệch giữa hai
+        hệ được tính ghép cặp trên cùng câu hỏi, kèm khoảng tin cậy 95\% bằng bootstrap và hiệu chỉnh Holm
+        cho nhiều phép so sánh. Kết luận ``tương đương'' chỉ được đưa ra qua kiểm định non-inferiority với
+        biên đặt trước.
+  \item \textbf{Có baseline.} Mỗi nội dung có ít nhất một phương án đối chứng đơn giản: trả lời không truy
+        xuất (closed-book), RAG thuần kèm ngưỡng từ chối theo độ tương đồng cosine, Vector RAG giới hạn
+        trong cùng $k$ bài, nén ngẫu nhiên hoặc cắt đầu ở cùng ngân sách token.
+  \item \textbf{Kiểm chứng công cụ đo.} Một phần câu trả lời được người chấm độc lập để đo mức đồng thuận
+        giữa LLM-judge và người, từ đó xác định kết luận nào đủ tin cậy.
+\end{enumerate}
+
+\section{Đóng góp của đồ án}
+
+\begin{itemize}
+  \item Một hệ thống thực nghiệm RAG chạy hoàn toàn cục bộ, gồm bốn kiến trúc (RAG thuần, Self-RAG,
+        GraphRAG, GraphRAG có nén ngữ cảnh), có cơ chế ghi lại phiên bản môi trường, mô hình, dữ liệu và
+        cho phép chạy tiếp khi bị gián đoạn.
+  \item Bộ câu hỏi đã duyệt tay trên kho bài báo khoa học: 144 câu cho Y1 và 277 câu cho Y2--Y4, cùng
+        bộ chuẩn thực thể và quan hệ cho đánh giá KG.
+  \item Kết quả so sánh có kèm khoảng tin cậy và hiệu chỉnh đa so sánh cho bốn nội dung, tách bạch giữa
+        giảm hallucination thực sự và giảm do từ chối trả lời nhiều hơn.
+  \item Đánh giá độ tin cậy của LLM-judge 8B so với người chấm, chỉ ra chiều lệch của judge (khắt khe khi
+        kiểm tra claim, dễ dãi khi chấm độ đúng).
+  \item Bảy khuyến nghị thực tiễn cho việc triển khai hệ hỏi đáp trên tài liệu riêng với tài nguyên hạn chế.
+  \item Một ứng dụng hỏi đáp chạy hoàn toàn cục bộ theo cấu hình được khuyến nghị, trả lời kèm đoạn nguồn mở được
+        đúng trang PDF, từ chối khi kho không có câu trả lời và thu phản hồi của người dùng thử.
+\end{itemize}
+
+\section{Bố cục đồ án}
+
+Phần còn lại của đồ án được tổ chức như sau. Chương~\ref{ch:lythuyet} trình bày cơ sở lý thuyết về
+LLM, RAG và các biến thể, phương pháp đánh giá hệ RAG và các công cụ thống kê được sử dụng.
+Chương~\ref{ch:thietke} mô tả dữ liệu, thiết kế các hệ thống, quy trình xây dựng bộ câu hỏi và khung
+đánh giá. Chương~\ref{ch:ketqua} trình bày và phân tích kết quả của bốn nội dung Y1--Y4, độ tin cậy của
+LLM-judge và các khuyến nghị triển khai. Chương~\ref{ch:trienkhai} trình bày ứng dụng hỏi đáp được xây dựng
+theo các khuyến nghị đó và đánh giá của người dùng thử. Chương~\ref{ch:ketluan} tổng kết các kết quả đạt
+được, hạn chế và hướng phát triển.

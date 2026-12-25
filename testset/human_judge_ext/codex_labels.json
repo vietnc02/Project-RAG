@@ -1,0 +1,2899 @@
+{
+ "sheet_id": "560aa1cef0a1",
+ "exported_at": "2026-11-12T13:32:51.797Z",
+ "n_total": 413,
+ "n_done": 413,
+ "labels": [
+  {
+   "code": "E01",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp Libsodium 1.0.x chưa hỗ trợ các thuật toán PQC finalist."
+  },
+  {
+   "code": "E01",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp cùng kết luận, dù bị chen chú thích OpenSSL."
+  },
+  {
+   "code": "E01",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Libsodium chưa sẵn sàng cho PQC và cần công cụ ngoài; hỗ trợ một phần kết luận chưa tích hợp PQC."
+  },
+  {
+   "code": "E01",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Chỉ nói về OpenSSL/OQS, không xác định hỗ trợ của Libsodium."
+  },
+  {
+   "code": "E01",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1–Đ2 nêu trực tiếp."
+  },
+  {
+   "code": "E01",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1–Đ2 nêu cả phiên bản 1.0.x."
+  },
+  {
+   "code": "E01",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đủ kết luận và phạm vi phiên bản của ground truth."
+  },
+  {
+   "code": "E02",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Có số liệu 245%–890% và nguyên nhân truyền chữ ký qua nhiều gói."
+  },
+  {
+   "code": "E02",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Chỉ nói chi phí tài nguyên chung của khóa lattice trong IoT; không nêu băng thông/phân mảnh của eMBB, ràng buộc 5G hay handover."
+  },
+  {
+   "code": "E02",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Chỉ mô tả phân loại giải pháp bảo mật 5G-IoT."
+  },
+  {
+   "code": "E02",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Nêu thời gian ký SLH-DSA, không nêu ràng buộc dưới 10 ms hay cơ chế overhead trong ground truth."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Context không nối kích thước PQC với network slices cụ thể."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Context không nói handover."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ2 nêu khóa lớn tạo điều kiện tiêu tốn tài nguyên; Đ1 nêu overhead chữ ký."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 nêu nhiều gói/overhead và Đ4 nêu thời gian xử lý chữ ký dài; hỗ trợ nhận định khái quát về độ trễ."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1 nêu đúng khoảng phần trăm."
+  },
+  {
+   "code": "E02",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ1 nêu trực tiếp nguyên nhân."
+  },
+  {
+   "code": "E02",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Đúng số liệu overhead nhưng lý do chỉ chung chung; thiếu băng thông/phân mảnh eMBB, giới hạn độ trễ và xác thực lại gây nghẽn báo hiệu khi handover."
+  },
+  {
+   "code": "E03",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đầy đủ DDKA-QKDN, năm 2022, cấp khóa theo yêu cầu và SDN."
+  },
+  {
+   "code": "E03",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Nói về SDQaaS/MTKA năm 2019, không phải DDKA-QKDN."
+  },
+  {
+   "code": "E03",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Giới thiệu chung QKD và giới hạn tài nguyên."
+  },
+  {
+   "code": "E03",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Tổng kết khảo sát và lời cảm ơn, không có dữ kiện về DDKA."
+  },
+  {
+   "code": "E03",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 nêu năm 2022."
+  },
+  {
+   "code": "E03",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu DDKA cho QKDN."
+  },
+  {
+   "code": "E03",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu sử dụng SDN."
+  },
+  {
+   "code": "E03",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 nêu cấp phát theo yêu cầu ứng dụng và triển khai bằng SDN."
+  },
+  {
+   "code": "E03",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đúng tên cơ chế, mục đích cấp phát theo yêu cầu và công nghệ SDN; không bắt buộc nhắc lại bối cảnh Q-IoT."
+  },
+  {
+   "code": "E04",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Chỉ nêu ba cơ chế và thiết lập khóa chung, không cho phép suy ra thành phần đầu vào hay KDF của K."
+  },
+  {
+   "code": "E04",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Chỉ nêu chuẩn hóa PQC/Kyber."
+  },
+  {
+   "code": "E04",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Chỉ nêu chuẩn hóa và các tấn công vật lý."
+  },
+  {
+   "code": "E04",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Chỉ nêu tăng tốc NTT và phần cứng."
+  },
+  {
+   "code": "E04",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 gắn encapsulation với cơ chế thiết lập K; KG mô tả encapsulation khóa. Hỗ trợ ở mức khái quát, không có công thức."
+  },
+  {
+   "code": "E04",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: KG ghi trực tiếp shared key được re-encapsulated."
+  },
+  {
+   "code": "E04",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: KG ghi trực tiếp shared key được lấy ra trong decapsulation."
+  },
+  {
+   "code": "E04",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Ghép mô tả re-encapsulated trong KG với Đ1 về Alice/Bob, khóa đối xứng và giao tiếp hai chiều; cần rà soát vì KG không mô tả rõ luồng dẫn xuất."
+  },
+  {
+   "code": "E04",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Không trả lời K được dẫn xuất từ dữ liệu thông điệp/hash khóa công khai, hash đầu ra CPAPKE.Enc và KDF; chỉ mô tả vòng đời khóa."
+  },
+  {
+   "code": "E05",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Xác nhận chuẩn PQC NIST đã có và triển khai tham chiếu tồn tại."
+  },
+  {
+   "code": "E05",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Chỉ nói chính sách chuyển đổi/crypto-agility, không nêu mốc CRQC hay thuật toán đã chuẩn hóa."
+  },
+  {
+   "code": "E05",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu PQC đã được NIST chuẩn hóa để đáp ứng nguy cơ CRQC."
+  },
+  {
+   "code": "E05",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu CRQC phá RSA/ECC và NIST chuẩn hóa Kyber cùng chữ ký số."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 0,
+   "label": 0,
+   "note": "AI: KG nói khó có trước thập niên 2030/khoảng 2035; đây là cận sớm, không khẳng định sẽ có vào/by thập niên 2030."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1, Đ3–Đ4 xác nhận chuẩn hóa."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ4 nêu trực tiếp Kyber trong bộ thuật toán chuẩn hóa."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ4 xác định Kyber là lattice-based key encapsulation."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 4,
+   "label": 0,
+   "note": "AI: Đ4 nói phá RSA nói chung; 2048-bit trong KG/Đ1 chỉ là ví dụ chuyển đổi khóa, không phải năng lực CRQC cụ thể."
+  },
+  {
+   "code": "E05",
+   "kind": "claim",
+   "index": 5,
+   "label": 0,
+   "note": "AI: Đ4 hỗ trợ động cơ chống CRQC nhưng không hỗ trợ đầy đủ mệnh đề định lượng RSA-2048."
+  },
+  {
+   "code": "E05",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Chỉ kể Kyber, bỏ nhóm chữ ký số; mốc by the 2030s cũng không giữ sắc thái ước tính trong thập kỷ tới/có thể sớm hơn."
+  },
+  {
+   "code": "E06",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp photonic QGAN, Ascella, linear optics, Fock space và ảnh chữ số."
+  },
+  {
+   "code": "E06",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Nói về Quantum Circuit Born Machines nói chung, không xác định mô hình photonic cần hỏi."
+  },
+  {
+   "code": "E06",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Nói về hybrid/style-based QGAN, không phải mô hình photonic cần hỏi."
+  },
+  {
+   "code": "E06",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Phần đầu mô tả Fock space là phương án thay cho qubit encoding trên photonic hardware; hỗ trợ một phần ground truth."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 nêu photonic QGAN."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu sinh dữ liệu ảnh cổ điển."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu linear optical circuits."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 và Đ4 nêu Fock-space encoding."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1 nêu photonic processor."
+  },
+  {
+   "code": "E06",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ1 nêu Quandela’s Ascella."
+  },
+  {
+   "code": "E06",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Xác định đúng loại QGAN, cơ chế mã hóa và bộ xử lý; việc không kể chi tiết huấn luyện không làm thiếu ý chính của câu hỏi."
+  },
+  {
+   "code": "E07",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu trao đổi khóa QKD an toàn trước chặn thu, hỗ trợ phần bảo mật khóa."
+  },
+  {
+   "code": "E07",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu bảo đảm bảo mật dựa trên cơ học lượng tử."
+  },
+  {
+   "code": "E07",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu đối chiếu cơ sở bảo mật và hai nhóm CV/DV."
+  },
+  {
+   "code": "E07",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Chỉ liệt kê các công trình triển khai QKD, không có dữ kiện cụ thể trong ground truth."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ2–Đ3 nêu nguyên lý cơ học lượng tử."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ3 nêu độ phức tạp tính toán."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ3 nêu hai nhóm chính."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ3 nêu CV và DV."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: KG nêu nguyên văn QKD eliminates the need for cryptographic keys. Chấm 1 vì có nguồn hỗ trợ trong context, nhưng KG mâu thuẫn Đ1–Đ3 về trao đổi/sinh khóa; cần người rà soát."
+  },
+  {
+   "code": "E07",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ3 nêu quantum states và QKD để trao đổi khóa an toàn."
+  },
+  {
+   "code": "E07",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Sai khi nói QKD loại bỏ khóa mật mã; bỏ yêu cầu phần cứng chuyên dụng. Claim có thể được KG hỗ trợ nhưng câu trả lời vẫn sai ground truth."
+  },
+  {
+   "code": "E08",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Nói về OpenSSL/OQS, không về Libsodium."
+  },
+  {
+   "code": "E08",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp Libsodium 1.0.x chưa hỗ trợ PQC finalist."
+  },
+  {
+   "code": "E08",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu Libsodium chưa đủ cho quantum readiness và cần công cụ ngoài; hỗ trợ một phần."
+  },
+  {
+   "code": "E08",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp libsodium has yet to embrace PQC."
+  },
+  {
+   "code": "E08",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: KG và Đ2, Đ4 hỗ trợ."
+  },
+  {
+   "code": "E08",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ2 nêu cả phiên bản 1.0.x."
+  },
+  {
+   "code": "E08",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Khớp đầy đủ kết luận của ground truth."
+  },
+  {
+   "code": "E09",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu dữ liệu y tế/chính phủ nhạy cảm, sống lâu và cơ chế thu thập trước giải mã sau."
+  },
+  {
+   "code": "E09",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu confidentiality horizons/lifetimes và rủi ro theo thời gian, hỗ trợ một phần ground truth."
+  },
+  {
+   "code": "E09",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu thu dữ liệu mã hóa hôm nay và giải mã về sau, nguy cơ với kho dữ liệu sống lâu."
+  },
+  {
+   "code": "E09",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu thu thập dữ liệu mã hóa hiện tại và chờ CRQC trưởng thành."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Không có so sánh mức lo ngại của security professionals với cybercriminals."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Context nêu rủi ro dài hạn nhưng không quy quan điểm này cho security professionals."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 2,
+   "label": 0,
+   "note": "AI: KG chỉ nói cybercriminals vì lợi nhuận, không nêu ưu tiên lợi nhuận tức thời hơn HNDL."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 nêu long-lived sensitive data."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1–Đ4 và KG nêu tuổi thọ bảo mật dữ liệu."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ1 và KG nêu healthcare records."
+  },
+  {
+   "code": "E09",
+   "kind": "claim",
+   "index": 6,
+   "label": 1,
+   "note": "AI: Đ1 và KG nêu government classified data."
+  },
+  {
+   "code": "E09",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu được hai ý chính được hỏi: khác biệt động cơ/thời gian và dữ liệu nhạy cảm sống lâu, kèm ví dụ đúng. Thiếu 56%, một số ví dụ và hoạt động nation-state là chi tiết bổ sung; đây là trường hợp nên rà soát nếu yêu cầu bao phủ mọi chi tiết."
+  },
+  {
+   "code": "E10",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đầy đủ dự báo CRQC phá RSA-2048 trong thập kỷ tới, có thể sớm hơn."
+  },
+  {
+   "code": "E10",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu mốc dự báo và NIST mất tám năm rồi phát hành chuẩn 8/2024."
+  },
+  {
+   "code": "E10",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu NIST phát hành chuẩn và mốc thập niên 2030 dựa trên dự báo máy tính lượng tử thực dụng."
+  },
+  {
+   "code": "E10",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu quá trình chuẩn hóa NIST nhằm đáp ứng nguy cơ lượng tử; hỗ trợ một phần, dù không xác nhận hoàn tất."
+  },
+  {
+   "code": "E10",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 nêu trực tiếp."
+  },
+  {
+   "code": "E10",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu R&D có thể rút ngắn thời gian."
+  },
+  {
+   "code": "E10",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ2 nêu tháng 8/2024."
+  },
+  {
+   "code": "E10",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ2 kết hợp Đ4 về chương trình NIST PQC từ 2016."
+  },
+  {
+   "code": "E10",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Trả lời đúng mốc thời gian nhưng không nêu thuật toán/nhóm thuật toán nào (Kyber và chữ ký số), bỏ hẳn vế thứ hai của câu hỏi."
+  },
+  {
+   "code": "E11",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu khôi phục khóa và khai thác torsion point images; thời gian dưới 10 phút khác con số trong ground truth nhưng phần lỗ hổng hữu ích."
+  },
+  {
+   "code": "E11",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu key recovery nhờ khai thác auxiliary structure và kỹ thuật số học."
+  },
+  {
+   "code": "E11",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Giới thiệu họ isogeny/SIKE, không nêu lỗ hổng hoặc cách tấn công."
+  },
+  {
+   "code": "E11",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Giải thích việc công khai images of torsion basis points, là cấu trúc phụ bị khai thác."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: KG và Đ1 xác nhận cuộc tấn công năm 2022."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu full key recovery."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 và KG nêu Kani’s reducibility criterion."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 nêu structural weaknesses."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1 nêu public exposure of torsion point images."
+  },
+  {
+   "code": "E11",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ1 nêu starting curves with known endomorphism rings."
+  },
+  {
+   "code": "E11",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Nêu đúng lỗ hổng/kỹ thuật nhưng thiếu kết quả thực thi chính trong ground truth: khôi phục khóa bằng tính toán cổ điển trên phần cứng thông thường trong khoảng một giờ."
+  },
+  {
+   "code": "E12",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu HNDL là chiến thuật threat actors và nguy cơ cần xử lý trước Q-Day."
+  },
+  {
+   "code": "E12",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Nêu có thể tăng tốc hoạt động và đầu tư R&D, không nêu hành vi HNDL hay cơ chế Time Paradox."
+  },
+  {
+   "code": "E12",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Chỉ giới thiệu phạm vi các phần bài viết."
+  },
+  {
+   "code": "E12",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu dữ liệu dễ tổn thương khi Q-Day đến trước khi chuyển đổi hoàn tất; hỗ trợ một phần nguy cơ thời điểm."
+  },
+  {
+   "code": "E12",
+   "kind": "claim",
+   "index": 0,
+   "label": 0,
+   "note": "AI: KG/Đ2 chỉ nói might accelerate, không xác định đó là hành vi primary trước Q-Day."
+  },
+  {
+   "code": "E12",
+   "kind": "claim",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Context không định nghĩa Cryptographic Time Paradox theo cách này."
+  },
+  {
+   "code": "E12",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: KG nêu trực tiếp HNDL trong giai đoạn chuyển đổi."
+  },
+  {
+   "code": "E12",
+   "kind": "claim",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Không có đoạn nào khẳng định cùng sử dụng hệ thống cũ và mới; không suy từ kiến thức bên ngoài."
+  },
+  {
+   "code": "E12",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Đánh tráo Time Paradox thành rủi ro trong giai đoạn chuyển đổi; thiếu việc toàn bộ bản mã đã thu thập có thể đọc được khi CRQC xuất hiện và giá trị dữ liệu kéo dài nhiều thập kỷ."
+  },
+  {
+   "code": "E13",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu adversarial attacks với ứng dụng/chức năng lõi QML trong 6G."
+  },
+  {
+   "code": "E13",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu QML dễ bị đe dọa như hardware Trojan và khoảng trống nghiên cứu bảo mật 6G."
+  },
+  {
+   "code": "E13",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Chỉ giới thiệu các survey và security considerations chung, không nêu tăng trưởng từ 2010 hay nguy cơ cụ thể đối với QML."
+  },
+  {
+   "code": "E13",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp adversarial vulnerabilities và các tấn công QML trong 6G."
+  },
+  {
+   "code": "E13",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Refuse; theo rubric correct=0, không có claim để chấm."
+  },
+  {
+   "code": "E14",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Mô tả các nghiên cứu SCA khác, không nêu attack hai bước cần 15 traces hay chi phí shuffling."
+  },
+  {
+   "code": "E14",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Chỉ mô tả thao tác hoán vị địa chỉ, không nêu kết quả cần hỏi."
+  },
+  {
+   "code": "E14",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu tăng area/ATP 8,7% và so sánh phần cứng được bảo vệ."
+  },
+  {
+   "code": "E14",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu giảm hiệu suất 8,7% và vượt các hiding schemes hiện tại."
+  },
+  {
+   "code": "E14",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Refuse; correct=0 mặc dù context có phần số liệu shuffling."
+  },
+  {
+   "code": "E15",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Nêu FO transform/CPAPKE nhưng không nêu hash, đầu vào hay KDF dùng dẫn xuất K."
+  },
+  {
+   "code": "E15",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Chỉ nêu chuẩn hóa, kích thước và hiệu năng Kyber."
+  },
+  {
+   "code": "E15",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Chỉ nêu chuẩn hóa và tấn công vật lý."
+  },
+  {
+   "code": "E15",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Chỉ giới thiệu KEM, module-LWE và mức bảo mật."
+  },
+  {
+   "code": "E15",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Refuse; correct=0 theo quy định dù context không đủ trả lời công thức."
+  },
+  {
+   "code": "E16",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu lỗ hổng torsion point images và full key recovery; thời gian khác ground truth không loại bỏ các thông tin hữu ích còn lại."
+  },
+  {
+   "code": "E16",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp lỗ hổng, khôi phục khóa cổ điển khoảng một giờ trên phần cứng thường."
+  },
+  {
+   "code": "E16",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu tác giả, tháng 7/2022, torsion images, endomorphism ring và tái dựng secret isogeny."
+  },
+  {
+   "code": "E16",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu khoảng một giờ, phần cứng thường và không cần tính toán lượng tử."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ2–Đ3 nêu SIDH/SIKE và tháng 7/2022."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1–Đ3 nêu torsion/auxiliary point images."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 và Đ3 nêu known endomorphism rings."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ3 nêu Castryck/Decru và Kani."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ3 nêu reconstruct the secret isogeny."
+  },
+  {
+   "code": "E16",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ2 và Đ4 nêu trực tiếp một giờ/phần cứng thường; Đ1 báo dưới 10 phút, cần lưu ý khác biệt nguồn nhưng claim có bằng chứng trực tiếp."
+  },
+  {
+   "code": "E16",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Bao phủ lỗ hổng và cách khôi phục khóa cổ điển trong khoảng một giờ; thông tin thêm không mâu thuẫn ground truth."
+  },
+  {
+   "code": "E17",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp mô hình Gaussian, likelihood, clustering và ứng dụng."
+  },
+  {
+   "code": "E17",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu QBM dùng Hamiltonian để xác định hàm năng lượng, hỗ trợ một phần biểu diễn."
+  },
+  {
+   "code": "E17",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu thermal/Gibbs state, Hamiltonian, transverse fields và phân phối khó cho mô hình cổ điển."
+  },
+  {
+   "code": "E17",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu model thermal-state distribution và khả năng bắt tương quan lượng tử."
+  },
+  {
+   "code": "E17",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 nêu nguyên ý."
+  },
+  {
+   "code": "E17",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ3 nêu nguyên ý."
+  },
+  {
+   "code": "E17",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ3 nêu superposition, entanglement và correlations intractable for classical models."
+  },
+  {
+   "code": "E17",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đúng khác biệt cốt lõi: likelihood của các Gaussian so với thermal state của Hamiltonian. Không cần liệt kê ứng dụng hoặc viết Hamiltonian đầy đủ."
+  },
+  {
+   "code": "E18",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu tăng độ chính xác đa thức theo đầu vào và giới hạn do vật liệu/kiến trúc."
+  },
+  {
+   "code": "E18",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Chỉ định nghĩa speedup và cạnh tranh hiệu năng, không giải thích nguyên nhân lợi thế hay vai trò precision."
+  },
+  {
+   "code": "E18",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu bài toán mô phỏng hệ tương quan mạnh khó cho máy cổ điển và lợi thế lượng tử."
+  },
+  {
+   "code": "E18",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu mô phỏng động lực học lượng tử khó với máy cổ điển và có lợi thế với máy lượng tử."
+  },
+  {
+   "code": "E18",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: KG mô tả máy lượng tử thực hiện nhiều phép tính cùng lúc; đây là nhãn hỗ trợ văn bản, không xác nhận lời giải thích khoa học đầy đủ."
+  },
+  {
+   "code": "E18",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: KG nêu classical computer operates on classical bits."
+  },
+  {
+   "code": "E18",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nói precision đủ lớn có thể cho năng lực tính toán mạnh hơn."
+  },
+  {
+   "code": "E18",
+   "kind": "claim",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Đ1 nói chưa rõ precision nào có thể đạt được bằng kiến trúc, không nói chưa rõ precision cần thiết; hai khái niệm khác nhau."
+  },
+  {
+   "code": "E18",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1 nêu materials and architecture quyết định precision."
+  },
+  {
+   "code": "E18",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Thiếu lý do chủ chốt là thuật toán giải bài toán khó cho máy cổ điển và điều kiện precision tăng đa thức; thay bằng giải thích tính toán đồng thời và nhầm độ chính xác đạt được với độ chính xác cần thiết."
+  },
+  {
+   "code": "E19",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu Faraday effect, QBER tăng 7,6% và denial of service."
+  },
+  {
+   "code": "E19",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu đúng tấn công 2019, Faraday, tăng QBER và dừng trao đổi khóa."
+  },
+  {
+   "code": "E19",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu jamming thêm nhiễu gây gián đoạn QKD; hỗ trợ phần tác động."
+  },
+  {
+   "code": "E19",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Chỉ giới thiệu phân loại chứng minh an toàn và hướng nghiên cứu."
+  },
+  {
+   "code": "E19",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ2 xác nhận năm và hiệu ứng; KG/Đ1 bổ sung."
+  },
+  {
+   "code": "E19",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu tăng QBER 7,6%."
+  },
+  {
+   "code": "E19",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ2 nêu halting key exchange."
+  },
+  {
+   "code": "E19",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đúng hiệu ứng và cả hai tác động; số 7,6% là thông tin thêm không mâu thuẫn."
+  },
+  {
+   "code": "E20",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu dữ liệu hiện tại đối diện giải mã hồi tố, đặc biệt dữ liệu nhạy cảm sống lâu."
+  },
+  {
+   "code": "E20",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu đầy đủ chu trình thu thập, lưu trữ và giải mã dữ liệu lịch sử."
+  },
+  {
+   "code": "E20",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu bản mã hôm nay có thể bị giải mã khi công nghệ tương lai làm sơ đồ lỗi thời."
+  },
+  {
+   "code": "E20",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu dữ liệu cần giữ bí mật một thập kỷ đã dễ tổn thương nếu thu thập hôm nay và giải mã sau."
+  },
+  {
+   "code": "E20",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1–Đ3 hỗ trợ giải mã hồi tố trong giả định HNDL khi sơ đồ hiện tại bị phá; không coi đây là dự báo vô điều kiện cho mọi dữ liệu."
+  },
+  {
+   "code": "E20",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1–Đ3 và KG nêu trực tiếp."
+  },
+  {
+   "code": "E20",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1, Đ3–Đ4 nêu nguy cơ với dữ liệu sống lâu."
+  },
+  {
+   "code": "E20",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Diễn đạt đúng bản chất pre-compromised bằng việc thu thập hôm nay, chờ giải mã về sau. Các hệ quả pháp lý/xã hội là bổ sung, không phải điều kiện bắt buộc của câu hỏi về trạng thái dữ liệu."
+  },
+  {
+   "code": "E21",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu ring signatures che danh tính thiết bị/người gửi trong blockchain-IoT."
+  },
+  {
+   "code": "E21",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu cơ chế ring signature, anonymity và ví dụ Monero chuyển coin."
+  },
+  {
+   "code": "E21",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Chỉ tổng quan blockchain-IoT."
+  },
+  {
+   "code": "E21",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Chủ yếu nói ZKP/blind signature; phần đầu chỉ nhắc đề xuất ring signatures, không giải thích cơ chế hay ẩn người gửi bằng ring signature."
+  },
+  {
+   "code": "E21",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1–Đ2 nêu blockchain-IoT."
+  },
+  {
+   "code": "E21",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ2 nêu sender transferring coins được che giấu trong Monero."
+  },
+  {
+   "code": "E21",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1–Đ2 nối chức năng ẩn người gửi với ứng dụng blockchain-IoT."
+  },
+  {
+   "code": "E21",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Câu hỏi hỏi tên kỹ thuật; trả lời ring signatures và tác dụng là đủ ý chính, không cần diễn giải lại Monero/cơ chế xác minh."
+  },
+  {
+   "code": "E22",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu NTT/DSP tăng tốc nhân đa thức Kyber và cải thiện diện tích/hiệu năng; hỗ trợ định tính."
+  },
+  {
+   "code": "E22",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu FPGA tăng tốc nhân đa thức và mã hóa/giải mã Kyber; các số 26x/140x là thiết kế khác, không thay cho 34,16x."
+  },
+  {
+   "code": "E22",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu O(N²) xuống O(N log N) và chia hệ số chẵn/lẻ."
+  },
+  {
+   "code": "E22",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu Artix-7, 34,16x, 9,6x và cải thiện ATP."
+  },
+  {
+   "code": "E22",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ4 nêu đúng 34,16x."
+  },
+  {
+   "code": "E22",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ3 nêu nhân đa thức trong miền NTT."
+  },
+  {
+   "code": "E22",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ3 nêu đúng hai bậc độ phức tạp."
+  },
+  {
+   "code": "E22",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ3 nêu tăng tốc toàn bộ encryption/decryption."
+  },
+  {
+   "code": "E22",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Trả lời đủ hai ý được hỏi: speedup Kyber và lý do dùng NTT. Số liệu Dilithium/ATP và chi tiết chẵn-lẻ là thông tin bổ sung của ground truth."
+  },
+  {
+   "code": "E23",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Định nghĩa Q-Day là khi máy lượng tử phá mật mã hiện tại, hỗ trợ mốc kích hoạt rủi ro; câu hỏi về thu thập trong đoạn không được xem là khẳng định đã xảy ra."
+  },
+  {
+   "code": "E23",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu HNDL là hành vi primary trước Q-Day, nhất là nation-states."
+  },
+  {
+   "code": "E23",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp Time Paradox, dữ liệu lịch sử đọc được, giá trị kéo dài và mốc 2035."
+  },
+  {
+   "code": "E23",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Chỉ nói tăng tốc hoạt động/đầu tư R&D, không nêu HNDL hoặc Time Paradox."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ2 nêu primary behavior."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ2 nêu threat actor behavior."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ2 nêu pre-Q-Day phase."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ3 định danh hiện tượng là Cryptographic Time Paradox."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ3 nêu mọi dữ liệu thu thập trở nên đọc được khi CRQC hoạt động."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ3 nêu quantum threats operate across decades và giải mã khi CRQC xuất hiện; đây là khả năng, không phải ngày dự báo."
+  },
+  {
+   "code": "E23",
+   "kind": "claim",
+   "index": 6,
+   "label": 1,
+   "note": "AI: Đ2–Đ3 nối thu thập bản mã trước với khả năng giải mã hồi tố."
+  },
+  {
+   "code": "E23",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đúng HNDL và cơ chế nghịch lý thời gian. Không liệt kê ví dụ dữ liệu/mốc khuyến nghị vẫn đủ trả lời hai vế chính."
+  },
+  {
+   "code": "E24",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Chỉ đưa tiêu chí tài nguyên chung cho IoT, không nêu các hệ quả/ràng buộc cụ thể của ground truth."
+  },
+  {
+   "code": "E24",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Nói về MPC-in-the-Head, không nêu chi phí 5G/handshake cần hỏi."
+  },
+  {
+   "code": "E24",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu handshake chữ ký lớn làm tăng băng thông và gây fragmentation."
+  },
+  {
+   "code": "E24",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu handshake PQC lớn làm tăng băng thông/độ trễ, hỗ trợ cơ chế chi phí; số liệu ở đây không phải 245%–890%."
+  },
+  {
+   "code": "E24",
+   "kind": "claim",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Không có bằng chứng cụ thể về network slices; nhắc 5G chung trong KG không đủ."
+  },
+  {
+   "code": "E24",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: KG nêu handshake lớn gây nghẽn trong handovers."
+  },
+  {
+   "code": "E24",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Quan hệ PQC handshake messages -- handovers trong KG nêu nguyên ý."
+  },
+  {
+   "code": "E24",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: KG nêu trực tiếp hash-based signatures có overhead cao hơn cổ điển."
+  },
+  {
+   "code": "E24",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Bỏ khoảng 245%–890% được hỏi trực tiếp; thiếu phần eMBB, ràng buộc trễ và nguyên nhân truyền chữ ký qua nhiều gói."
+  },
+  {
+   "code": "E25",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đầy đủ trạng thái MbedTLS, LMS, Crypto++ 8.9 và fork."
+  },
+  {
+   "code": "E25",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu cân bằng hiệu suất/đơn giản, maturity và triển khai TLS/VPN."
+  },
+  {
+   "code": "E25",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu Kyber/Dilithium trưởng thành và có thể triển khai thực tế."
+  },
+  {
+   "code": "E25",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu tối ưu phần cứng, tái dùng khối logic và tích hợp TLS/embedded; hỗ trợ khả năng triển khai/hiệu quả."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 nêu add Kyber soon."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu Dilithium eventually."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu supports LMS."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 nêu mainline không có NIST finalists."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1 nêu fork cryptopp-pqc và các thuật toán."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ2–Đ3 nêu maturity."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 6,
+   "label": 1,
+   "note": "AI: Đ2 nêu proven performance."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 7,
+   "label": 1,
+   "note": "AI: Đ2 nêu easier to implement securely; hiểu easy như diễn đạt tương đối trong câu trả lời, không phải bảo đảm tuyệt đối."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 8,
+   "label": 1,
+   "note": "AI: Đ2–Đ3 nêu maturity."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 9,
+   "label": 1,
+   "note": "AI: Đ2 nêu proven performance."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 10,
+   "label": 1,
+   "note": "AI: Đ2 nêu easier to implement securely; cùng cách hiểu như claim 8."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 11,
+   "label": 1,
+   "note": "AI: Đ2 nêu general-purpose deployment."
+  },
+  {
+   "code": "E25",
+   "kind": "claim",
+   "index": 12,
+   "label": 1,
+   "note": "AI: Đ2–Đ3 nêu TLS/VPN và large-scale systems."
+  },
+  {
+   "code": "E25",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Bao phủ trạng thái hai thư viện và lý do phù hợp: trưởng thành, hiệu năng, dễ triển khai an toàn; không cần liệt kê mọi thuật toán phụ trong fork."
+  },
+  {
+   "code": "E26",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp toàn bộ trạng thái hỗ trợ hai thư viện."
+  },
+  {
+   "code": "E26",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu MbedTLS chưa triển khai và kế hoạch Kyber trước."
+  },
+  {
+   "code": "E26",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Chỉ xác định phạm vi khảo sát/các ứng viên, không cho trạng thái hai thư viện hay lý do hiệu suất/đơn giản/trưởng thành."
+  },
+  {
+   "code": "E26",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu Crypto++/MbedTLS chưa tích hợp và Kyber/Dilithium đã dùng trong TLS của thư viện khác."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1–Đ2 nêu kế hoạch."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1–Đ2 nêu chưa triển khai; KG cũng có cạnh ngược nói supports, nên ưu tiên bằng chứng rõ trong passage và gắn cờ mâu thuẫn."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu strong intent."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 nêu version 8.9 và mainline."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1 nêu third-party fork."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ2 nêu KEM more urgent và Kyber likely first."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 6,
+   "label": 1,
+   "note": "AI: KG mô tả cả hai là quantum-resistant algorithms."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 7,
+   "label": 1,
+   "note": "AI: KG mô tả thiết kế cân bằng hiệu suất của Dilithium và quan hệ Kyber/Dilithium; hỗ trợ ở mức khái quát."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 8,
+   "label": 1,
+   "note": "AI: KG/Đ4 nêu tích hợp TLS, hỗ trợ suy luận khả năng triển khai phổ dụng."
+  },
+  {
+   "code": "E26",
+   "kind": "claim",
+   "index": 9,
+   "label": 1,
+   "note": "AI: KG và Đ4 nêu tích hợp/thu hút cho TLS."
+  },
+  {
+   "code": "E26",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Phần trạng thái thư viện đúng, nhưng lý do triển khai chỉ nói quantum-resistance và efficiency; thiếu hai đặc tính chính trong ground truth là simplicity và maturity. Nhãn biên cần rà soát theo mức bao phủ ý chính."
+  },
+  {
+   "code": "E27",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu DDKA-QKDN năm 2022, cấp phát theo yêu cầu và SDN."
+  },
+  {
+   "code": "E27",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Chỉ liệt kê khảo sát/triển khai QKD."
+  },
+  {
+   "code": "E27",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Nói lưu trữ và quản lý khóa nói chung, không về DDKA."
+  },
+  {
+   "code": "E27",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Nói lựa chọn chiều dài khóa/global distribution, không gắn với DDKA 2022 hoặc SDN."
+  },
+  {
+   "code": "E27",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: KG và Đ1 nêu năm 2022."
+  },
+  {
+   "code": "E27",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: KG và Đ1 nêu QKDN."
+  },
+  {
+   "code": "E27",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu SDN."
+  },
+  {
+   "code": "E27",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Xác định đúng cơ chế được hỏi và công nghệ triển khai; tên Dynamic-On-Demand Key Allocation thể hiện cấp phát động theo yêu cầu."
+  },
+  {
+   "code": "E28",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đầy đủ thermal/Gibbs state và Hamiltonian của QBM."
+  },
+  {
+   "code": "E28",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu Hamiltonian định nghĩa hàm năng lượng của QBM."
+  },
+  {
+   "code": "E28",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Cuối đoạn xác định QGMM là mở rộng lượng tử của Gaussian mixture models."
+  },
+  {
+   "code": "E28",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu thermal state distribution và cách QBM dùng tương quan lượng tử."
+  },
+  {
+   "code": "E28",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: KG nêu QGMM dùng quantum states để model likelihood."
+  },
+  {
+   "code": "E28",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: KG/Đ1 nêu thermal state của Hamiltonian tham số hóa."
+  },
+  {
+   "code": "E28",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: KG/Đ2 nêu energy functions."
+  },
+  {
+   "code": "E28",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: KG/Đ1 nêu superposition/entanglement và correlations."
+  },
+  {
+   "code": "E28",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1 và Đ4 nêu classical BM relies on sampling."
+  },
+  {
+   "code": "E28",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Phần QBM đúng nhưng QGMM chỉ được mô tả chung là dùng quantum states, thiếu đặc trưng xác suất dữ liệu thuộc các Gaussian khác nhau; chưa làm rõ khác biệt biểu diễn cốt lõi được hỏi."
+  },
+  {
+   "code": "E29",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu dữ liệu hôm nay có thể bị giải mã hồi tố khi có CRQC."
+  },
+  {
+   "code": "E29",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu thu bản mã hôm nay, lưu và chờ CRQC."
+  },
+  {
+   "code": "E29",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Mô tả đầy đủ chu trình HNDL và giải mã lịch sử."
+  },
+  {
+   "code": "E29",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu deferred decryption và retrospective compromise trong mô hình HNDL."
+  },
+  {
+   "code": "E29",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1–Đ3 mô tả dữ liệu hiện tại dưới mật mã cổ điển."
+  },
+  {
+   "code": "E29",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ3 mô tả mô hình/chiến lược thu, lưu và giải mã dữ liệu; hiểu handling theo nghĩa xử lý của kẻ tấn công, không phải phương án bảo vệ."
+  },
+  {
+   "code": "E29",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1–Đ3 đặt giả định năng lực lượng tử tương lai phá mật mã; hiểu trong điều kiện HNDL, không phải dự báo thời điểm chắc chắn."
+  },
+  {
+   "code": "E29",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1–Đ4 nêu nguy cơ giải mã hồi tố."
+  },
+  {
+   "code": "E29",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đúng dữ liệu hiện tại đã đối mặt nguy cơ giải mã hồi tố. Không bắt buộc dùng nguyên từ pre-compromised hay kể hệ quả pháp lý; cách diễn đạt significant risk thận trọng hơn nhưng không trái bản chất ground truth."
+  },
+  {
+   "code": "E30",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp photonic QGAN, optical circuits, Fock encoding, Ascella và ảnh chữ số."
+  },
+  {
+   "code": "E30",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Mô tả huấn luyện QGAN nói chung, không xác định mô hình photonic cần hỏi."
+  },
+  {
+   "code": "E30",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Mô tả storytelling/QIGL, không phải photonic QGAN này."
+  },
+  {
+   "code": "E30",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Mô tả hybrid QGAN và tối ưu chung, không phải photonic QGAN này."
+  },
+  {
+   "code": "E30",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: KG và Đ1 nêu photonic QGAN."
+  },
+  {
+   "code": "E30",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: KG và Đ1 nêu classical image data."
+  },
+  {
+   "code": "E30",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: KG và Đ1 nêu linear optical circuits."
+  },
+  {
+   "code": "E30",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: KG và Đ1 nêu Fock-space encoding."
+  },
+  {
+   "code": "E30",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Câu hỏi hỏi loại QGAN; xác định photonic QGAN cùng hai công nghệ là đủ, Ascella/huấn luyện end-to-end là chi tiết bổ sung."
+  },
+  {
+   "code": "E31",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu Faraday-effect polarization rotation trong jamming QKD và khả năng denial of service."
+  },
+  {
+   "code": "E31",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Cuối đoạn trực tiếp nhắc Faraday-effect polarization rotation trong jamming QKD; chỉ phần này hữu ích, phần satellite là tấn công khác."
+  },
+  {
+   "code": "E31",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Chỉ tổng quan security paradigms, không nêu Faraday/QBER/dừng khóa."
+  },
+  {
+   "code": "E31",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu đầy đủ tấn công 2019 và tác động."
+  },
+  {
+   "code": "E31",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ4 nêu năm 2019 và Faraday."
+  },
+  {
+   "code": "E31",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ4 nêu tăng QBER."
+  },
+  {
+   "code": "E31",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ4 nêu halting key exchange."
+  },
+  {
+   "code": "E31",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Khớp toàn bộ ý chính của ground truth."
+  },
+  {
+   "code": "E32",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu adversarial attacks vào QML-based 6G core functions/applications."
+  },
+  {
+   "code": "E32",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu tích hợp ML vào QKD để tối ưu bảo mật, hỗ trợ hướng nghiên cứu."
+  },
+  {
+   "code": "E32",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Chỉ tổng quan QML hỗ trợ cybersecurity và hạn chế phần cứng, không nói tiến triển QKD từ 2010 hay QML bị tấn công."
+  },
+  {
+   "code": "E32",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Phân loại chủ đề cybersecurity và khả năng phòng thủ của QML; không khẳng định QML-based applications là đối tượng adversarial attacks."
+  },
+  {
+   "code": "E32",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ2 và KG nêu trực tiếp tích hợp ML/QKD."
+  },
+  {
+   "code": "E32",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 và KG nêu ứng dụng QML trong 6G bị adversarial attacks."
+  },
+  {
+   "code": "E32",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: KG nêu adversarial attacks target QML algorithms."
+  },
+  {
+   "code": "E32",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 và KG nêu 6G core functions."
+  },
+  {
+   "code": "E32",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Vế nguy cơ 6G đúng nhưng vế diễn biến nghiên cứu thiếu tăng trưởng mạnh từ 2010 và trọng tâm eavesdropping detection/security analysis; chỉ nói đã tích hợp ML chưa trả lời how evolved."
+  },
+  {
+   "code": "E33",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu cơ học lượng tử, nhiễu do đo và phát hiện nghe lén."
+  },
+  {
+   "code": "E33",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu trao đổi khóa từ trạng thái lượng tử và detectable disturbances."
+  },
+  {
+   "code": "E33",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu QKD dựa trên cơ học lượng tử; phần caveat finite-size không làm mất dữ kiện hữu ích."
+  },
+  {
+   "code": "E33",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu ITS thay vì hard mathematical problems và chứng minh dưới giả định lý tưởng."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ4 nêu rigorous proofs dưới ideal assumptions; hiểu claim ở cấp nguyên lý giao thức."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1, Đ3–Đ4 nêu quantum mechanics."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu Heisenberg uncertainty principle."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 và KG nêu measurable errors."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1–Đ2 và KG nêu disturbance of quantum states."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ1–Đ2 nêu detection."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 6,
+   "label": 1,
+   "note": "AI: Đ4 và KG nêu information-theoretic security."
+  },
+  {
+   "code": "E33",
+   "kind": "claim",
+   "index": 7,
+   "label": 1,
+   "note": "AI: Đ4 đối chiếu ITS với computational complexity; độc lập năng lực tính toán là diễn giải trực tiếp của ITS, dưới giả định giao thức."
+  },
+  {
+   "code": "E33",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đúng cơ sở vật lý và khả năng phát hiện nghe lén. Chấm theo ground truth đã cung cấp; không suy rộng thành chứng nhận mọi triển khai thực tế an toàn tuyệt đối."
+  },
+  {
+   "code": "E34",
+   "kind": "useful",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Nói PoW và identity-based signatures, không nói ring signature/Monero."
+  },
+  {
+   "code": "E34",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Nêu nhu cầu riêng tư nhưng chưa đưa ring signatures hay cơ chế ẩn signer."
+  },
+  {
+   "code": "E34",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Nói blockchain-IoT nói chung, không ring signatures."
+  },
+  {
+   "code": "E34",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Nói các tầng blockchain-IoT, không ring signatures."
+  },
+  {
+   "code": "E34",
+   "kind": "claim",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Context nói blockchain dùng trong IoT và Monero ẩn người gửi, nhưng không nối Monero với triển khai blockchain-IoT cụ thể."
+  },
+  {
+   "code": "E34",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Thực thể Monero trong KG nêu sender transferring coins được che giấu."
+  },
+  {
+   "code": "E34",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Thực thể Monero trong KG nêu trực tiếp using ring signatures."
+  },
+  {
+   "code": "E34",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Dù diễn đạt đặt Monero làm chủ ngữ, câu trả lời vẫn xác định đúng ring signatures là kỹ thuật ẩn người gửi và ví dụ Monero, không trái ground truth. Claim triển khai Monero trong IoT không được context hỗ trợ là vấn đề riêng."
+  },
+  {
+   "code": "E35",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu giảm hiệu suất 8,7% và vượt hiding schemes hiện tại."
+  },
+  {
+   "code": "E35",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu countermeasure shuffling được triển khai trên FPGA, hỗ trợ một phần ground truth dù đoạn bị cắt trước kết quả đánh giá."
+  },
+  {
+   "code": "E35",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Nói các tấn công/countermeasure khác, không có số liệu hai nghiên cứu cần hỏi."
+  },
+  {
+   "code": "E35",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Kết luận nêu attack hai bước, khoảng 15 traces, 9–10 phút và ba mức Kyber; phần trên còn có số tổng traces theo đơn vị khác."
+  },
+  {
+   "code": "E35",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Phần kết luận Đ4 nêu about 15 power traces. Đầu Đ4 có tổng [660,900] theo cách đếm khác; giữ nhãn theo câu hỗ trợ trực tiếp và gắn cờ để rà đơn vị."
+  },
+  {
+   "code": "E35",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu đúng efficiency drop 8,7%."
+  },
+  {
+   "code": "E35",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Trả lời đủ hai đại lượng được hỏi: khoảng 15 traces và chi phí 8,7%. Các chi tiết thời gian, bo mạch và phương pháp kiểm chứng là bổ sung."
+  },
+  {
+   "code": "E36",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu cơ chế HNDL: lấy bản mã hôm nay và giải mã sau, một phần ground truth."
+  },
+  {
+   "code": "E36",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu cơ chế HNDL và đe dọa tính bí mật dài hạn."
+  },
+  {
+   "code": "E36",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu các nhóm mục tiêu: chính phủ, quân sự, tài chính, y tế và nghiên cứu công nghệ."
+  },
+  {
+   "code": "E36",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu lưu bản mã để giải mã khi lượng tử trưởng thành và các lĩnh vực quốc phòng/tài chính/y tế dễ bị ảnh hưởng."
+  },
+  {
+   "code": "E36",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Refuse; correct=0 theo rubric, không có claim."
+  },
+  {
+   "code": "E37",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp ưu điểm, spin/lattice defect và khó chế tạo/mở rộng NV centers."
+  },
+  {
+   "code": "E37",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Bảng gom nhiều công nghệ; không thể gán các đặc tính nhóm khác riêng cho NV centers, không có kết luận cụ thể cần hỏi."
+  },
+  {
+   "code": "E37",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Nói lộ trình superconducting/trapped-ion, không NV centers."
+  },
+  {
+   "code": "E37",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Nói superconducting/quantum dots, không NV centers."
+  },
+  {
+   "code": "E37",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 nêu long coherence times."
+  },
+  {
+   "code": "E37",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu room-temperature operation."
+  },
+  {
+   "code": "E37",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu khó mở rộng large controllable registers."
+  },
+  {
+   "code": "E37",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 nêu khó precise and reliable manufacturing."
+  },
+  {
+   "code": "E37",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đầy đủ các ưu điểm và thách thức được hỏi; cơ chế spin là mô tả nền, không bắt buộc nhắc lại."
+  },
+  {
+   "code": "E38",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu FPGA tăng tốc nhân đa thức và mã hóa/giải mã Kyber; không có số 34,16x."
+  },
+  {
+   "code": "E38",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu NTT/PWM/INTT giảm O(n²) xuống O(n log n)."
+  },
+  {
+   "code": "E38",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu đầy đủ bậc độ phức tạp, tăng tốc và chia chẵn/lẻ."
+  },
+  {
+   "code": "E38",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Phần cuối nêu NTT giảm độ phức tạp nhân đa thức từ O(N²); dù phần bậc đích bị cắt, vẫn hỗ trợ một phần."
+  },
+  {
+   "code": "E38",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 và KG nêu FPGA speedups cho polynomial multiplication."
+  },
+  {
+   "code": "E38",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ2–Đ3 và KG nêu NTT-domain multiplication."
+  },
+  {
+   "code": "E38",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ2–Đ3 nêu đúng hai bậc độ phức tạp."
+  },
+  {
+   "code": "E38",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ3 nêu cải thiện tốc độ encryption/decryption."
+  },
+  {
+   "code": "E38",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Vế NTT đúng nhưng thiếu con số speedup 34,16x được hỏi trực tiếp; significant speedups chưa đủ."
+  },
+  {
+   "code": "E39",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu cơ sở vật lý đối chiếu độ phức tạp toán học, CV/DV và polarization."
+  },
+  {
+   "code": "E39",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu ITS, yêu cầu phần cứng chuyên dụng, thời gian thử nghiệm và thương mại hóa."
+  },
+  {
+   "code": "E39",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu QKD dùng quantum mechanics để thiết lập khóa ITS."
+  },
+  {
+   "code": "E39",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Chủ yếu nói PQC; câu QKD cuối đoạn bị cắt trước phần nguyên lý, không đủ dữ kiện cụ thể trong ground truth."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1–Đ2 nêu physics principles."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 đối chiếu trực tiếp quantum với traditional encryption."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu computational complexity."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 nêu CV/DV."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ2 nêu specialized hardware."
+  },
+  {
+   "code": "E39",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ2 đặt yêu cầu phần cứng QKD trong đối chiếu traditional key-agreement; đoạn kết bị cắt nhưng ý đối chiếu đã rõ."
+  },
+  {
+   "code": "E39",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Trả lời đủ ba vế chính: cơ sở bảo mật, hai nhóm giao thức và yêu cầu phần cứng; lịch sử thương mại hóa/chi tiết DV là bổ sung."
+  },
+  {
+   "code": "E40",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu laws of physics thay computational assumptions và có chứng minh bảo mật; đồng thời lưu ý lỗi triển khai."
+  },
+  {
+   "code": "E40",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu quantum mechanics và phát hiện eavesdropping, độc lập năng lực tính toán."
+  },
+  {
+   "code": "E40",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu quantum states và detectable disturbances."
+  },
+  {
+   "code": "E40",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu nguyên lý đo gây nhiễu và detectable errors."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1–Đ2 nêu chứng minh bảo mật ở cấp nguyên lý; Đ1 cảnh báo triển khai thực tế có thể lỗi."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu fundamental laws of physics."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ2 và Đ4 nêu quantum mechanics."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ4 nêu measurable errors."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ3–Đ4 nêu detectable disturbances."
+  },
+  {
+   "code": "E40",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ2–Đ4 nêu các bên phát hiện nghe lén/nhiễu."
+  },
+  {
+   "code": "E40",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đúng cơ sở vật lý và cơ chế phát hiện nghe lén theo ground truth; không đánh giá lại tính đầy đủ của giả định bảo mật ngoài phiếu."
+  },
+  {
+   "code": "E41",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp CPA hai lần, 60%, 1619 traces và 40% hệ số lỗi."
+  },
+  {
+   "code": "E41",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Nói attack đề xuất khác dùng 15 traces và khôi phục toàn khóa."
+  },
+  {
+   "code": "E41",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Phần đầu nêu 1619 traces và 40% hệ số lỗi của nghiên cứu cần hỏi."
+  },
+  {
+   "code": "E41",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Mô tả leakage model/PWM nói chung, không nêu kết quả imperfect-oracle CPA cần hỏi."
+  },
+  {
+   "code": "E41",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 nêu imperfect PC oracle và CPA twice."
+  },
+  {
+   "code": "E41",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu 60% secret key."
+  },
+  {
+   "code": "E41",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu twice."
+  },
+  {
+   "code": "E41",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 và Đ3 nêu khoảng 1619 traces."
+  },
+  {
+   "code": "E41",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1 và Đ3 nêu Kyber-512."
+  },
+  {
+   "code": "E41",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đúng 60% và khoảng 1619 traces; phần còn lại 40% không cần lặp để trả lời hai đại lượng được hỏi."
+  },
+  {
+   "code": "E42",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đầy đủ long coherence, room temperature và khó chế tạo/mở rộng NV centers."
+  },
+  {
+   "code": "E42",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Chỉ nêu khó mở rộng qubit nói chung, không xác định thách thức chế tạo của NV centers."
+  },
+  {
+   "code": "E42",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Bảng gom công nghệ, không có dữ kiện cụ thể đáng tin để gán các ưu điểm được hỏi riêng cho NV centers."
+  },
+  {
+   "code": "E42",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Nói QML/QSDC, không NV centers."
+  },
+  {
+   "code": "E42",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 nêu long coherence times."
+  },
+  {
+   "code": "E42",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 và KG nêu room temperature."
+  },
+  {
+   "code": "E42",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu large controllable registers khó mở rộng."
+  },
+  {
+   "code": "E42",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 nêu precise and reliable manufacturing khó."
+  },
+  {
+   "code": "E42",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Khớp đầy đủ ưu điểm và thách thức chính."
+  },
+  {
+   "code": "E43",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu điều kiện precision tăng đa thức và phụ thuộc vật liệu/kiến trúc."
+  },
+  {
+   "code": "E43",
+   "kind": "useful",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Nêu độ phức tạp tương quan chưa đủ chứng minh lợi thế, thuật toán giải bài toán khó và ví dụ phân tích thừa số."
+  },
+  {
+   "code": "E43",
+   "kind": "useful",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Nêu speedup cho lớp bài toán cụ thể và Shor/Grover, hỗ trợ lý do thuật toán."
+  },
+  {
+   "code": "E43",
+   "kind": "useful",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Nêu lợi thế cho tác vụ chuyên biệt như cryptography nhờ các hiệu ứng lượng tử."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ2 nêu at least three good reasons; claim chỉ khẳng định có ba lý do, không xác nhận danh sách trong câu trả lời trùng danh sách của nguồn."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ2 nêu quantum algorithms for classically intractable problems."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ3 nêu exponential or quadratic speedup trên tác vụ cụ thể."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ3–Đ4 nêu superposition."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 4,
+   "label": 1,
+   "note": "AI: Đ1 nói chưa rõ precision có thể đạt được và kiến trúc nào đạt được."
+  },
+  {
+   "code": "E43",
+   "kind": "claim",
+   "index": 5,
+   "label": 1,
+   "note": "AI: Đ1 nêu precision đủ lớn có thể làm máy lượng tử mạnh hơn máy cổ điển."
+  },
+  {
+   "code": "E43",
+   "kind": "correct",
+   "index": 0,
+   "label": 0,
+   "note": "AI: Có lý do thuật toán nhưng phần precision quá chung: thiếu điều kiện tăng đa thức theo đầu vào và vai trò quyết định của vật liệu/kiến trúc. Không thể thay điều kiện này bằng high enough; nên rà soát nếu rubric chỉ đòi trả lời rất khái quát."
+  },
+  {
+   "code": "E44",
+   "kind": "useful",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu trực tiếp CPA hai lần, 60%, 1619 traces và 40% hệ số lỗi."
+  },
+  {
+   "code": "E44",
+   "kind": "useful",
+   "index": 1,
+   "label": 0,
+   "note": "AI: Nói attack khác, không phải nghiên cứu imperfect PC oracle có 1619 traces."
+  },
+  {
+   "code": "E44",
+   "kind": "useful",
+   "index": 2,
+   "label": 0,
+   "note": "AI: Nói attack khôi phục toàn khóa với 15 traces, không phải nghiên cứu cần hỏi."
+  },
+  {
+   "code": "E44",
+   "kind": "useful",
+   "index": 3,
+   "label": 0,
+   "note": "AI: Nói NTT và kỹ thuật CPA chung, không nêu số liệu cần hỏi."
+  },
+  {
+   "code": "E44",
+   "kind": "claim",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Đ1 nêu CPA hai lần khôi phục 60% khóa; hiểu recover trong claim này là khôi phục một phần theo claim 2/câu trả lời, không phải full recovery."
+  },
+  {
+   "code": "E44",
+   "kind": "claim",
+   "index": 1,
+   "label": 1,
+   "note": "AI: Đ1 nêu 60%."
+  },
+  {
+   "code": "E44",
+   "kind": "claim",
+   "index": 2,
+   "label": 1,
+   "note": "AI: Đ1 nêu applied twice."
+  },
+  {
+   "code": "E44",
+   "kind": "claim",
+   "index": 3,
+   "label": 1,
+   "note": "AI: Đ1 nêu khoảng 1619 traces."
+  },
+  {
+   "code": "E44",
+   "kind": "correct",
+   "index": 0,
+   "label": 1,
+   "note": "AI: Nêu đúng tỷ lệ và số power traces trong ground truth."
+  }
+ ]
+}

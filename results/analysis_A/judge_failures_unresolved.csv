@@ -1,0 +1,8 @@
+﻿run,system,id,prompt,expected,lượt,verdict_thiếu
+kg30,graphrag,g026,useful,4.0,"0,1,2",4.0
+kg30,graphrag,q015,useful,4.0,"0,1,2",4.0
+kg30,graphrag,q061,useful,12.0,"0,1,2",12.0
+kg30,graphrag,s002,useful,12.0,"0,1,2",12.0
+kg30,vector_rag,q044,useful,4.0,"0,1,2",4.0
+kg30,vector_rag,q092,useful,4.0,"0,1,2",1.0
+noise4,langchain_rag,q051,extract_claims,-1.0,0,0.0

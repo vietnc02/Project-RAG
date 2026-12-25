@@ -1,0 +1,592 @@
+{
+ "seed": 43,
+ "source": "results/kg30",
+ "sheet_id": "560aa1cef0a1",
+ "cases": {
+  "E01": {
+   "id": "q005",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "Libsodium does not include support for any of the NIST PQC finalist algorithms.",
+    "Libsodium's 1.0.x series does not include support for any of the NIST PQC finalist algorithms."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E02": {
+   "id": "m064",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "Large post-quantum keys and signatures cause problems for 5G network slices.",
+    "Large post-quantum keys and signatures cause problems for 5G handovers.",
+    "Large post-quantum keys and signatures cause problems due to increased resource consumption.",
+    "Large post-quantum keys and signatures cause problems due to potential delays.",
+    "The handshake overhead of hash-based signature schemes is 245% to 890% relative to classical algorithms.",
+    "The handshake overhead of hash-based signature schemes is primarily due to the need to transmit signatures over multiple packets."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E03": {
+   "id": "q065",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "A Dynamic-On-Demand Key Allocation (DDKA) scheme was proposed in 2022.",
+    "The DDKA scheme is for Quantum Key Distribution Networks (QKDN).",
+    "The DDKA scheme uses Software-Defined Networking (SDN) technology.",
+    "The SDN technology is used to dynamically allocate key resources based on application requests."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E04": {
+   "id": "q049",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "In CRYSTALS-Kyber, the shared key K is derived during the encapsulation process.",
+    "The shared key K is re-encapsulated.",
+    "The shared key K is extracted in the decapsulation process.",
+    "The shared key K is re-encapsulated to establish a shared symmetric key between two parties (Alice and Bob) via two-way communication."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E05": {
+   "id": "m027",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "Experts expect cryptographically relevant quantum computers (CRQCs) to be developed by the 2030s.",
+    "NIST has standardized post-quantum algorithms.",
+    "NIST has standardized a lattice-based key encapsulation mechanism called Kyber.",
+    "Kyber is a lattice-based key encapsulation mechanism.",
+    "CRQCs will be able to break 2048-bit RSA.",
+    "NIST has standardized post-quantum algorithms in response to the development of CRQCs that can break 2048-bit RSA."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E06": {
+   "id": "q006",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "A photonic QGAN was designed",
+    "to generate classical image data",
+    "using linear optical circuits",
+    "and Fock-space encoding",
+    "implemented on a photonic processor",
+    "Quandela’s Ascella"
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E07": {
+   "id": "g034",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "The security basis of quantum cryptography relies on principles of quantum mechanics.",
+    "Traditional encryption depends on the computational complexity of mathematical problems.",
+    "There are two main categories of QKD protocols.",
+    "The two main categories of QKD protocols are Continuous Variable (CV) and Discrete Variable (DV) QKDPs.",
+    "QKD eliminates the need for cryptographic keys.",
+    "QKD uses quantum states for secure key exchange."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E08": {
+   "id": "q005",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "Libsodium does not include support for any of the NIST PQC finalist algorithms.",
+    "As of the 1.0.x series, Libsodium does not include support for any of the NIST PQC finalist algorithms."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E09": {
+   "id": "m001",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "Concerns about HNDL attacks are more urgent for security professionals.",
+    "Security professionals consider HNDL attacks a long-term threat.",
+    "Profit-motivated cybercriminals prioritize immediate returns over long-term data harvesting.",
+    "HNDL attacks target data that is highly sensitive.",
+    "HNDL attacks target data that is long-lived.",
+    "Healthcare records are prime targets for HNDL attacks.",
+    "Government classified data is a prime target for HNDL attacks."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E10": {
+   "id": "m027",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "Experts expect CRQCs capable of breaking 2048-bit RSA to emerge within the next decade.",
+    "Experts expect CRQCs capable of breaking 2048-bit RSA to emerge potentially sooner given current R&D trends.",
+    "NIST released formal post-quantum algorithm standards in August 2024.",
+    "NIST released formal post-quantum algorithm standards as part of its Post-Quantum Cryptography Standardization Initiative."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E11": {
+   "id": "q061",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "The 2022 attack on SIDH was a cryptanalytic breakthrough.",
+    "The attack demonstrated a full key recovery.",
+    "The attack used a novel application of Kani’s reducibility criterion.",
+    "The attack exploited structural weaknesses in SIDH.",
+    "The structural weaknesses included the public exposure of torsion point images.",
+    "The structural weaknesses included the use of starting elliptic curves with known endomorphism rings."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E12": {
+   "id": "g030",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "The primary threat-actor behavior before Q-Day is to accelerate their operations to take advantage of any window of insecurity.",
+    "The 'Cryptographic Time Paradox' suggests that data remains vulnerable during the transition period to post-quantum cryptography (PQC).",
+    "Threat actors might 'store (harvest) now, decrypt later' during the transition period.",
+    "Both old and new cryptographic systems are in use during the transition period."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E13": {
+   "id": "g046",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [],
+   "retrieval_stratum": "kem"
+  },
+  "E14": {
+   "id": "g021",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [],
+   "retrieval_stratum": "kem"
+  },
+  "E15": {
+   "id": "q049",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [],
+   "retrieval_stratum": "kem"
+  },
+  "E16": {
+   "id": "q061",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "The July 2022 cryptanalytic breakthrough was against SIDH/SIKE.",
+    "The breakthrough exploited public exposure of torsion point images.",
+    "The breakthrough also exploited the use of starting elliptic curves with known endomorphism rings.",
+    "Castryck and Decru applied Kani’s reducibility criterion.",
+    "Castryck and Decru used the criterion to reconstruct the secret isogeny.",
+    "Classical key recovery was achieved in approximately one hour on standard hardware."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E17": {
+   "id": "m037",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "Quantum Gaussian Mixture Models (QGMMs) use quantum states to model the likelihood of data belonging to different Gaussian distributions.",
+    "Quantum Boltzmann Machines (QBMs) represent probability distributions as quantum thermal states derived from a parameterized Hamiltonian.",
+    "QBMs leverage quantum effects like superposition and entanglement to capture complex correlations that are intractable for classical models."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E18": {
+   "id": "g043",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "Quantum computers can handle multiple calculations simultaneously using quantum states.",
+    "Classical computers operate on classical bits.",
+    "The precision in quantum state manipulation could allow quantum computers to solve problems more efficiently than classical computers.",
+    "The exact precision required for quantum computers to outperform classical ones is not yet clear.",
+    "The precision of quantum state manipulation is currently dictated by the properties of materials and architecture."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E19": {
+   "id": "q064",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "In a 2019 jamming attack against QKD, the Faraday effect was exploited.",
+    "This attack increased the quantum bit-error rate (QBER) by 7.6%",
+    "The attack effectively halted key exchange."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E20": {
+   "id": "q082",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "Encrypted data transmitted or stored today without quantum resistance faces certain retroactive decryption if quantum computers become powerful enough to break the current cryptographic schemes.",
+    "Adversaries can collect and store this data now, waiting until future quantum capabilities allow for its decryption.",
+    "This poses a significant threat to the confidentiality of long-lived data."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E21": {
+   "id": "q062",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "Ring signatures can be used in a blockchain-IoT environment.",
+    "Ring signatures can obscure the information of the sender transferring coins.",
+    "Ring signatures can be used to obscure the information of the sender transferring coins in a blockchain-IoT environment."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E22": {
+   "id": "g040",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "An FPGA accelerator with optimized NTT achieves a speed-up of up to 34.16× for Kyber.",
+    "Polynomial multiplication in Kyber is computed in the NTT domain.",
+    "Computing polynomial multiplication in the NTT domain reduces computational complexity from O(N²) to O(N log N).",
+    "The speed-up of the entire encryption and decryption process is significantly improved by computing polynomial multiplication in the NTT domain."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E23": {
+   "id": "g030",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "The primary threat-actor behavior before Q-Day is the 'Store/Harvest Now, Decrypt Later' (HNDL) approach.",
+    "The 'Store/Harvest Now, Decrypt Later' (HNDL) approach is a threat-actor behavior.",
+    "The 'Store/Harvest Now, Decrypt Later' (HNDL) approach occurs before Q-Day.",
+    "The 'Cryptographic Time Paradox' is a concept.",
+    "The 'Cryptographic Time Paradox' refers to encrypted data becoming readable once a working CRQC is built.",
+    "A working CRQC can be built decades after the data is collected.",
+    "The 'Cryptographic Time Paradox' makes the 'Store/Harvest Now, Decrypt Later' (HNDL) approach dangerous."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E24": {
+   "id": "m064",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "Large post-quantum keys and signatures can cause problems for 5G network slices.",
+    "Large post-quantum keys and signatures can cause problems for handovers.",
+    "The increased size of PQC handshake messages can exacerbate signaling congestion for mobility-related operations.",
+    "The handshake overhead of hash-based signature schemes is larger compared to classical algorithms."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E25": {
+   "id": "g028",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "MbedTLS plans to add Kyber support soon.",
+    "MbedTLS plans to add Dilithium support eventually.",
+    "MbedTLS currently supports LMS for signatures.",
+    "Crypto++ does not include NIST PQC finalists in its mainline distribution.",
+    "A fork of Crypto++ (cryptopp-pqc) has added Kyber, Dilithium, and others.",
+    "Kyber is mature.",
+    "Kyber has proven performance.",
+    "Kyber is easy to implement securely.",
+    "Dilithium is mature.",
+    "Dilithium has proven performance.",
+    "Dilithium is easy to implement securely.",
+    "Kyber and Dilithium are suitable for general-purpose deployment.",
+    "Kyber and Dilithium are attractive for large-scale systems like TLS and VPNs."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E26": {
+   "id": "g028",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "MbedTLS plans to add Kyber and Dilithium.",
+    "MbedTLS does not yet have Kyber and Dilithium implemented.",
+    "MbedTLS has strong intent to add Kyber and Dilithium.",
+    "Crypto++ does not include NIST PQC finalists in its mainline distribution as of version 8.9.",
+    "Third-party forks have added CRYSTALS-Kyber and CRYSTALS-Dilithium to Crypto++.",
+    "Kyber is likely to be implemented first in MbedTLS due to its urgency.",
+    "Kyber and Dilithium are quantum-resistant.",
+    "Kyber and Dilithium have balanced efficiency.",
+    "Kyber and Dilithium are suitable for general-purpose deployment.",
+    "Kyber and Dilithium are attractive for secure communication protocols like TLS."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E27": {
+   "id": "q065",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "A Dynamic-On-Demand Key Allocation (DDKA) scheme for QKD networks has been proposed in 2022.",
+    "The DDKA scheme is for QKD networks (QKDN).",
+    "The DDKA scheme is realized using SDN technology."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E28": {
+   "id": "m037",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "Quantum Gaussian Mixture Models (QGMMs) represent probability distributions using quantum states.",
+    "Quantum Boltzmann Machines (QBMs) describe the target distribution as a quantum thermal state derived from a parameterized Hamiltonian.",
+    "QBM uses quantum Hamiltonians to define energy functions.",
+    "QBM can capture correlations through quantum effects like superposition and entanglement.",
+    "Classical Boltzmann Machines rely on sampling methods."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E29": {
+   "id": "q082",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "Encrypted data is transmitted or stored today without quantum resistance.",
+    "The HNDL model is a model for handling encrypted data.",
+    "Quantum computers will become powerful enough to break current encryption in the future.",
+    "Retroactive decryption of current encrypted data is a risk under the HNDL model."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E30": {
+   "id": "q006",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "A photonic QGAN was designed",
+    "to generate classical image data",
+    "using linear optical circuits",
+    "and Fock-space encoding"
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E31": {
+   "id": "q064",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "The Faraday effect was exploited in a 2019 jamming attack against QKD.",
+    "This attack increased the Quantum Bit Error Rate (QBER).",
+    "This attack halted key exchange."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E32": {
+   "id": "g046",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "Research on quantum machine learning for quantum key distribution has integrated ML with QKD protocols to enhance security.",
+    "QML-based applications in 6G networks face adversarial attacks.",
+    "Adversarial attacks can target QML algorithms.",
+    "Adversarial attacks can target core functions."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E33": {
+   "id": "q068",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "Quantum key distribution (QKD) is considered provably secure against eavesdropping.",
+    "QKD leverages the principles of quantum mechanics.",
+    "The Heisenberg uncertainty principle is used in QKD.",
+    "Eavesdropping attempts introduce measurable errors.",
+    "Eavesdropping attempts disturb quantum states.",
+    "The communicating parties can detect eavesdropping attempts.",
+    "The security of the key exchange is information-theoretic.",
+    "The security of the key exchange is secure regardless of computational power."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E34": {
+   "id": "q062",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "Monero can be used in a blockchain-IoT environment.",
+    "Monero can obscure the information of the sender transferring coins.",
+    "Ring signatures are used by Monero to obscure the information of the sender transferring coins."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E35": {
+   "id": "g021",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "The improved two-step side-channel attack needs approximately 15 power traces to recover Kyber's secret key.",
+    "The hardware-friendly shuffling countermeasure for Kyber has an efficiency drop of 8.7%."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E36": {
+   "id": "m001",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [],
+   "retrieval_stratum": "kem"
+  },
+  "E37": {
+   "id": "q063",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "NV centers in diamond have long coherence times.",
+    "NV centers in diamond can operate at room temperature.",
+    "Scaling NV centers in diamond to large, controllable registers is difficult.",
+    "Precise and reliable manufacturing of NV centers in diamond is challenging."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E38": {
+   "id": "g040",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "FPGA implementations of Kyber have shown significant speedups for polynomial multiplication.",
+    "Kyber's polynomial multiplications are computed in the NTT domain.",
+    "Computing polynomial multiplications in the NTT domain reduces computational complexity from O(n²) to O(n·logn).",
+    "Reducing computational complexity from O(n²) to O(n·logn) significantly improves the speed of the entire encryption and decryption process."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E39": {
+   "id": "g034",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "The security basis of quantum cryptography relies on physics principles.",
+    "The security basis of quantum cryptography differs from traditional encryption.",
+    "The security basis of traditional encryption relies on computational complexity.",
+    "The two main categories of QKD protocols are Continuous Variable (CV) and Discrete Variable (DV) QKDPs.",
+    "QKD requires specialized hardware for implementation.",
+    "Unlike traditional key agreement, QKD requires specialized hardware for implementation."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E40": {
+   "id": "q068",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "Quantum key distribution (QKD) is considered provably secure against eavesdropping.",
+    "The security of QKD is based on the fundamental laws of physics.",
+    "The principles of quantum mechanics are used to secure QKD.",
+    "Any attempt by an eavesdropper to intercept quantum signals will introduce measurable errors.",
+    "The disturbance of quantum states by an eavesdropper can be detected.",
+    "The communicating parties can detect the disturbance of quantum states by an eavesdropper."
+   ],
+   "retrieval_stratum": "kem"
+  },
+  "E41": {
+   "id": "q015",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "The CPA attack was applied twice on Kyber with an imperfect plaintext-checking oracle.",
+    "60% of the Kyber-512 secret key was recovered.",
+    "The CPA attack was applied twice.",
+    "The cost of the attack was about 1619 power traces.",
+    "The attack was on Kyber-512."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E42": {
+   "id": "q063",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "NV centers in diamond have long coherence times.",
+    "NV centers in diamond can operate at room temperature.",
+    "NV centers in diamond are difficult to scale to large, controllable registers.",
+    "Precise and reliable manufacturing of NV centers in diamond is challenging."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E43": {
+   "id": "g043",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [
+    "Three reasons suggest quantum computers can outperform classical computers.",
+    "quantum algorithms for classically intractable problems exist.",
+    "quantum computers can achieve exponential or quadratic speedup on specific tasks.",
+    "qubits can exist in multiple states simultaneously.",
+    "the precision of quantum state manipulation is currently uncertain.",
+    "high precision of quantum state manipulation could give quantum computers more power than classical computers."
+   ],
+   "retrieval_stratum": "tot"
+  },
+  "E44": {
+   "id": "q015",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [
+    "The CPA attack was applied twice to recover the secret key of Kyber-512.",
+    "60% of the secret key of Kyber-512 was recovered.",
+    "The CPA attack was applied twice.",
+    "The cost of the attack was about 1619 power traces."
+   ],
+   "retrieval_stratum": "tot"
+  }
+ }
+}

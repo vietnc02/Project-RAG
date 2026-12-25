@@ -1,0 +1,54 @@
+\chapter{HƯỚNG DẪN CHẠY LẠI THỰC NGHIỆM}
+\label{pl:chaylai}
+
+Toàn bộ mã nguồn, dữ liệu đã xử lý (đoạn văn, chỉ mục Chroma, KG) và kết quả nằm trong kho mã của đồ án
+(\url{https://github.com/vietnc02/Project-RAG}). Cấu trúc chính:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các tệp mã nguồn chính}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y@{}}
+    \toprule
+    Tệp & Chức năng \\
+    \midrule
+    \texttt{config.py}, \texttt{common.py} & Cấu hình chung (mô hình, top-$k$, đường dẫn), kết nối LLM, embedding, vector store \\
+    \texttt{ingest.py} & PDF $\to$ đoạn văn $\to$ Chroma \\
+    \texttt{rag\_langchain.py} & LangChain RAG thuần (Vector RAG) \\
+    \texttt{rag\_selfrag.py} & LangGraph Self-RAG \\
+    \texttt{kg\_build.py} & Dựng KG từ $k$ bài \\
+    \texttt{rag\_graphrag.py} & GraphRAG local search \\
+    \texttt{compress.py} & Nén ngữ cảnh \\
+    \texttt{generate\_testset*.py} & Sinh câu hỏi để duyệt tay \\
+    \texttt{evaluate*.py} & Sinh câu trả lời và chấm điểm cho Y1--Y4 \\
+    \texttt{judge\_passes.py} & Gộp ba lượt chấm \\
+    \texttt{human\_judge.py}, \texttt{human\_audit*.py} & Phiếu chấm tay và tính đồng thuận \\
+    \texttt{run\_stage3.py} & Điều phối chạy tuần tự, có khoá và chạy tiếp \\
+    \texttt{report/stat\_utils.py} & Bootstrap, hiệu chỉnh Holm dùng chung \\
+    \texttt{app.py}, \texttt{app\_static/} & Ứng dụng hỏi đáp chạy cục bộ (máy chủ và giao diện web) \\
+    \texttt{app\_feedback.py} & Tổng hợp nhật ký sử dụng và phản hồi của người dùng thử \\
+    \texttt{evaluate\_app\_config.py} & Đánh giá cấu hình của ứng dụng trên bộ câu hỏi Y1 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\noindent Các bước chạy lại (PowerShell, Python 3.14):
+{\footnotesize
+\begin{verbatim}
+ollama pull qwen2.5:7b
+ollama pull llama3.1:8b
+ollama pull nomic-embed-text
+pip install -r requirements.txt
+python rag_langchain.py "What is a network tarpit?"   # thử hệ A
+python rag_selfrag.py   "What is a network tarpit?"   # thử hệ B
+python evaluate.py --run k4                           # Y1
+python kg_quality.py --all                            # chất lượng KG (Y3)
+python run_stage3.py --phase all                      # Y2-Y4, bộ 277 câu
+python app.py                                         # ứng dụng hỏi đáp
+python app_feedback.py                                # tổng hợp phản hồi
+python evaluate_app_config.py                         # đánh giá cấu hình
+\end{verbatim}}
+
+Lần chạy đầu, chỉ mục Chroma được giải nén từ bản đóng gói và kiểm tra mã băm SHA-256. Mỗi thư mục kết
+quả có \texttt{summary.md} (bảng tổng hợp), \texttt{run\_info.json} (phiên bản môi trường, mô hình, bộ câu
+hỏi) và điểm của từng lượt chấm.

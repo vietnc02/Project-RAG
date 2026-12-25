@@ -1,0 +1,218 @@
+{
+ "sheet_id": "bf08b6d11db1",
+ "exported_at": "2026-12-25T13:34:29.717Z",
+ "n_total": 35,
+ "n_done": 35,
+ "labels": [
+  {
+   "code": "Q001",
+   "key": "keep",
+   "label": 2,
+   "note": "Câu hỏi hợp lý nhưng cần sửa/làm rõ: trong nguồn có nhắc 'remains secure up to a bit error rate of ebit = 9.81%' (cho modified R04 protocol), không rõ có phải cùng ngưỡng bước error correction hay không."
+  },
+  {
+   "code": "Q002",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Các đoạn trích có nhắc riêng từng hệ (hash-based dựa trên hàm băm, code-based có khóa lớn), nhưng không có bảng/đoạn so sánh trực tiếp ưu và nhược điểm giữa hai hệ cho IoT."
+  },
+  {
+   "code": "Q003",
+   "key": "keep",
+   "label": 0,
+   "note": "Loại. Ngữ cảnh đã nêu nhiều thách thức nâng cấp phần cứng cho PQC (smart cards, IoT, giới hạn bộ nhớ, kích thước chữ ký vượt giới hạn UDP, tài nguyên nhúng) nên nhãn unanswerable không khớp."
+  },
+  {
+   "code": "Q004",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn chỉ nhắc 'patient investors' có thể lưu trữ hồ sơ tài chính/khóa ví để bẻ khóa sau Q-Day, không phân tích cụ thể tác động/hệ quả hay biện pháp giảm thiểu đối với nhóm này."
+  },
+  {
+   "code": "Q005",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Các đoạn trích chỉ mô tả tính chất chung của lattice-based (Dilithium, NTT-based), không nêu lợi ích của việc tích hợp error detection schemes với phương pháp đề xuất cho Dilithium và Raccoon."
+  },
+  {
+   "code": "Q006",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn chỉ nêu chung việc mở rộng seed thành chuỗi bit ngẫu nhiên có thể chứng nhận (certifiably random) và QRNG cho mật mã/QKD, thiếu ví dụ ứng dụng cụ thể của certifiable randomness trong điện toán lượng tử."
+  },
+  {
+   "code": "Q007",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn chỉ ghi 'By late 2023, Botan had added implementation...' mà không nêu rõ số phiên bản cụ thể của Botan triển khai SPHINCS+."
+  },
+  {
+   "code": "Q008",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn chỉ nói chung VQAs/QAOA có thể dùng trong kỷ nguyên fault-tolerant và tính linh hoạt trên NISQ, không so sánh lợi thế cụ thể của QAOA so với các VQA khác ở kỷ nguyên fault-tolerant."
+  },
+  {
+   "code": "Q009",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn mô tả cấu trúc và ưu điểm của binomial codes cho trạng thái bosonic, nhưng không cung cấp ngưỡng tỷ lệ lỗi cụ thể khiến mã này mất hiệu lực trong QKD."
+  },
+  {
+   "code": "Q010",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn có mục '3.9 NECTEC key management' và hình/bảng so sánh chung, nhưng phần trích không nêu rõ các giao thức chính được dùng và cơ chế xác thực/chuyển giao khóa của NECTEC."
+  },
+  {
+   "code": "Q011",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn nhắc đến iMessage PQ3 (automatic upgrade) và tầm quan trọng chung của cryptographic inventory, nhưng không nêu rủi ro cụ thể khi chuyển đổi lên PQ3 cho iMessage mà thiếu inventory."
+  },
+  {
+   "code": "Q012",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn chỉ liệt kê gạch đầu dòng chung về tích hợp PQC transition với DevSecOps pipelines (dẫn nguồn HashiCorp, 2025), không có các bước chi tiết hoặc quy trình thực hiện cụ thể."
+  },
+  {
+   "code": "Q013",
+   "key": "keep",
+   "label": 0,
+   "note": "Loại. Nguồn đã trả lời trực tiếp ước tính tài nguyên của Gidney & Ekerå ('approximately one million noisy qubits with one week of runtime' / 'less than a million physical qubits in less than a week') nên không còn là unanswerable."
+  },
+  {
+   "code": "Q014",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn có nhắc mức phạt GDPR chung và rủi ro bảo hiểm, nhưng không đưa ra hệ quả pháp lý hay án lệ cụ thể cho doanh nghiệp không xử lý rủi ro lượng tử trước khi có chuẩn mới."
+  },
+  {
+   "code": "Q015",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn định nghĩa layerwise training giúp giảm barren plateaus và công thức phương sai gradient nói chung, nhưng không định lượng/nêu rõ tác động cụ thể của layerwise training lên phương sai gradient trong mạch sâu."
+  },
+  {
+   "code": "Q016",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn đưa ra công thức hàm chi phí của non-weighted subspace VQE, nhưng không so sánh ưu/nhược điểm với weighted subspace VQE về tài nguyên tính toán và độ chính xác."
+  },
+  {
+   "code": "Q017",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn nêu công thức phân bố Poisson tổng quát cho tín hiệu QKD và ý tưởng trạng thái mồi nhử (vacuum, weak decoy), nhưng không nêu phân bố số photon cụ thể dùng cho phương pháp Vacuum+Weak."
+  },
+  {
+   "code": "Q018",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn nói về adversarial perturbation tổng quát và vòng lặp huấn luyện trên dữ liệu nhiễu trong QML cho 6G, nhưng không nêu tên kỹ thuật nhiễu đối nghịch cụ thể tích hợp vào mạch lượng tử."
+  },
+  {
+   "code": "Q019",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn nhắc đến các tấn công side-channel vào CRYSTALS-Kyber nói chung (CPA, deep learning, masking), không liệt kê các tấn công side-channel cụ thể nhắm vào bước Fujisaki-Okamoto (FO) transform."
+  },
+  {
+   "code": "Q020",
+   "key": "keep",
+   "label": 0,
+   "note": "Loại. Nguồn đã nêu trực tiếp số lượng vết nguồn (power traces) của tấn công hai bước cải tiến: '[11, 15] × 60 = [660, 900]' (và 'when the number of power traces is no less than 15, all the experimental attacks are successful')."
+  },
+  {
+   "code": "Q021",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn cung cấp bảng tham số và ước tính tổng quát cho RSA-2048, nhưng không có số shots kỳ vọng khi dùng superposition mask che 50% không gian đầu ra."
+  },
+  {
+   "code": "Q022",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Các đoạn trích chủ yếu là phần giới thiệu, tóm tắt mục tiêu khảo sát và bảng viết tắt, chưa đưa ra phân tích cụ thể sự khác biệt về hiệu quả và hiệu năng giữa mã hóa tiền/hậu lượng tử trong 5G IoT."
+  },
+  {
+   "code": "Q023",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn chỉ xác nhận thuật toán HFRA vượt trội hơn chiến lược tái cân bằng định kỳ/ngưỡng theo kiểm định Fisher-Pitman, không nêu các yếu tố thị trường (chi phí giao dịch, thanh khoản...) ảnh hưởng đến hiệu năng."
+  },
+  {
+   "code": "Q024",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Các đoạn trích không hề chứa số liệu hay so sánh về độ trễ, năng lượng và khả năng mở rộng của framework của Maddali so với công cụ AI cổ điển."
+  },
+  {
+   "code": "Q025",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Không có đoạn trích nào nêu các loại tấn công cụ thể mà giao thức xác thực của Selvi et al. [126] có thể chống lại."
+  },
+  {
+   "code": "Q026",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn định nghĩa lookup, phaseup và đưa bảng tổng quát về chi phí Toffoli theo ký hiệu, nhưng không đủ thông tin cụ thể để tính tổng chi phí Toffoli cho đúng 1000 lookup và 500 phaseup."
+  },
+  {
+   "code": "Q027",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn nhấn mạnh tầm quan trọng và nguyên lý chung của crypto-agility (Algorithmic Substitutability), nhưng không liệt kê các bước/biện pháp cụ thể để cưỡng chế thực thi algorithm agility chống HNDL."
+  },
+  {
+   "code": "Q028",
+   "key": "keep",
+   "label": 0,
+   "note": "Loại. Đoạn trích từ 'Variational quantum algorithms' đã nêu rõ tên phương pháp thêm từng phần tử một cách thích ứng cho hóa học lượng tử: 'ADAPT-VQE'."
+  },
+  {
+   "code": "Q029",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn chỉ mô tả khung minimax đối nghịch ở mức khái niệm (generator/discriminator, gradient lượng tử), không cung cấp các bước huấn luyện chi tiết của mô hình QuGAN để phòng thủ trong mạng 6G."
+  },
+  {
+   "code": "Q030",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn có nhắc đến kiểm thử bằng bộ công cụ chuẩn (NIST, Diehard), nhưng không nêu kỹ thuật hiệu chuẩn (calibration) và giám sát (monitoring) liên tục cụ thể cho QRNG."
+  },
+  {
+   "code": "Q031",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn nhắc đến so sánh hiệu năng trên ARM Cortex-M3/RPi3 và kích thước khóa lớn của PQC, nhưng không có kết luận rõ ràng trong đoạn trích về hệ mật nào phù hợp nhất cho thiết bị ít bộ nhớ và vì sao."
+  },
+  {
+   "code": "Q032",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn nêu tính chất BQP-complete và khả năng tăng tốc hàm mũ của quantum matrix inversion (kèm QRAM), nhưng không liệt kê các ứng dụng cụ thể trong kỷ nguyên NISQ."
+  },
+  {
+   "code": "Q033",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn chỉ mô tả riêng lẻ Wolfram Quantum và TensorFlow Quantum (nhận xét Strawberry Fields hạn chế cho discrete-variable), thiếu so sánh đầy đủ cả 4 nền tảng để chọn ra nền tảng toàn diện nhất."
+  },
+  {
+   "code": "Q034",
+   "key": "keep",
+   "label": 2,
+   "note": "Giữ, cần sửa. Câu hỏi tự tính được trực tiếp từ công thức: với n = 2048 và s = 10 thì n/2 + ⌈n/(2s)⌉ = 1024 + ⌈2048/20⌉ = 1024 + 103 = 1127 qubits. Ngoài ra, phần 'Thông tin cần nhưng chưa tìm thấy' ghi thiếu n là sai vì đề đã cho N dài 2048 bit."
+  },
+  {
+   "code": "Q035",
+   "key": "keep",
+   "label": 1,
+   "note": "Giữ. Nguồn không hề nhắc đến thuật toán PQC cụ thể mà DigiCert đang dùng để cấp chứng chỉ thử nghiệm."
+  }
+ ]
+}

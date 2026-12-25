@@ -1,0 +1,46 @@
+% ---------------- LỜI CẢM ƠN ----------------
+\chuongkhongso{LỜI CẢM ƠN}
+\dien{[Sinh viên tự viết lời cảm ơn: giảng viên hướng dẫn, gia đình, bạn bè\ldots{} Độ dài khoảng 100--150 từ.]}
+
+\clearpage
+% ---------------- TÓM TẮT ----------------
+\chuongkhongso{TÓM TẮT NỘI DUNG ĐỒ ÁN}
+
+Mô hình ngôn ngữ lớn (LLM) có thể sinh ra nội dung không có căn cứ (hallucination), nhất là khi
+được hỏi về tài liệu chuyên ngành mà mô hình chưa từng thấy. Sinh văn bản tăng cường truy xuất (RAG)
+giảm vấn đề này bằng cách đưa các đoạn tài liệu liên quan vào ngữ cảnh của LLM. Nhiều biến thể của RAG
+được đề xuất, như Self-RAG tự kiểm tra câu trả lời, GraphRAG truy xuất qua đồ thị tri thức (Knowledge
+Graph, KG) hay nén ngữ cảnh trước khi sinh. Tuy nhiên, phần lớn kết quả công bố dùng mô hình lớn chạy
+trên đám mây. Câu hỏi đặt ra cho người cần triển khai trên tài liệu riêng, với một GPU phổ thông và mô
+hình 7--8 tỉ tham số, là các biến thể này còn mang lại lợi ích hay không.
+
+Đồ án xây dựng và đánh giá bốn nội dung trên kho 95 bài báo khoa học tiếng Anh, chạy hoàn toàn cục
+bộ bằng Ollama (sinh câu trả lời: \texttt{qwen2.5:7b}; chấm điểm: \texttt{llama3.1:8b}; embedding:
+\texttt{nomic-embed-text}): (1) LangChain RAG thuần so với LangGraph Self-RAG; (2) GraphRAG so với
+Vector RAG trên KG dựng từ 30 bài chủ đề lượng tử; (3) KG dựng từ 10, 20, 30 bài có đủ cho GraphRAG
+hay không; (4) nén ngữ cảnh của GraphRAG. Bộ câu hỏi được sinh tự động rồi duyệt tay (Y2--Y4: 277 câu,
+gồm 254 câu có đáp án và 23 câu ngoài kho). Mỗi câu trả lời được LLM-judge chấm ba lượt; mọi chênh
+lệch được báo kèm khoảng tin cậy bootstrap ghép cặp và hiệu chỉnh Holm; judge được đối chiếu với người
+chấm.
+
+Kết quả chính: Self-RAG xấp xỉ bằng prompt giảm tỉ lệ hallucination ở câu multi-hop chủ yếu nhờ từ
+chối nhiều hơn, đổi lại số câu trả lời đúng giảm và số lần gọi LLM tăng khoảng tám lần; từ chối theo ngưỡng cosine
+cho đánh đổi tương đương với chi phí thấp hơn nhiều. GraphRAG truy xuất kém chính xác hơn Vector RAG có
+ý nghĩa thống kê, còn độ đúng của câu trả lời chưa đủ bằng chứng để phân biệt. KG đáp ứng được câu hỏi
+về chính các bài nó chứa, nhưng không bù được phần tài liệu còn thiếu; điểm yếu chung là quan hệ trích
+xuất bởi mô hình 7B. Nén passage khoảng 25\% token giữ được faithfulness theo tiêu chí
+non-inferiority, còn nén mô tả KG làm hệ từ chối nhiều hơn. Judge 8B có mức đồng thuận thấp với người
+chấm ($\kappa \approx 0{,}2$), nên chỉ phù hợp cho so sánh tương đối. Từ các kết quả này, đồ án đưa ra
+khuyến nghị triển khai và xây dựng một ứng dụng hỏi đáp chạy cục bộ theo đúng cấu hình đó, trả lời kèm đoạn
+nguồn và thu phản hồi của người dùng thử.
+
+\vspace{-2pt}
+\begin{flushright}
+\setstretch{1}
+\begin{tabular}{c}
+\textbf{Sinh viên thực hiện}\\
+\textit{(Ký và ghi rõ họ tên)}\\[1.3cm]
+Nguyễn Cường Việt
+\end{tabular}
+\end{flushright}
+\clearpage

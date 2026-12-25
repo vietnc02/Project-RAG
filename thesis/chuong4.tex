@@ -1,0 +1,633 @@
+\chapter{KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ}
+\label{ch:ketqua}
+
+Chương này trình bày kết quả của bốn nội dung Y1--Y4 (mục~\ref{sec:y1}--\ref{sec:y4}), độ tin cậy của
+LLM-judge so với người chấm (mục~\ref{sec:judge}) và các khuyến nghị triển khai rút ra từ kết quả
+(mục~\ref{sec:khuyennghi}). Trừ khi ghi chú khác, mọi số liệu là điểm gộp ba lượt chấm của judge; khoảng
+trong ngoặc vuông là CI 95\%; ``có ý nghĩa'' nghĩa là còn ý nghĩa thống kê sau hiệu chỉnh Holm. Chênh lệch
+tỉ lệ được ghi bằng điểm phần trăm (đpt).
+
+\section{Y1: LangChain RAG thuần và LangGraph Self-RAG}
+\label{sec:y1}
+
+\subsection{Kết quả chính}
+
+Bảng~\ref{tab:y1main} và Hình~\ref{fig:y1main} trình bày ba chỉ số chính cùng answer correctness và tỉ lệ
+từ chối của hai hệ trên 144 câu hỏi của Y1 (top-$k = 4$). Cả hai hệ đều từ chối đúng 23/23 câu ngoài kho.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả Y1 theo loại câu hỏi (top-$k = 4$)}
+  \label{tab:y1main}
+  \small\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    Loại câu & Hệ & Faithfulness & Relevancy & Hallucination & Correctness & Từ chối \\
+    \midrule
+    \multirow{2}{*}{Single-hop ($n=86$)} & RAG thuần & 0,893 & 0,756 & 27,9\% & 86,0\% & 8,1\% \\
+                                          & Self-RAG  & 0,911 & 0,742 & 30,2\% & 84,9\% & 9,3\% \\
+    \midrule
+    \multirow{2}{*}{Multi-hop ($n=35$)}  & RAG thuần & 0,800 & 0,702 & 71,4\% & 82,9\% & 14,3\% \\
+                                          & Self-RAG  & 0,828 & 0,417 & 37,1\% & 48,6\% & 48,6\% \\
+    \midrule
+    \multirow{2}{*}{Tất cả ($n=121$)}    & RAG thuần & 0,868 & 0,740 & 40,5\% & 85,1\% & 9,9\% \\
+                                          & Self-RAG  & 0,895 & 0,648 & 32,2\% & 74,4\% & 20,7\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig3_main_k4}
+  \caption{Ba chỉ số chính của Y1 theo loại câu hỏi, thanh lỗi là CI 95\%}
+  \label{fig:y1main}
+\end{figure}
+
+Bảng~\ref{tab:y1paired} cho chênh lệch ghép cặp Self-RAG $-$ RAG thuần. Ở câu single-hop, không chỉ số nào
+khác biệt đủ để phân biệt hai hệ. Ở câu multi-hop, Self-RAG giảm tỉ lệ hallucination 34,3\,đpt và giảm
+answer relevancy 0,285, cả hai có ý nghĩa.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chênh lệch ghép cặp Self-RAG $-$ RAG thuần ở Y1 (họ 8 so sánh)}
+  \label{tab:y1paired}
+  \small
+  \begin{tabular}{@{}llrcc@{}}
+    \toprule
+    Loại câu & Chỉ số & $\Delta$ & CI 95\% & Có ý nghĩa \\
+    \midrule
+    \multirow{3}{*}{Single-hop} & Faithfulness ($n=77$) & $+0{,}016$ & $[-0{,}022;\ +0{,}059]$ & không \\
+                                & Answer relevancy & $-0{,}014$ & $[-0{,}049;\ +0{,}019]$ & không \\
+                                & Hallucination & $+2{,}3$ đpt & $[-7{,}0;\ +11{,}6]$ & không \\
+    \midrule
+    \multirow{3}{*}{Multi-hop}  & Faithfulness ($n=18$) & $+0{,}012$ & $[-0{,}035;\ +0{,}066]$ & không \\
+                                & Answer relevancy & $-0{,}285$ & $[-0{,}420;\ -0{,}162]$ & \textbf{có} \\
+                                & Hallucination & $-34{,}3$ đpt & $[-51{,}4;\ -17{,}1]$ & \textbf{có} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Giảm hallucination thực chất hay do từ chối nhiều hơn?}
+
+Tỉ lệ hallucination được tính trên mọi câu hỏi, nên một hệ từ chối nhiều sẽ có ít câu trả lời có thể chứa
+claim sai. Ở câu multi-hop, Self-RAG từ chối 48,6\% số câu có đáp án, so với 14,3\% của RAG thuần. Ba phân
+tích sau cho thấy phần lớn mức giảm hallucination đến từ việc từ chối:
+\begin{itemize}
+  \item \textbf{Chỉ tính câu có trả lời}, tỉ lệ hallucination ở multi-hop là 72,2\% (Self-RAG) so với 83,3\%
+        (RAG thuần), chênh lệch nhỏ hơn nhiều so với 37,1\% và 71,4\% trên toàn bộ câu.
+  \item \textbf{Trên tập giao} 95 câu mà cả hai hệ đều trả lời (77 single-hop, 18 multi-hop), không chỉ số
+        nào khác biệt có ý nghĩa: hallucination ở multi-hop chênh $-16{,}7$\,đpt $[-38{,}9;\ +5{,}6]$, answer
+        correctness như nhau (94,4\%), answer relevancy gần như trùng nhau (0,812 và 0,811). Tập giao là
+        nhóm được chọn theo hành vi của hệ, nên chỉ dùng để giải thích, không đại diện cho toàn bộ câu hỏi.
+  \item \textbf{Số câu đúng và có căn cứ không tăng}: trong 13 câu RAG thuần trả lời đúng mà Self-RAG từ chối,
+        12 câu là multi-hop. Answer correctness ở multi-hop giảm từ 82,9\% xuống 48,6\%.
+\end{itemize}
+Answer relevancy của Self-RAG giảm cũng vì cùng lý do: câu từ chối có relevancy bằng 0, còn relevancy tính
+trên câu đã trả lời của hai hệ gần như bằng nhau (0,822 và 0,817).
+
+\subsection{So sánh với baseline từ chối theo ngưỡng cosine}
+
+Nếu lợi ích chính của Self-RAG là từ chối, một cách đơn giản hơn là cho RAG thuần từ chối khi độ tương đồng
+cosine của đoạn tốt nhất thấp hơn một ngưỡng $\tau$. Bảng~\ref{tab:y1threshold} so sánh hai cách ở cùng độ
+phủ (tỉ lệ câu có đáp án được trả lời) và Hình~\ref{fig:riskcov} vẽ đường rủi ro theo độ phủ khi thay đổi
+$\tau$. Ở cùng độ phủ, RAG thuần kèm ngưỡng có rủi ro thấp hơn Self-RAG ở single-hop và cao hơn ở
+multi-hop, số câu đúng và có căn cứ gần như nhau, trong khi chỉ cần một lần gọi LLM và độ trễ trung bình
+10,6\,giây so với 26,3\,giây của Self-RAG.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Self-RAG và RAG thuần + ngưỡng cosine ở cùng độ phủ. Rủi ro: \% câu đã trả lời bị sai hoặc có
+           claim không được hỗ trợ}
+  \label{tab:y1threshold}
+  \small
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    Loại câu & Hệ & Độ phủ & Rủi ro & Số câu đúng, có căn cứ \\
+    \midrule
+    \multirow{2}{*}{Single-hop ($n=86$)} & Self-RAG & 90,7\% & 37,2\% & 49 \\
+                                          & RAG thuần + ngưỡng & 90,7\% & 33,3\% & 52 \\
+    \midrule
+    \multirow{2}{*}{Multi-hop ($n=35$)}  & Self-RAG & 51,4\% & 72,2\% & 5 \\
+                                          & RAG thuần + ngưỡng & 51,4\% & 77,8\% & 4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig10_risk_coverage}
+  \caption{Đường rủi ro -- độ phủ của RAG thuần khi thay đổi ngưỡng cosine; các điểm là hai hệ không dùng
+           ngưỡng}
+  \label{fig:riskcov}
+\end{figure}
+
+\subsection{Các thí nghiệm phụ}
+
+\begin{itemize}
+  \item \textbf{Trả lời không truy xuất (closed-book)}: khi không có ngữ cảnh, \texttt{qwen2.5:7b} trả lời
+        đúng 31,5\% câu single-hop và 53,8\% câu multi-hop (trên 92 và 65 câu của Y1--Y2), thấp hơn nhiều
+        so với RAG thuần (86,0\% và 82,9\%). Truy xuất là cần thiết, nhất là với câu hỏi chi tiết một đoạn.
+  \item \textbf{Top-$k = 8$}: tăng số đoạn lên 8 làm answer correctness của RAG thuần tăng 5,8\,đpt
+        $[+0{,}8;\ +11{,}6]$, nhưng không còn ý nghĩa sau hiệu chỉnh Holm (30 so sánh). Lần chạy $k = 8$ chỉ
+        chấm một lượt, nên phép so sánh dùng lượt chấm đầu tiên của cả hai cấu hình.
+  \item \textbf{Ngữ cảnh nhiễu}: thêm 4 đoạn ngẫu nhiên vào ngữ cảnh (chạy một lượt chấm) cho cùng xu hướng:
+        ở câu multi-hop, Self-RAG có tỉ lệ hallucination 25,7\% so với 74,3\% của RAG thuần, đổi lại answer
+        relevancy chỉ 0,368 so với 0,725.
+\end{itemize}
+
+\textbf{Kết luận Y1.} Với mô hình 7B, Self-RAG xấp xỉ bằng prompt không cải thiện chất lượng câu trả lời ở
+câu single-hop. Ở câu multi-hop, hệ này giảm hallucination chủ yếu bằng cách từ chối nhiều hơn: số câu
+trả lời đúng giảm, answer relevancy giảm, số lần gọi LLM tăng khoảng 8 lần. Từ chối theo ngưỡng cosine
+đạt đánh đổi rủi ro -- độ phủ tương đương với chi phí thấp hơn nhiều.
+
+\section{Y2: GraphRAG và Vector RAG}
+\label{sec:y2}
+
+\subsection{Kết quả trên 254 câu có đáp án}
+
+Bảng~\ref{tab:y2main} so sánh GraphRAG và Vector RAG trên KG30 và 30 bài, với bộ 277 câu. GraphRAG có
+retrieval precision thấp hơn có ý nghĩa ($-0{,}075$). Faithfulness của GraphRAG thấp hơn 0,043 với CI không
+chứa 0, nhưng không qua hiệu chỉnh Holm ($p^{\text{Holm}} = 0{,}067$). Answer correctness, tỉ lệ
+hallucination và tỉ lệ từ chối chưa đủ bằng chứng để phân biệt hai hệ. Cả hai hệ đều từ chối đúng 23/23
+câu ngoài kho.
+
+\begin{table}[htbp]
+  \centering
+  \caption{GraphRAG và Vector RAG trên 30 bài, 254 câu có đáp án (Holm cho 15 so sánh của
+           Bảng~\ref{tab:y3vector})}
+  \label{tab:y2main}
+  \small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccrcc@{}}
+    \toprule
+    Chỉ số & Vector RAG & GraphRAG & $\Delta$ & CI 95\% & Có ý nghĩa \\
+    \midrule
+    Retrieval precision & 0,506 & 0,435 & $-0{,}075$ & $[-0{,}107;\ -0{,}041]$ & \textbf{có} \\
+    Faithfulness ($n=186$) & 0,871 & 0,834 & $-0{,}043$ & $[-0{,}074;\ -0{,}012]$ & không \\
+    Hallucination & 37,4\% & 42,1\% & $+4{,}7$ đpt & $[-2{,}8;\ +11{,}8]$ & không \\
+    Answer correctness & 79,5\% & 74,4\% & $-5{,}1$ đpt & $[-11{,}0;\ +1{,}2]$ & không \\
+    Từ chối & 15,0\% & 20,1\% & $+5{,}1$ đpt & $[0{,}0;\ +10{,}2]$ & không \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Theo loại câu, GraphRAG có retrieval precision cao hơn ở câu multi-hop (0,574) so với single-hop (0,397),
+vì câu multi-hop chứa nhiều thực thể được khớp với KG; nhưng tỉ lệ hallucination ở câu multi-hop cũng cao
+(67,3\% so với 35,2\%).
+
+\subsection{Chỉ số truy xuất không qua judge}
+
+Để kết luận về truy xuất không phụ thuộc vào judge, đồ án tính bổ sung các chỉ số theo thứ hạng dựa trên
+\emph{gold chunk}, tức đoạn văn được dùng để sinh câu hỏi (Bảng~\ref{tab:retrieval}): hit@4 (có ít nhất một
+gold chunk trong 4 đoạn), recall@4 (tỉ lệ gold chunk lấy được; câu multi-hop cần đủ cả hai đoạn), MRR và
+nDCG@4. Do một câu hỏi có thể được trả lời từ đoạn văn khác ngoài gold chunk, các chỉ số này là cận dưới.
+Trên 62 câu có đáp án của bộ ban đầu, GraphRAG truy xuất được gold chunk ít hơn đáng kể so với Vector RAG
+(hit@4 54,8\% so với 79,0\%), nhất quán với kết quả retrieval precision do judge chấm. Ở Y1, tăng top-$k$ từ 4 lên 8 làm hit tăng từ 77,7\% lên
+85,1\%, chủ yếu nhờ câu multi-hop (recall 0,586 lên 0,714).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chỉ số truy xuất theo gold chunk (không qua judge)}
+  \label{tab:retrieval}
+  \small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llrcccc@{}}
+    \toprule
+    Cấu hình & Hệ & $n$ & Hit@$k$ & Recall@$k$ & MRR & nDCG@$k$ \\
+    \midrule
+    \multirow{2}{*}{Y2: 30 bài, $k=4$} & Vector RAG & 62 & 79,0\% & 0,685 & 0,585 & 0,580 \\
+                                        & GraphRAG   & 62 & 54,8\% & 0,387 & 0,413 & 0,352 \\
+    \midrule
+    \multirow{2}{*}{Y1: 95 bài, RAG thuần} & $k=4$ & 121 & 77,7\% & 0,723 & 0,604 & 0,611 \\
+                                            & $k=8$ & 121 & 85,1\% & 0,802 & 0,615 & 0,641 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Đối chiếu với nhãn của người chấm}
+
+Trên 40 câu hỏi (80 câu trả lời) do người chấm đánh giá mù, nhãn của người cho kết luận rõ hơn judge về
+độ đúng: GraphRAG trả lời đúng 42,5\% so với 62,5\% của Vector RAG, chênh $-20$\,đpt $[-35;\ -5]$, trong
+khi judge cho 85\% và 80\% (chênh $+5$\,đpt $[-7{,}5;\ +20]$, không phân biệt được). Về đoạn hữu ích, cả
+người và judge đều cho GraphRAG thấp hơn (người: 18,8\% so với 30,6\%; judge: 50,7\% so với 61,4\%), dù
+giá trị tuyệt đối khác nhau đáng kể. Về faithfulness, hai nguồn nhãn ngược chiều: theo người chấm, GraphRAG
+có căn cứ hơn (0,980 so với 0,922); theo judge thì ngược lại (0,847 so với 0,911). Các câu hỏi này thuộc bộ 85 câu ban đầu;
+độ lệch giữa judge và người được phân tích ở mục~\ref{sec:judge}.
+
+\textbf{Kết luận Y2.} Với local search và KG trích bởi mô hình 7B, GraphRAG truy xuất kém chính xác hơn
+Vector RAG có ý nghĩa thống kê. Về chất lượng câu trả lời, judge không phân biệt được hai hệ; nhãn của người
+chấm trên mẫu nhỏ hơn nghiêng về Vector RAG. Kết quả này phù hợp với nhận định của Han và cộng
+sự~\cite{han2025ragvsgraphrag} rằng GraphRAG không vượt trội đồng đều so với RAG thông thường, và lợi thế
+của nó phụ thuộc vào chất lượng KG.
+
+\section{Y3: Đồ thị tri thức theo số bài \texorpdfstring{$k$}{k}}
+\label{sec:y3}
+
+\subsection{Cấu trúc và chất lượng KG}
+
+Bảng~\ref{tab:y3struct} cho cấu trúc của ba KG và Hình~\ref{fig:growth} cho đường tăng trưởng khi thêm từng
+bài. Mỗi bài mới vẫn mang thêm khoảng 280--330 thực thể; chỉ khoảng 12\% thực thể và 2,4\% quan hệ xuất
+hiện ở từ hai bài trở lên. KG chưa đạt trạng thái bão hoà ở 30 bài: số thực thể tăng gần tuyến tính theo
+số bài, phù hợp với hành vi kiểu định luật Heaps~\cite{heaps1978} của từ vựng chuyên ngành.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cấu trúc KG theo số bài}
+  \label{tab:y3struct}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    & KG10 & KG20 & KG30 \\
+    \midrule
+    Số thực thể & 3\,274 & 5\,702 & 8\,352 \\
+    Số quan hệ & 3\,252 & 6\,160 & 9\,337 \\
+    Thực thể trung bình mỗi bài & 327,4 & 285,1 & 278,4 \\
+    Thực thể xuất hiện ở $\ge 2$ bài & 8,1\% & 11,2\% & 12,5\% \\
+    Quan hệ xuất hiện ở $\ge 2$ bài & 0,8\% & 1,9\% & 2,4\% \\
+    Bậc trung bình & 1,99 & 2,16 & 2,24 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{y3_fig1_growth}
+  \caption{Số thực thể, quan hệ (a) và tỉ lệ liên kết giữa các bài (b) theo số bài trong KG}
+  \label{fig:growth}
+\end{figure}
+
+Chất lượng KG được đo trên bộ chuẩn của 62 câu ban đầu (Hình~\ref{fig:coverage}). Với câu hỏi trong phạm
+vi KG, độ phủ thực thể khoảng 90\% ở cả ba KG, nhưng chỉ khoảng 40\% quan hệ cần thiết có cạnh trực tiếp
+trong KG (37--42\%); sau khi hiệu chỉnh theo kiểm tra tay, còn 32\%, 32\% và 37\%. Trong 40 cạnh được kiểm
+tra tay mỗi KG, 82,5\%, 87,5\% và 90\% nói đúng quan hệ chuẩn: cạnh đã có thì phần lớn đúng, nhưng nhiều
+quan hệ không được trích ra. Fact retention khoảng 55--57\% ở cả ba KG. Như vậy điểm yếu của KG đến từ mô
+hình trích xuất 7B, không phụ thuộc vào số bài.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{y3_fig2_coverage}
+  \caption{Độ phủ thực thể (a) và độ đầy đủ quan hệ (b) của KG10, KG20, KG30 trên bộ chuẩn 62 câu}
+  \label{fig:coverage}
+\end{figure}
+
+\subsection{Chất lượng câu trả lời theo \texorpdfstring{$k$}{k}}
+
+Bảng~\ref{tab:y3answer} cho kết quả của GraphRAG trên các tập câu khác nhau. Với câu hỏi trong phạm vi
+KG (mọi bài nguồn thuộc $k$ bài), answer correctness gần như không đổi theo $k$ (74--76\%). Trên toàn bộ
+254 câu, KG nhỏ trả lời đúng ít hơn nhiều vì không có tài liệu nguồn của phần lớn câu hỏi; khi đó hệ từ
+chối nhiều hơn (50,8\% ở KG10), nhưng vẫn trả lời đúng khoảng 26--34\% số câu ngoài phạm vi, chủ yếu nhờ
+kiến thức có sẵn của mô hình.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chất lượng câu trả lời của GraphRAG theo $k$}
+  \label{tab:y3answer}
+  \small
+  \begin{tabular}{@{}llrcccc@{}}
+    \toprule
+    Tập câu & KG & $n$ & Retr. precision & Faithfulness & Correctness & Từ chối \\
+    \midrule
+    \multirow{3}{*}{Trong phạm vi KG} & KG10 & 83 & 0,368 & 0,862 & 74,7\% & 20,5\% \\
+                                      & KG20 & 161 & 0,406 & 0,857 & 76,4\% & 20,5\% \\
+                                      & KG30 & 254 & 0,435 & 0,834 & 74,4\% & 20,1\% \\
+    \midrule
+    \multirow{3}{*}{Toàn bộ câu có đáp án} & KG10 & 254 & 0,336 & 0,809 & 41,7\% & 50,8\% \\
+                                           & KG20 & 254 & 0,394 & 0,833 & 61,0\% & 35,8\% \\
+                                           & KG30 & 254 & 0,435 & 0,834 & 74,4\% & 20,1\% \\
+    \midrule
+    \multirow{2}{*}{Ngoài phạm vi KG} & KG10 & 171 & 0,321 & 0,749 & 25,7\% & 65,5\% \\
+                                      & KG20 & 93 & 0,371 & 0,742 & 34,4\% & 62,4\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{KG có đủ hay không: kiểm định non-inferiority}
+
+Để trả lời ``$k$ bài có đủ hay không'', đồ án so sánh ghép cặp answer correctness của KG$k$ với KG30 trên
+cùng tập câu cố định, với biên non-inferiority 10\,đpt (Bảng~\ref{tab:y3ni}). Kết quả được kiểm tra trên
+cả ba thứ tự bài.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chênh lệch answer correctness KG$k$ $-$ KG30 và kết luận non-inferiority (biên $-10$\,đpt)}
+  \label{tab:y3ni}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}l l C C C@{}}
+    \toprule
+    Tập câu & So sánh & Thứ tự gốc & Thứ tự o1 & Thứ tự o2 \\
+    \midrule
+    S10 & KG10 $-$ KG30 & $+3{,}6$ $[-3{,}6;\ +10{,}8]$ \newline $n=83$, đạt & $+2{,}9$ $[-2{,}9;\ +8{,}6]$ \newline $n=70$, đạt & $+11{,}8$ $[+4{,}4;\ +20{,}6]$ \newline $n=68$, đạt \\
+    S20 & KG20 $-$ KG30 & $+3{,}1$ $[-0{,}6;\ +6{,}8]$ \newline $n=161$, đạt & $+1{,}3$ $[-3{,}2;\ +5{,}7]$ \newline $n=157$, đạt & $+4{,}0$ $[-0{,}7;\ +8{,}6]$ \newline $n=152$, đạt \\
+    \addlinespace
+    Toàn bộ & KG10 $-$ KG30 & $-32{,}7$ $[-39{,}4;\ -26{,}0]$ \newline $n=254$, kém hơn có ý nghĩa & -- & -- \\
+    Toàn bộ & KG20 $-$ KG30 & $-13{,}4$ $[-18{,}5;\ -8{,}3]$ \newline $n=254$, kém hơn có ý nghĩa & -- & -- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Với câu hỏi về chính các bài mà KG chứa, KG10 và KG20 đạt non-inferiority so với KG30 ở cả ba thứ tự bài.
+Ở thứ tự o2, KG10 còn trả lời đúng hơn KG30 trên S10 ($+11{,}8$\,đpt, có ý nghĩa), có thể do KG nhỏ ít thực
+thể gây nhiễu khi khớp câu hỏi. Ngược lại, với câu hỏi về cả chủ đề 30 bài, KG10 và KG20 kém hơn KG30 có ý
+nghĩa và không đạt non-inferiority. Kết quả trên bộ 277 câu chặt chẽ hơn so với bộ 85 câu ban đầu: trước
+đây S10 chỉ có 15 câu nên không kết luận được cho KG10.
+
+\subsection{So sánh với Vector RAG trong cùng \texorpdfstring{$k$}{k} bài}
+
+Sự phụ thuộc vào phạm vi tài liệu có phải là đặc điểm riêng của KG? Để kiểm tra, Vector RAG cũng được
+giới hạn chỉ truy xuất trong cùng $k$ bài (Bảng~\ref{tab:y3vector}, Hình~\ref{fig:y3vector}). Answer
+correctness của Vector RAG giảm theo $k$ giống hệt GraphRAG (79,5\% $\to$ 43,3\% khi giảm từ 30 xuống 10
+bài), và ở mọi $k$ hai hệ không khác biệt có ý nghĩa về độ đúng. Retrieval precision của GraphRAG thấp hơn
+có ý nghĩa ở cả ba $k$. Như vậy sự phụ thuộc vào phạm vi tài liệu đến từ việc thiếu tài liệu nguồn, không
+phải đặc điểm của KG.
+
+\begin{table}[htbp]
+  \centering
+  \caption{GraphRAG $-$ Vector RAG theo $k$, 254 câu có đáp án (một họ Holm 15 so sánh)}
+  \label{tab:y3vector}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    $k$ & \multicolumn{2}{c}{Answer correctness} & \multicolumn{2}{c}{Retrieval precision} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+        & Vector / Graph & $\Delta$ [CI 95\%] & Vector / Graph & $\Delta$ [CI 95\%] \\
+    \midrule
+    10 & 43,3\% / 41,7\% & $-1{,}6$ $[-6{,}7;\ +3{,}5]$ & 0,382 / 0,336 & $-0{,}047$ $[-0{,}077;\ -0{,}017]$* \\
+    20 & 63,4\% / 61,0\% & $-2{,}4$ $[-7{,}5;\ +3{,}1]$ & 0,456 / 0,394 & $-0{,}072$ $[-0{,}105;\ -0{,}040]$* \\
+    30 & 79,5\% / 74,4\% & $-5{,}1$ $[-11{,}0;\ +1{,}2]$ & 0,506 / 0,435 & $-0{,}075$ $[-0{,}107;\ -0{,}041]$* \\
+    \bottomrule
+    \multicolumn{5}{@{}l}{\footnotesize * có ý nghĩa sau hiệu chỉnh Holm.}
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{s3_y3_graph_vs_vector}
+  \caption{Answer correctness (a) và retrieval precision (b) của GraphRAG và Vector RAG khi chỉ truy xuất
+           trong $k$ bài}
+  \label{fig:y3vector}
+\end{figure}
+
+\textbf{Kết luận Y3.} KG dựng từ $k$ bài đủ cho câu hỏi về chính $k$ bài đó (đạt non-inferiority với biên
+10\,đpt ở $k = 10$ và $k = 20$, trên cả ba thứ tự bài), nhưng không đủ cho câu hỏi về cả chủ đề. Điểm yếu
+chung ở mọi $k$ là quan hệ: chỉ khoảng 32--37\% quan hệ cần thiết có trong KG sau hiệu chỉnh. Thêm bài vào
+KG mở rộng phạm vi trả lời được, còn cải thiện chất lượng quan hệ cần một mô hình trích xuất tốt hơn.
+
+\section{Y4: Nén ngữ cảnh cho GraphRAG}
+\label{sec:y4}
+
+\subsection{Token reduction và chất lượng}
+
+Bảng~\ref{tab:y4main} cho kết quả bốn chế độ trên 254 câu có đáp án. Cả ba chế độ nén đều đạt mục tiêu
+giảm 19--53\% số token ngữ cảnh: nén KG giảm 22,6\%, nén đoạn văn 25,2\%, nén cả hai 47,8\%. Cả bốn chế
+độ đều từ chối đúng 23/23 câu ngoài kho.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả Y4 trên 254 câu có đáp án}
+  \label{tab:y4main}
+  \small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Chế độ & Token & Giảm & Faithfulness & Correctness & Ctx. recall & Relevancy & Từ chối \\
+    \midrule
+    Gốc (base) & 1\,527 & -- & 0,863 & 74,0\% & 0,708 & 0,663 & 20,1\% \\
+    Nén KG & 1\,181 & 22,6\% & 0,856 & 70,9\% & 0,722 & 0,628 & 24,4\% \\
+    Nén đoạn văn & 1\,143 & 25,2\% & 0,863 & 70,5\% & 0,687 & 0,650 & 22,4\% \\
+    Nén cả hai & 797 & 47,8\% & 0,849 & 68,9\% & 0,699 & 0,623 & 25,2\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Faithfulness có được giữ nguyên?}
+
+Hình~\ref{fig:y4} và Bảng~\ref{tab:y4ni} cho chênh lệch ghép cặp so với ngữ cảnh gốc. Theo tiêu chí
+non-inferiority với biên 0,05, nén KG và nén đoạn văn \emph{giữ được} faithfulness: cận dưới CI lần lượt
+là $-0{,}038$ và $-0{,}024$. Nén cả hai chưa đạt: cận dưới $-0{,}052$, vượt biên non-inferiority. Trên bộ 85 câu
+ban đầu, không chế độ nào đạt; với bộ 277 câu, khoảng tin cậy hẹp lại đủ để kết luận cho hai chế độ nén
+một phần.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chênh lệch nén $-$ gốc (Holm cho 21 so sánh của ba chế độ)}
+  \label{tab:y4ni}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+    \toprule
+    Chỉ số & Nén KG & Nén đoạn văn & Nén cả hai \\
+    \midrule
+    Faithfulness & $-0{,}015$ $[-0{,}038;\ +0{,}007]$ \newline đạt non-inferiority & $+0{,}001$ $[-0{,}024;\ +0{,}026]$ \newline đạt non-inferiority & $-0{,}023$ $[-0{,}052;\ +0{,}005]$ \newline chưa đạt \\
+    Answer correctness & $-3{,}1$ $[-6{,}3;\ 0{,}0]$ & $-3{,}5$ $[-6{,}3;\ -0{,}8]$ & $-5{,}1$ $[-9{,}1;\ -1{,}6]$ \\
+    Context recall & $+1{,}4$ $[-0{,}4;\ +3{,}2]$ & $-2{,}1$ $[-3{,}9;\ -0{,}2]$ & $-1{,}0$ $[-3{,}2;\ +1{,}3]$ \\
+    Answer relevancy & $-0{,}035$ $[-0{,}060;\ -0{,}012]$* & $-0{,}013$ $[-0{,}034;\ +0{,}006]$ & $-0{,}040$ $[-0{,}070;\ -0{,}012]$ \\
+    Từ chối (câu có đáp án) & $+4{,}3$ $[+1{,}6;\ +7{,}1]$* & $+2{,}4$ $[0{,}0;\ +4{,}7]$ & $+5{,}1$ $[+2{,}0;\ +8{,}7]$* \\
+    \bottomrule
+    \multicolumn{4}{@{}l}{\footnotesize Correctness, context recall, từ chối tính bằng đpt. * có ý nghĩa sau hiệu chỉnh Holm.}
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{s3_y4_compression}
+  \caption{Chênh lệch nén $-$ gốc của ba chế độ; đường đứt là biên non-inferiority của faithfulness}
+  \label{fig:y4}
+\end{figure}
+
+Thay đổi rõ nhất khi nén là \textbf{tỉ lệ từ chối}: nén KG làm hệ từ chối thêm 4,3\,đpt và nén cả hai thêm
+5,1\,đpt ở câu có đáp án, cả hai có ý nghĩa. Context recall của chế độ nén KG không giảm, tức thông tin
+cần thiết vẫn còn trong ngữ cảnh; điều này gợi ý rằng mô hình từ chối vì ngữ cảnh KG bị cắt ngắn trông
+``thiếu'' hơn, phù hợp với quan sát về ngữ cảnh đủ của Joren và cộng sự~\cite{joren2025sufficient}. Tuy
+nhiên, context recall không đổi chưa đủ để khẳng định nguyên nhân; cần một thí nghiệm khôi phục phần bị
+cắt để kiểm chứng. Answer correctness giảm 3--5\,đpt ở cả ba chế độ, CI không chứa 0 ở nén đoạn văn và nén
+cả hai, nhưng không qua hiệu chỉnh Holm.
+
+\subsection{So sánh với cách nén đơn giản}
+
+Để tách tác động của tiêu chí chọn khỏi tác động của việc rút ngắn ngữ cảnh, mỗi chế độ nén được so sánh
+với hai baseline có \emph{cùng ngân sách token}: xoá ngẫu nhiên và cắt đầu (giữ phần đầu của mỗi đoạn văn
+hoặc các dòng KG đầu tiên). Token reduction của mỗi baseline lệch so với chế độ tương ứng không quá
+0,4\,đpt. Bảng~\ref{tab:y4chon} trình bày chênh lệch ghép cặp theo câu hỏi trên 254 câu có đáp án.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chọn theo độ liên quan $-$ baseline cùng ngân sách token (254 câu có đáp án, Holm cho 24 so sánh)}
+  \label{tab:y4chon}
+  \footnotesize\setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash\hsize=0.9\hsize}X
+      >{\raggedright\arraybackslash\hsize=0.9\hsize}X >{\raggedright\arraybackslash\hsize=1.3\hsize}X
+      >{\raggedright\arraybackslash\hsize=0.9\hsize}X@{}}
+    \toprule
+    Cặp so sánh & Correctness (đpt) & Ctx. recall (đpt) & Faithfulness & Từ chối (đpt) \\
+    \midrule
+    Nén KG $-$ ngẫu nhiên & $+0{,}8$ \newline $[-2{,}4;\ +3{,}9]$ & $+0{,}2$ \newline $[-1{,}4;\ +1{,}8]$ & $+0{,}005$ \newline $[-0{,}019;\ +0{,}030]$ & $+0{,}4$ \newline $[-2{,}0;\ +2{,}8]$ \\
+    Nén KG $-$ cắt đầu & $0{,}0$ \newline $[-2{,}8;\ +2{,}8]$ & $+1{,}3$ \newline $[-0{,}1;\ +2{,}9]$ & $+0{,}003$ \newline $[-0{,}019;\ +0{,}026]$ & $-0{,}4$ \newline $[-2{,}8;\ +2{,}0]$ \\
+    Nén đoạn văn $-$ ngẫu nhiên & $+3{,}1$ \newline $[-0{,}8;\ +7{,}1]$ & $+3{,}2$ \newline $[+0{,}9;\ +5{,}5]$ & $+0{,}028$ \newline $[+0{,}003;\ +0{,}055]$ & $-3{,}5$ \newline $[-6{,}7;\ -0{,}8]$ \\
+    Nén đoạn văn $-$ cắt đầu & $+3{,}5$ \newline $[-0{,}4;\ +7{,}5]$ & $+4{,}8$ \newline $[+2{,}0;\ +7{,}5]$* & $+0{,}033$ \newline $[+0{,}006;\ +0{,}062]$ & $-3{,}5$ \newline $[-7{,}1;\ -0{,}4]$ \\
+    Nén cả hai $-$ ngẫu nhiên & $+8{,}3$ \newline $[+2{,}8;\ +13{,}8]$ & $+5{,}4$ \newline $[+2{,}7;\ +8{,}2]$* & $+0{,}041$ \newline $[+0{,}007;\ +0{,}074]$ & $-7{,}1$ \newline $[-11{,}4;\ -2{,}8]$* \\
+    Nén cả hai $-$ cắt đầu & $+4{,}3$ \newline $[-0{,}4;\ +9{,}1]$ & $+6{,}8$ \newline $[+4{,}0;\ +9{,}8]$* & $+0{,}014$ \newline $[-0{,}018;\ +0{,}046]$ & $-3{,}1$ \newline $[-7{,}1;\ +0{,}8]$ \\
+    \bottomrule
+    \multicolumn{5}{@{}p{\linewidth}@{}}{\footnotesize Giá trị dương ở correctness, context recall, faithfulness
+    và âm ở tỉ lệ từ chối nghiêng về cách chọn theo độ liên quan. * có ý nghĩa thống kê sau hiệu chỉnh Holm.}
+  \end{tabularx}
+\end{table}
+
+Kết quả khác nhau giữa hai thành phần của ngữ cảnh:
+\begin{itemize}
+  \item \textbf{Đoạn văn: tiêu chí chọn có tác động.} Ở nén đoạn văn và nén cả hai, chọn câu theo độ liên quan
+        cho context recall cao hơn 3,2--6,8\,đpt so với cả hai baseline; ba trong bốn chênh lệch này có ý nghĩa
+        thống kê sau hiệu chỉnh Holm. Faithfulness cao hơn và tỉ lệ từ chối thấp hơn theo cùng chiều. Chênh lệch
+        lớn nhất ở mức nén cả hai so với xoá ngẫu nhiên: answer correctness cao hơn 8,3\,đpt và tỉ lệ từ chối
+        thấp hơn 7,1\,đpt. So với ngữ cảnh gốc, xoá ngẫu nhiên cả hai thành phần làm faithfulness giảm $0{,}069$
+        và answer correctness giảm 13,4\,đpt (cả hai có ý nghĩa thống kê, Holm cho 70 so sánh), trong khi chọn
+        theo độ liên quan làm hai chỉ số này giảm $0{,}023$ và 5,1\,đpt.
+  \item \textbf{Mô tả KG: tiêu chí chọn không có tác động phát hiện được.} Ba cách chọn cho kết quả tương
+        đương ở mọi chỉ số (chênh lệch không quá 1,3\,đpt, không chênh lệch nào có ý nghĩa thống kê). Cả ba
+        đều làm tỉ lệ từ chối tăng 3,9--4,7\,đpt so với ngữ cảnh gốc. Do đó, mức tăng tỉ lệ từ chối gắn với
+        việc rút ngắn mô tả KG, không phụ thuộc vào dòng nào được giữ lại.
+\end{itemize}
+
+Hai mức nén nhẹ hơn của chế độ nén cả hai cho thấy đánh đổi theo mức nén. Ở mức giảm 26,7\% token,
+faithfulness được giữ nguyên ($+0{,}002$ $[-0{,}022;\ +0{,}026]$, đạt non-inferiority), không chỉ số nào giảm
+có ý nghĩa thống kê và answer correctness giảm 1,6\,đpt. Ở mức giảm 38,8\% token, faithfulness vẫn đạt
+non-inferiority ($-0{,}009$ $[-0{,}034;\ +0{,}016]$), nhưng tỉ lệ từ chối tăng 5,1\,đpt (có ý nghĩa thống kê).
+Chênh lệch faithfulness giảm dần theo mức nén ($+0{,}002$; $-0{,}009$; $-0{,}023$), và ở mức 47,8\% cận dưới
+của khoảng tin cậy vượt biên non-inferiority ($-0{,}052$ so với $-0{,}05$).
+
+Các baseline và hai mức nén thêm được chấm một lượt trên 192 câu bổ sung và ba lượt trên 62 câu ban đầu. Do
+ba lượt chấm ở temperature 0 cho kết quả gần như trùng nhau (mục~\ref{sec:judge}), khác biệt về số lượt chấm
+không ảnh hưởng đến kết luận.
+
+\subsection{Đối chiếu với người chấm}
+
+Trên 30 cặp câu trả lời (ngữ cảnh gốc và nén cả hai) do người chấm, faithfulness giảm từ 1,000 xuống
+0,987, chênh $-0{,}013$ $[-0{,}033;\ 0{,}000]$, đạt non-inferiority. Ngữ cảnh nén mất khoảng 10\% ý của đáp
+án chuẩn (context recall $-0{,}097$ $[-0{,}150;\ -0{,}047]$), nhưng tỉ lệ ý bắt buộc được câu trả lời nêu ra
+gần như không đổi (0,497 và 0,488). Theo người chấm, chỉ 20\% câu trả lời nêu đủ ý bắt buộc, trong khi judge
+cho đúng 90\%.
+
+\textbf{Kết luận Y4.} Cả ba mức nén đạt mục tiêu giảm 19--53\% token. Nén KG (22,6\%) và nén đoạn văn
+(25,2\%) giữ được faithfulness theo tiêu chí non-inferiority; nén cả hai (47,8\%) chưa chứng minh được
+theo judge, nhưng đạt theo người chấm trên 30 cặp. Nén làm tăng tỉ lệ từ chối ở câu có đáp án, rõ nhất khi
+nén mô tả KG. Ở phần đoạn văn, chọn câu theo độ liên quan giữ được nhiều thông tin hơn so với xoá ngẫu nhiên
+hoặc cắt đầu ở cùng ngân sách token; ở phần mô tả KG, tiêu chí chọn không tạo khác biệt.
+
+\section{Độ tin cậy của LLM-judge}
+\label{sec:judge}
+
+\subsection{Mức đồng thuận với người chấm}
+
+Bảng~\ref{tab:kappa} tổng hợp mức đồng thuận giữa judge \texttt{llama3.1:8b} và người chấm. Ở mọi nhãn,
+$\kappa$ chỉ ở mức rất thấp đến thấp (0,13--0,23). Chiều lệch nhất quán qua bốn nội dung:
+\begin{itemize}
+  \item \textbf{Judge khắt khe khi kiểm tra claim}: judge gắn nhãn hallucination cho 59,8\% câu trả lời,
+        người chấm chỉ 17,4\%. Trong 20 câu single-hop của Y1 bị judge gắn hallucination, người chấm chỉ
+        đồng ý 2 câu; 18 câu còn lại có mọi claim được ngữ cảnh hỗ trợ. Faithfulness trung bình theo
+        người là 0,942, theo judge là 0,816.
+  \item \textbf{Judge dễ dãi khi chấm độ đúng và đoạn hữu ích}: judge cho đúng 93,9\% câu trả lời, người chấm
+        68,9\%; ở câu multi-hop của Y2, judge cho đúng 87,5\% so với 35\% của người, vì judge chấp nhận câu
+        trả lời chỉ nêu một phần đáp án. Judge đánh giá 55,9\% đoạn là hữu ích, người chấm 24,8\%.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mức đồng thuận giữa judge và người chấm}
+  \label{tab:kappa}
+  \small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llrcccc@{}}
+    \toprule
+    Mẫu & Nhãn & $n$ & Người & Judge & Đồng ý & $\kappa$ [CI 95\%] \\
+    \midrule
+    \multirow{3}{*}{Y2} & Đoạn hữu ích & 311 & 24,8\% & 55,9\% & 54,0\% & 0,13 $[0{,}04;\ 0{,}23]$ \\
+         & Câu trả lời đúng & 80 & 52,5\% & 82,5\% & 62,5\% & 0,23 $[0{,}06;\ 0{,}39]$ \\
+         & Hallucination & 72 & 18,1\% & 47,2\% & 59,7\% & 0,17 $[-0{,}02;\ 0{,}34]$ \\
+    \midrule
+    \multirow{2}{*}{Y1--Y4} & Hallucination & 132 & 17,4\% & 59,8\% & 54,5\% & 0,19 $[0{,}10;\ 0{,}30]$ \\
+         & Câu trả lời đúng & 132 & 68,9\% & 93,9\% & 73,5\% & 0,21 $[0{,}07;\ 0{,}35]$ \\
+    \bottomrule
+    \multicolumn{7}{@{}l}{\footnotesize $n$: số đoạn (nhãn đoạn hữu ích) hoặc số câu trả lời; Y2: 80 câu trả lời của 40 câu hỏi.}
+  \end{tabular}
+\end{table}
+
+\subsection{Judge thứ hai khác họ}
+
+Để xác định chiều lệch trên là đặc điểm riêng của Llama hay chung cho judge cỡ nhỏ, 80 câu trả lời Y2 đã có
+nhãn người được chấm lại bằng một judge thuộc họ mô hình khác, \texttt{mistral:7b-instruct-v0.3} (lượng tử Q4\_K\_M), với cùng
+prompt, cùng cách tính và cùng câu trả lời (không sinh lại), một lượt ở temperature 0 (320 lần gọi judge, 4
+lần lỗi). Mọi cặp so sánh dùng chung một tập mục có đủ ba nhãn (Bảng~\ref{tab:judge2}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Đồng thuận giữa người chấm, Llama và Mistral trên 80 câu trả lời Y2 ($\kappa$ [CI 95\%])}
+  \label{tab:judge2}
+  \small\setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{@{}Y r C C C C@{}}
+    \toprule
+    Nhãn & $n$ & Tỉ lệ ``có'' \newline (người / Llama / Mistral) & $\kappa$ người -- Llama & $\kappa$ người -- Mistral & $\kappa$ Llama -- Mistral \\
+    \midrule
+    Đoạn hữu ích & 307 & 25 / 55 / 63\% & 0,14 & 0,14 & 0,45 $[0{,}35;\ 0{,}55]$ \\
+    Câu trả lời đúng & 80 & 53 / 83 / 85\% & 0,23 & 0,22 & 0,82 $[0{,}61;\ 0{,}96]$ \\
+    Có ý không được hỗ trợ & 72 & 18 / 47 / 22\% & 0,17 & 0,10 & 0,20 $[0{,}00;\ 0{,}40]$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Mức đồng thuận giữa hai judge cao hơn rõ rệt so với mức đồng thuận của mỗi judge với người chấm: gần như hoàn
+toàn về độ đúng ($\kappa = 0{,}82$) và trung bình về đoạn hữu ích ($\kappa = 0{,}45$), trong khi mỗi judge
+chỉ đạt $\kappa$ 0,14--0,23 với người. Như vậy, xu hướng \emph{dễ dãi khi chấm độ đúng và đoạn hữu ích} là chung
+cho cả hai judge 7--8B, không phải đặc điểm riêng của Llama. Ngược lại, xu hướng \emph{khắt khe khi kiểm tra
+claim} chỉ xuất hiện ở Llama: Mistral gắn nhãn hallucination cho 22\% câu trả lời, gần với tỉ lệ 18\% của người
+chấm, dù mức đồng thuận theo từng câu với người vẫn thấp ($\kappa = 0{,}10$).
+
+Khi so sánh hai hệ trên cùng 40 câu hỏi, cả ba nguồn nhãn đều cho retrieval precision của GraphRAG thấp hơn
+Vector RAG (người $-0{,}12$; Llama $-0{,}11$; Mistral $-0{,}08$); với cỡ mẫu này, chỉ chênh lệch theo nhãn người
+có ý nghĩa thống kê sau hiệu chỉnh Holm. Về answer correctness, cả hai judge cho chênh lệch $+5$\,đpt, còn người
+chấm cho GraphRAG thấp hơn 20\,đpt. Do đó, kết luận ``judge không phân biệt được hai hệ về độ đúng'' ở
+mục~\ref{sec:y2} không phụ thuộc vào lựa chọn judge, nhưng vẫn khác với đánh giá của người chấm.
+
+\subsection{Độ nhất quán của người chấm}
+
+Để biết phần bất đồng có bao nhiêu do chính người chấm, 10 câu trả lời của Y2 được chấm lại mù. Nhãn
+``câu trả lời đúng'' ổn định ở mức trung bình giữa hai lần ($\kappa = 0{,}40$), nhưng nhãn ``đoạn hữu ích'' thay đổi
+nhiều: tỉ lệ đoạn hữu ích tăng từ 15\% lên 62,5\% và $\kappa$ giữa hai lần chỉ 0,19. Tiêu chí ``đoạn có
+giúp suy ra đáp án'' vốn mơ hồ khi đáp án gồm nhiều ý, nên retrieval precision là chỉ số kém tin cậy nhất,
+kể cả khi do người chấm. Đồ án chỉ có một người chấm, nên chưa đo được mức đồng thuận giữa hai người.
+
+\subsection{Lỗi của judge và tính độc lập của ba lượt chấm}
+
+Không có prompt nào vượt cửa sổ ngữ cảnh 4\,096 token (prompt dài nhất khoảng 2\,250 token). Ở Y3, 3--5\%
+lần gọi judge bị lỗi, chủ yếu ở prompt chấm đoạn hữu ích, do Ollama huỷ lần sinh khi judge lặp token; lỗi
+cũng xuất hiện ở prompt rất ngắn (tách claim, vài trăm token), nên không thể quy cho ngữ cảnh dài. Sau khi
+thử lại, còn khoảng 1\% lần gọi thiếu kết luận; các mục này bị loại khỏi mẫu số. Trên bộ câu hỏi ban đầu
+của Y2, phân tích độ nhạy (coi mục thiếu là 0 hoặc là 1) không làm đổi kết luận về retrieval precision. Ở temperature 0, ba lượt chấm cho điểm gần như
+trùng nhau, và câu nào lỗi thì thường lỗi ở cả ba lượt; do đó ba lượt chấm chủ yếu xác nhận tính tất định
+của judge, không phải ba phép đo độc lập.
+
+\textbf{Hệ quả.} Giá trị tuyệt đối của tỉ lệ hallucination và answer correctness do judge 8B chấm không đáng
+tin; so sánh tương đối giữa hai hệ trên cùng câu hỏi đáng tin hơn vì chiều lệch của judge giống nhau cho cả
+hai hệ, nhưng vẫn có ngoại lệ (faithfulness ở Y2 cho kết luận ngược chiều giữa judge và người). Vì vậy, các
+kết luận chính của đồ án được đối chiếu với nhãn của người chấm ở những chỗ có thể.
+
+\section{Thảo luận và khuyến nghị triển khai}
+\label{sec:khuyennghi}
+
+Tổng hợp bốn nội dung, một quan sát chung là các thành phần ``thông minh'' do mô hình nhỏ đảm nhiệm (tự
+đánh giá của Self-RAG, trích xuất KG của GraphRAG, judge) đều là điểm yếu của hệ. Từ đó, đồ án đưa ra bảy
+khuyến nghị cho người xây dựng hệ hỏi đáp trên tài liệu riêng với GPU 6--8\,GB và mô hình 7--8B:
+\begin{enumerate}
+  \item \textbf{Dùng Vector RAG thuần làm mặc định.} RAG thuần cho answer correctness cao nhất trong các hệ được
+        thử, chỉ một lần gọi LLM; tăng top-$k$ từ 4 lên 8 có xu hướng tăng độ đúng.
+  \item \textbf{Từ chối theo ngưỡng cosine thay cho Self-RAG xấp xỉ bằng prompt.} Hai cách cho đánh đổi rủi
+        ro -- độ phủ tương đương, nhưng ngưỡng cosine không tốn thêm lần gọi LLM và dễ điều chỉnh theo nhu cầu.
+  \item \textbf{Chỉ dùng KG khi KG chứa đủ tài liệu liên quan, và cải thiện trích xuất quan hệ trước khi thêm
+        bài.} KG đủ cho câu hỏi về chính các bài nó chứa; nhưng với mô hình trích xuất 7B, chỉ khoảng một
+        phần ba quan hệ cần thiết có trong KG.
+  \item \textbf{Nén đoạn văn khoảng 25\% nếu cần giảm chi phí; tránh nén mô tả KG.} Nén đoạn văn giữ được
+        faithfulness; nén mô tả KG làm hệ từ chối nhiều hơn. Nén cả hai (khoảng 48\%) chỉ nên dùng khi tốc độ
+        quan trọng hơn độ đúng. Khi nén đoạn văn, chọn câu theo độ liên quan với câu hỏi thay vì cắt đầu hay
+        xoá ngẫu nhiên: cách chọn này giữ context recall cao hơn 3--7\,đpt ở cùng ngân sách token.
+  \item \textbf{Cảnh giác với câu multi-hop và câu thuộc chủ đề nhưng nguồn không có trong kho.} Đây là hai nhóm
+        có tỉ lệ hallucination cao nhất; ở câu ngoài phạm vi, mô hình vẫn trả lời bằng kiến thức có sẵn thay
+        vì từ chối.
+  \item \textbf{Ưu tiên nâng cấp mô hình sinh trước khi làm truy xuất phức tạp hơn.} Các kiến trúc phức tạp
+        không bù được giới hạn của mô hình 7B, vì chính mô hình này thực hiện các bước bổ sung.
+  \item \textbf{Chỉ dùng judge 8B cho so sánh tương đối và kiểm chứng bằng người chấm.} Mức đồng thuận
+        $\kappa \approx 0{,}2$ không đủ để báo cáo giá trị tuyệt đối.
+\end{enumerate}

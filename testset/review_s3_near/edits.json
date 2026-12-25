@@ -1,0 +1,12 @@
+{
+  "u3008": {
+    "question": "What numerical QBER threshold do QKD networks use to decide whether the key-establishment process proceeds from error estimation to the error correction step?",
+    "ground_truth": "I cannot find the answer in the provided documents.",
+    "edit_basis": "human_review_note: ebit = 9,81% (giao thức ba trạng thái / R04, bài ngoài 30 bài) là giới hạn an toàn của giao thức, không phải ngưỡng vận hành của bước error correction; câu hỏi nêu rõ ngưỡng QBER để chuyển sang bước error correction"
+  },
+  "u3013": {
+    "question": "What is the minimum number of qubits required for the n/2 + ⌈n/(2s)⌉ register if the integer N is 2048 bits long and s is set to 10?",
+    "ground_truth": "With n = 2048 and s = 10, the register needs n/2 + ⌈n/(2s)⌉ = 1024 + ⌈2048/20⌉ = 1024 + 103 = 1127 qubits.",
+    "edit_basis": "human_review_note: câu hỏi tính được trực tiếp từ công thức trong nguồn (n = 2048, s = 10), nên chuyển thành câu có đáp án single-hop, gold chunk là đoạn trang 14 của bài Gidney"
+  }
+}

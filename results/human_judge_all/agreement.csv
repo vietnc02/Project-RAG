@@ -1,0 +1,4 @@
+﻿nhãn,n_labels,n_answers,human_pos,judge_pos,agreement,agreement_ci95,kappa,kappa_ci95,mức (Landis & Koch)
+Passage hữu ích (retrieval precision),311,78,0.248,0.559,0.54,"[0.476, 0.603]",0.132,"[0.041, 0.231]",rất thấp
+Câu trả lời đúng (answer correctness),80,80,0.525,0.825,0.625,"[0.512, 0.725]",0.225,"[0.058, 0.391]",thấp
+Có ý không được hỗ trợ (hallucination),72,72,0.181,0.472,0.597,"[0.486, 0.708]",0.165,"[-0.02, 0.342]",rất thấp

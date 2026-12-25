@@ -1,0 +1,87 @@
+{
+ "seed": 44,
+ "source": "results/kg30",
+ "sheet_id": "60b9e9fb2613",
+ "cases": {
+  "R01": {
+   "id": "g016",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [],
+   "orig_code": "H09"
+  },
+  "R02": {
+   "id": "g011",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [],
+   "orig_code": "H18"
+  },
+  "R03": {
+   "id": "g037",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [],
+   "orig_code": "H14"
+  },
+  "R04": {
+   "id": "s006",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [],
+   "orig_code": "H05"
+  },
+  "R05": {
+   "id": "s006",
+   "type": "single",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [],
+   "orig_code": "H07"
+  },
+  "R06": {
+   "id": "q007",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [],
+   "orig_code": "H16"
+  },
+  "R07": {
+   "id": "g016",
+   "type": "multihop",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [],
+   "orig_code": "H01"
+  },
+  "R08": {
+   "id": "s001",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [],
+   "orig_code": "H35"
+  },
+  "R09": {
+   "id": "q092",
+   "type": "single",
+   "system": "vector_rag",
+   "n_passages": 4,
+   "claims": [],
+   "orig_code": "H27"
+  },
+  "R10": {
+   "id": "m003",
+   "type": "multihop",
+   "system": "graphrag",
+   "n_passages": 4,
+   "claims": [],
+   "orig_code": "H02"
+  }
+ }
+}
