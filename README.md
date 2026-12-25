@@ -47,6 +47,8 @@ trong khi cả hai từ chối đúng 23/23 câu ngoài kho của bộ chính. �
 
 Phân tích bổ sung theo bài báo: `thesis/so_lieu/y1_selfrag_trangthai.py` (Self-RAG từ chối ở bước nào) và
 `thesis/so_lieu/y2_thucthe_pho_bien.py` (giả thuyết thực thể phổ biến lấn át bước chọn đoạn; thêm `--did`).
+Chỉ số truy xuất theo gold chunk (hit@4, recall@4, MRR, nDCG@4) của Ý 2 trên 254 câu có đáp án:
+`thesis/so_lieu/y2_truyxuat_gold.py` (GraphRAG thấp hơn Vector RAG ở cả bốn chỉ số, ví dụ recall@4 0,488 so với 0,683).
 
 ## Mục lục
 - [Chạy nhanh](#chạy-nhanh-sau-khi-clone-repo) · [Môi trường](#môi-trường) · [Cấu trúc repo](#cấu-trúc-repo) · [Dữ liệu](#dữ-liệu-chunks--chroma-có-trong-repo)

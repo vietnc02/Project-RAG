@@ -1,10 +1,10 @@
-\chapter{TRIỂN KHAI THỰC TẾ VÀ ĐÁNH GIÁ CỦA NGƯỜI DÙNG}
+\chapter{TRIỂN KHAI ỨNG DỤNG HỎI ĐÁP CỤC BỘ}
 \label{ch:trienkhai}
 
 Các chương trước so sánh các kiến trúc RAG trong điều kiện thí nghiệm. Chương này trình bày việc đưa cấu
 hình được khuyến nghị thành một ứng dụng hỏi đáp dùng được trên máy tính cá nhân
-(mục~\ref{sec:app-thietke}--\ref{sec:app-chucnang}), kết quả kiểm thử (mục~\ref{sec:app-kiemthu}) và đánh giá
-của người dùng thử (mục~\ref{sec:app-nguoidung}).
+(mục~\ref{sec:app-thietke}--\ref{sec:app-chucnang}), kết quả kiểm thử (mục~\ref{sec:app-kiemthu}) và cơ chế thu
+phản hồi của người dùng (mục~\ref{sec:app-nguoidung}).
 
 \section{Mục tiêu và lựa chọn cấu hình}
 \label{sec:app-thietke}
@@ -31,7 +31,7 @@ Cấu hình của ứng dụng lấy trực tiếp từ các khuyến nghị ở
         mục~\ref{sec:app-danhgiacauhinh}.
 \end{itemize}
 
-\subsection{Đánh giá cấu hình trên bộ câu hỏi Y1}
+\section{Đánh giá cấu hình trên bộ câu hỏi Y1}
 \label{sec:app-danhgiacauhinh}
 
 Do Y4 chỉ đánh giá nén trên GraphRAG, cấu hình của ứng dụng được đánh giá riêng. Câu trả lời được sinh bằng chính
@@ -43,10 +43,10 @@ $\tau = 0{,}76$ được áp dụng khi tổng hợp, dựa trên độ tương 
   \centering
   \caption{Cấu hình của ứng dụng trên 144 câu Y1 (chỉ số tính trên 121 câu có đáp án)}
   \label{tab:app-cauhinh}
-  \small\setlength{\tabcolsep}{2.5pt}
+  \small\setlength{\tabcolsep}{4.5pt}
   \begin{tabular}{@{}lcccccc@{}}
     \toprule
-    Cấu hình & Giảm token & Faithfulness & Correctness & Ctx.\ recall & Từ chối & Gọi LLM \\
+    Cấu hình & \tieude{Giảm\\token} & Faithfulness & Correctness & \tieude{Context\\recall} & Từ chối & Gọi LLM \\
     \midrule
     Không nén & -- & 0,866 & 86,0\% & 0,796 & 9,9\% & 144 \\
     Không nén, $\tau = 0{,}76$ & -- & 0,866 & 86,0\% & 0,796 & 9,9\% & 127 \\
@@ -96,7 +96,7 @@ dài quá 1\,000 ký tự hoặc dữ liệu không hợp lệ bị từ chối.
 \section{Chức năng}
 \label{sec:app-chucnang}
 
-Giao diện (\dien{[chèn ảnh chụp màn hình giao diện: \texttt{hinh/app\_giaodien.png}]}) gồm:
+Giao diện của ứng dụng (Hình~\ref{fig:app}) gồm:
 \begin{itemize}
   \item Ô nhập câu hỏi, các câu hỏi mẫu, lựa chọn số đoạn truy xuất (4, 6, 8), ngưỡng $\tau$ và nén đoạn văn.
   \item Kết quả: trạng thái (``Đã trả lời'' hoặc ``Không tìm thấy trong tài liệu''), câu trả lời, lý do từ chối,
@@ -107,6 +107,14 @@ Giao diện (\dien{[chèn ảnh chụp màn hình giao diện: \texttt{hinh/app\
         chắc), đoạn nguồn có giúp kiểm tra hay không, và nhận xét.
 \end{itemize}
 Hướng dẫn cài đặt và sử dụng được viết trong \texttt{README.md} của kho mã (Phụ lục~\ref{pl:chaylai}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{app_giaodien}
+  \caption{Giao diện ứng dụng hỏi đáp với cấu hình mặc định (top-$k$ = 4, $\tau = 0{,}76$, không nén): câu trả lời,
+           bốn đoạn văn nguồn kèm liên kết mở đúng trang PDF và phiếu đánh giá}
+  \label{fig:app}
+\end{figure}
 
 \section{Kiểm thử}
 \label{sec:app-kiemthu}
@@ -141,38 +149,23 @@ nên người dùng cần đọc đoạn nguồn đi kèm để kiểm tra. Về
 (\texttt{../config.py}, kể cả dạng mã hoá URL) đều trả về mã 404; dữ liệu JSON sai và câu hỏi rỗng trả về mã
 400.
 
-\section{Đánh giá của người dùng thử}
+\section{Thu thập phản hồi của người dùng}
 \label{sec:app-nguoidung}
 
-\textbf{Cách tiến hành.} \dien{[Số người dùng thử, ví dụ 3--5 người (sinh viên, giảng viên hướng dẫn); mỗi người
-đặt khoảng 10 câu hỏi của chính họ về các bài báo trong kho (không dùng câu trong bộ đánh giá), đọc đoạn nguồn và
-đánh giá từng câu trả lời trên giao diện.]} Kết quả được tổng hợp tự động bằng \texttt{app\_feedback.py}, kèm
-khoảng tin cậy bootstrap theo câu trả lời.
+Ứng dụng ghi nhật ký của từng truy vấn (thời điểm, trạng thái trả lời hoặc từ chối, độ trễ, số lần gọi LLM, độ
+tương đồng top-1 và số token đầu vào) cùng các phiếu đánh giá do người dùng gửi. Nhật ký được lưu cục bộ dưới
+dạng JSON Lines và không được đưa lên kho mã. Script \texttt{app\_feedback.py} tổng hợp nhật ký thành các chỉ
+tiêu: tỉ lệ câu hỏi bị từ chối, điểm hữu ích trung bình, tỉ lệ câu trả lời được đánh giá là đúng hoặc đúng
+một phần, tỉ lệ câu trả lời mà đoạn nguồn giúp kiểm tra và độ trễ trung vị; các tỉ lệ được báo kèm khoảng
+tin cậy bootstrap theo câu trả lời.
 
-\begin{table}[htbp]
-  \centering
-  \caption{Kết quả đánh giá của người dùng thử}
-  \label{tab:nguoidung}
-  \small
-  \begin{tabular}{@{}lc@{}}
-    \toprule
-    Chỉ tiêu & Kết quả \\
-    \midrule
-    Số người dùng thử / số câu hỏi & \dien{[...]} \\
-    Tỉ lệ câu hỏi bị từ chối & \dien{[...]} \\
-    Điểm hữu ích trung bình (1--5) & \dien{[...]} \\
-    Tỉ lệ câu trả lời đúng hoặc đúng một phần & \dien{[...]} \\
-    Tỉ lệ câu trả lời mà đoạn nguồn giúp kiểm tra & \dien{[...]} \\
-    Độ trễ trung vị & \dien{[...]} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\textbf{Nhận xét của người dùng.} \dien{[Tóm tắt các nhận xét chính, các trường hợp trả lời sai hoặc từ chối nhầm,
-và những chỉnh sửa đã thực hiện sau phản hồi.]}
+Trong khuôn khổ thời gian của đồ án, đợt đánh giá với người dùng thử chưa được tiến hành. Chất lượng của
+ứng dụng mới được đo bằng LLM-judge trên bộ câu hỏi Y1 (mục~\ref{sec:app-danhgiacauhinh}) và bằng kiểm thử
+chức năng (mục~\ref{sec:app-kiemthu}). Đánh giá với người dùng thử, trên câu hỏi do chính người dùng đặt, được
+nêu trong hướng phát triển (mục~\ref{sec:huongphattrien}).
 
 \section{Kết chương}
 
 Chương này đã đưa cấu hình rút ra từ thực nghiệm thành một ứng dụng hỏi đáp chạy hoàn toàn cục bộ, trả lời
-kèm đoạn nguồn có thể mở đúng trang PDF, từ chối khi kho không có câu trả lời, và thu phản hồi của người dùng.
+kèm đoạn nguồn có thể mở đúng trang PDF, từ chối khi kho không có câu trả lời, và có sẵn cơ chế thu phản hồi của người dùng.
 Ứng dụng không cần cài thêm thư viện và không gửi dữ liệu ra ngoài, phù hợp với tổ chức có tài liệu nhạy cảm.

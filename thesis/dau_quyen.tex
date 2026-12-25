@@ -1,38 +1,60 @@
+% ---------------- LỜI CAM ĐOAN ----------------
+\chuongkhongso{LỜI CAM ĐOAN}
+Tôi xin cam đoan đồ án tốt nghiệp này là kết quả nghiên cứu của bản thân tôi dưới sự hướng dẫn của
+TS.~Nguyễn Đức Toàn. Các số liệu và kết quả trình bày trong đồ án là trung thực, được tạo ra từ các thực
+nghiệm do tôi thực hiện. Một phần kết quả đã được trình bày trong bài báo nêu ở Danh mục công trình khoa
+học của tác giả; ngoài bài báo này, các kết quả chưa được công bố trong công trình nào khác. Mọi tài liệu
+tham khảo, bao gồm hình ảnh, bảng biểu, số liệu và câu chữ trích dẫn, đều được ghi rõ nguồn trong danh mục
+tài liệu tham khảo.
+
+\vspace{1cm}
+\begin{flushright}
+\setstretch{1}
+\begin{tabular}{c}
+Hà Nội, ngày 25 tháng 12 năm 2026\\[6pt]
+\textbf{Tác giả đồ án}\\
+\textit{(Ký và ghi rõ họ tên)}\\[1.3cm]
+Nguyễn Cường Việt
+\end{tabular}
+\end{flushright}
+
+\clearpage
 % ---------------- LỜI CẢM ƠN ----------------
 \chuongkhongso{LỜI CẢM ƠN}
-\dien{[Sinh viên tự viết lời cảm ơn: giảng viên hướng dẫn, gia đình, bạn bè\ldots{} Độ dài khoảng 100--150 từ.]}
+Em xin gửi lời cảm ơn chân thành tới giảng viên hướng dẫn, TS.~Nguyễn Đức Toàn, đã định hướng đề tài, góp ý về
+phương pháp thực nghiệm, đánh giá và theo sát em trong suốt quá trình thực hiện đồ án.
+
+Em xin cảm ơn các thầy cô Trường Công nghệ Thông tin và Truyền thông, Đại học Bách khoa Hà Nội, đã truyền đạt
+cho em những kiến thức nền tảng trong những năm học tập tại trường.
+
+Em cũng xin cảm ơn gia đình và bạn bè đã luôn động viên, hỗ trợ em trong thời gian làm đồ án.
+
+Do thời gian và kiến thức còn hạn chế, đồ án không tránh khỏi những thiếu sót. Em rất mong nhận được ý kiến
+góp ý của thầy cô để hoàn thiện hơn.
 
 \clearpage
 % ---------------- TÓM TẮT ----------------
 \chuongkhongso{TÓM TẮT NỘI DUNG ĐỒ ÁN}
 
-Mô hình ngôn ngữ lớn (LLM) có thể sinh ra nội dung không có căn cứ (hallucination), nhất là khi
-được hỏi về tài liệu chuyên ngành mà mô hình chưa từng thấy. Sinh văn bản tăng cường truy xuất (RAG)
-giảm vấn đề này bằng cách đưa các đoạn tài liệu liên quan vào ngữ cảnh của LLM. Nhiều biến thể của RAG
-được đề xuất, như Self-RAG tự kiểm tra câu trả lời, GraphRAG truy xuất qua đồ thị tri thức (Knowledge
-Graph, KG) hay nén ngữ cảnh trước khi sinh. Tuy nhiên, phần lớn kết quả công bố dùng mô hình lớn chạy
-trên đám mây. Câu hỏi đặt ra cho người cần triển khai trên tài liệu riêng, với một GPU phổ thông và mô
-hình 7--8 tỉ tham số, là các biến thể này còn mang lại lợi ích hay không.
+Sinh văn bản tăng cường truy xuất (RAG) hạn chế mô hình ngôn ngữ lớn (LLM) sinh nội dung không có căn cứ
+(hallucination). Các biến thể Self-RAG, GraphRAG và nén ngữ cảnh chủ yếu được đánh giá với mô hình lớn; chưa
+rõ lợi ích của chúng khi chạy cục bộ trên GPU phổ thông với mô hình 7--8 tỉ tham số.
 
-Đồ án xây dựng và đánh giá bốn nội dung trên kho 95 bài báo khoa học tiếng Anh, chạy hoàn toàn cục
-bộ bằng Ollama (sinh câu trả lời: \texttt{qwen2.5:7b}; chấm điểm: \texttt{llama3.1:8b}; embedding:
-\texttt{nomic-embed-text}): (1) LangChain RAG thuần so với LangGraph Self-RAG; (2) GraphRAG so với
-Vector RAG trên KG dựng từ 30 bài chủ đề lượng tử; (3) KG dựng từ 10, 20, 30 bài có đủ cho GraphRAG
-hay không; (4) nén ngữ cảnh của GraphRAG. Bộ câu hỏi được sinh tự động rồi duyệt tay (Y2--Y4: 277 câu,
-gồm 254 câu có đáp án và 23 câu ngoài kho). Mỗi câu trả lời được LLM-judge chấm ba lượt; mọi chênh
-lệch được báo kèm khoảng tin cậy bootstrap ghép cặp và hiệu chỉnh Holm; judge được đối chiếu với người
-chấm.
+Đồ án khảo sát bốn nội dung trên kho 95 bài báo khoa học, chạy hoàn toàn cục bộ qua Ollama (mô hình sinh
+\texttt{qwen2.5:7b}, judge \texttt{llama3.1:8b}): RAG thuần và Self-RAG; GraphRAG và Vector RAG; KG dựng từ
+10, 20, 30 bài; nén ngữ cảnh cho GraphRAG. Bộ câu hỏi được sinh tự động rồi duyệt tay (144 câu cho nội dung
+thứ nhất, 277 câu cho ba nội dung còn lại); các chênh lệch được báo cáo kèm khoảng tin cậy bootstrap ghép
+cặp và hiệu chỉnh Holm.
 
-Kết quả chính: Self-RAG xấp xỉ bằng prompt giảm tỉ lệ hallucination ở câu multi-hop chủ yếu nhờ từ
-chối nhiều hơn, đổi lại số câu trả lời đúng giảm và số lần gọi LLM tăng khoảng tám lần; từ chối theo ngưỡng cosine
-cho đánh đổi tương đương với chi phí thấp hơn nhiều. GraphRAG truy xuất kém chính xác hơn Vector RAG có
-ý nghĩa thống kê, còn độ đúng của câu trả lời chưa đủ bằng chứng để phân biệt. KG đáp ứng được câu hỏi
-về chính các bài nó chứa, nhưng không bù được phần tài liệu còn thiếu; điểm yếu chung là quan hệ trích
-xuất bởi mô hình 7B. Nén passage khoảng 25\% token giữ được faithfulness theo tiêu chí
-non-inferiority, còn nén mô tả KG làm hệ từ chối nhiều hơn. Judge 8B có mức đồng thuận thấp với người
-chấm ($\kappa \approx 0{,}2$), nên chỉ phù hợp cho so sánh tương đối. Từ các kết quả này, đồ án đưa ra
-khuyến nghị triển khai và xây dựng một ứng dụng hỏi đáp chạy cục bộ theo đúng cấu hình đó, trả lời kèm đoạn
-nguồn và thu phản hồi của người dùng thử.
+Self-RAG xấp xỉ bằng prompt giảm hallucination ở câu multi-hop chủ yếu nhờ từ chối nhiều hơn, đổi lại số
+câu trả lời đúng giảm và số lần gọi LLM tăng khoảng 8 lần; từ chối theo ngưỡng cosine cho đánh đổi tương
+đương với chi phí thấp hơn nhiều. GraphRAG truy xuất kém chính xác hơn Vector RAG có ý nghĩa thống kê, còn
+độ đúng của câu trả lời chưa phân biệt được; với câu hỏi ngoài kho nhưng gần chủ đề, cả hai hệ chỉ từ chối
+20--37\% số câu. KG đủ cho câu hỏi về các bài nó chứa nhưng không bù được tài liệu còn thiếu; mô hình 7B
+bỏ sót nhiều quan hệ khi trích xuất. Nén đoạn văn hoặc mô tả KG (giảm khoảng 23--25\% token) giữ được faithfulness
+theo tiêu chí non-inferiority, nhưng nén mô tả KG làm tăng tỉ lệ từ chối. Judge 8B đồng thuận thấp với
+người chấm ($\kappa \approx 0{,}2$), nên chỉ phù hợp cho so sánh tương đối. Các kết quả này được dùng để
+cấu hình một ứng dụng hỏi đáp cục bộ có trích dẫn đoạn nguồn.
 
 \vspace{-2pt}
 \begin{flushright}

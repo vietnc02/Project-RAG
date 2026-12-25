@@ -23,11 +23,14 @@ Toàn bộ mã nguồn, dữ liệu đã xử lý (đoạn văn, chỉ mục Chr
     \texttt{evaluate*.py} & Sinh câu trả lời và chấm điểm cho Y1--Y4 \\
     \texttt{judge\_passes.py} & Gộp ba lượt chấm \\
     \texttt{human\_judge.py}, \texttt{human\_audit*.py} & Phiếu chấm tay và tính đồng thuận \\
+    \texttt{rejudge\_y2.py} & Chấm lại 80 câu trả lời Y2 bằng judge thứ hai \\
     \texttt{run\_stage3.py} & Điều phối chạy tuần tự, có khoá và chạy tiếp \\
     \texttt{report/stat\_utils.py} & Bootstrap, hiệu chỉnh Holm dùng chung \\
     \texttt{app.py}, \texttt{app\_static/} & Ứng dụng hỏi đáp chạy cục bộ (máy chủ và giao diện web) \\
-    \texttt{app\_feedback.py} & Tổng hợp nhật ký sử dụng và phản hồi của người dùng thử \\
+    \texttt{app\_feedback.py} & Tổng hợp nhật ký sử dụng và phản hồi của người dùng \\
     \texttt{evaluate\_app\_config.py} & Đánh giá cấu hình của ứng dụng trên bộ câu hỏi Y1 \\
+    \texttt{evaluate\_s3\_extra.py} & Chấm 41 câu duyệt sau đợt chạy chính (một lượt chấm) \\
+    \texttt{thesis/so\_lieu/*.py} & Tính các số liệu và vẽ các hình bổ sung trong quyển \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -38,17 +41,21 @@ Toàn bộ mã nguồn, dữ liệu đã xử lý (đoạn văn, chỉ mục Chr
 ollama pull qwen2.5:7b
 ollama pull llama3.1:8b
 ollama pull nomic-embed-text
+ollama pull mistral:7b-instruct-v0.3-q4_K_M           # judge thứ hai
 pip install -r requirements.txt
 python rag_langchain.py "What is a network tarpit?"   # thử hệ A
 python rag_selfrag.py   "What is a network tarpit?"   # thử hệ B
 python evaluate.py --run k4                           # Y1
 python kg_quality.py --all                            # chất lượng KG (Y3)
-python run_stage3.py --phase all                      # Y2-Y4, bộ 277 câu
+python run_stage3.py --phase all                      # Y2-Y4
+python rejudge_y2.py                                  # judge thứ hai (Y2)
 python app.py                                         # ứng dụng hỏi đáp
 python app_feedback.py                                # tổng hợp phản hồi
 python evaluate_app_config.py                         # đánh giá cấu hình
+python evaluate_s3_extra.py                           # 41 câu bổ sung
 \end{verbatim}}
 
 Lần chạy đầu, chỉ mục Chroma được giải nén từ bản đóng gói và kiểm tra mã băm SHA-256. Mỗi thư mục kết
 quả có \texttt{summary.md} (bảng tổng hợp), \texttt{run\_info.json} (phiên bản môi trường, mô hình, bộ câu
-hỏi) và điểm của từng lượt chấm.
+hỏi) và điểm của từng lượt chấm. Danh sách 277 câu của các kết quả chính được ghi trong trường
+\texttt{question\_ids} của \texttt{run\_info.json}.

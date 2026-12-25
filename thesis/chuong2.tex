@@ -19,8 +19,8 @@ lượng tử hoá xuống 4 bit (định dạng Q4\_K\_M), một mô hình cỡ
 \emph{Hallucination} là hiện tượng mô hình sinh ra nội dung không đúng với thực tế hoặc không được nguồn
 hỗ trợ~\cite{ji2023survey}. Trong bối cảnh hỏi đáp trên tài liệu, đồ án dùng định nghĩa hẹp và đo được:
 một câu trả lời \emph{có hallucination} nếu chứa ít nhất một mệnh đề (claim) không suy ra được từ ngữ
-cảnh đã cung cấp cho mô hình. Định nghĩa này không đòi hỏi biết sự thật ngoài tài liệu, nên có thể chấm
-tự động.
+cảnh đã cung cấp cho mô hình. Định nghĩa này không đòi hỏi đối chiếu với tri thức ngoài tài liệu, nên có thể
+chấm tự động.
 
 \section{Sinh văn bản tăng cường truy xuất (RAG)}
 \label{sec:rag}
@@ -60,8 +60,8 @@ không. Corrective RAG~\cite{yan2024crag} theo hướng tương tự nhưng dùn
 và có thể viết lại truy vấn. Khi không huấn luyện được mô hình, cách làm phổ biến là \emph{xấp xỉ} Self-RAG
 bằng prompt: dùng chính LLM để chấm độ liên quan của tài liệu, kiểm tra câu trả lời có căn cứ (grounded)
 và có trả lời đúng câu hỏi (useful) hay không, rồi rẽ nhánh sinh lại, viết lại truy vấn hoặc từ chối.
-Đồ án cài đặt theo cách xấp xỉ này bằng LangGraph. Cần lưu ý rằng kết quả của Self-RAG xấp xỉ phụ thuộc
-vào khả năng tự đánh giá của mô hình nhỏ, không đại diện cho mô hình Self-RAG đã được huấn luyện.
+Đồ án cài đặt theo cách xấp xỉ này bằng LangGraph. Kết quả của Self-RAG xấp xỉ vì vậy phụ thuộc vào
+khả năng tự đánh giá của chính mô hình sinh và không đại diện cho mô hình Self-RAG đã được huấn luyện.
 
 \section{Đồ thị tri thức và GraphRAG}
 \label{sec:graphrag}
@@ -96,7 +96,7 @@ tổng quan các hướng tiếp cận Graph RAG.
 \section{Nén ngữ cảnh}
 \label{sec:nen}
 
-Ngữ cảnh dài làm tăng chi phí tính toán, và thông tin quan trọng nằm giữa ngữ cảnh dài dễ bị mô hình bỏ
+Ngữ cảnh dài làm tăng chi phí tính toán, và thông tin nằm ở giữa một ngữ cảnh dài dễ bị mô hình bỏ
 qua~\cite{liu2024lost}. Nén ngữ cảnh chia thành hai nhóm. \emph{Nén trích xuất} (extractive) chỉ giữ lại
 một tập con câu hoặc token của ngữ cảnh gốc, nên không đưa thêm thông tin sai; RECOMP~\cite{xu2024recomp}
 có một bộ nén trích xuất chọn câu theo độ liên quan với câu hỏi, LongLLMLingua~\cite{jiang2024longllmlingua}
@@ -107,16 +107,17 @@ không có trong nguồn. KG-RAG~\cite{soman2024kgrag} cắt tỉa ngữ cảnh 
 con của ngữ cảnh gốc.
 
 Một khía cạnh liên quan là \emph{ngữ cảnh đủ} (sufficient context)~\cite{joren2025sufficient}: khi ngữ
-cảnh thiếu thông tin, mô hình có thể từ chối, hoặc vẫn trả lời bằng kiến thức có sẵn. Hành vi này giúp
-giải thích vì sao nén ngữ cảnh có thể làm thay đổi tỉ lệ từ chối mà không làm giảm faithfulness.
+cảnh thiếu thông tin, mô hình có thể từ chối, hoặc vẫn trả lời bằng kiến thức có sẵn. Vì vậy, khi
+phần bị lược bỏ khiến ngữ cảnh trông như thiếu thông tin, nén ngữ cảnh có thể làm thay đổi hành vi từ chối của
+mô hình.
 
 \section{Đánh giá hệ thống RAG}
 \label{sec:danhgia}
 
 \subsection{Các chỉ số theo RAGAS}
 
-RAGAS~\cite{es2024ragas} định nghĩa các chỉ số đánh giá hệ RAG không cần đáp án do người viết cho từng
-câu trả lời, dựa trên LLM-judge. Đồ án dùng các chỉ số sau (định nghĩa chi tiết ở mục~\ref{sec:khungdanhgia}):
+RAGAS~\cite{es2024ragas} định nghĩa một bộ chỉ số đánh giá hệ RAG dựa trên LLM-judge, phần lớn không cần
+đáp án chuẩn do người viết. Đồ án dùng các chỉ số sau (định nghĩa chi tiết ở mục~\ref{sec:khungdanhgia}):
 \begin{itemize}
   \item \textbf{Faithfulness}: tách câu trả lời thành các claim nguyên tử, judge kiểm tra từng claim có suy
         ra được từ ngữ cảnh hay không:
@@ -176,7 +177,7 @@ $p_{(1)} \le \ldots \le p_{(m)}$ và tính
 \end{equation}
 kiểm soát xác suất sai lầm loại I của cả họ so sánh ở mức $\alpha = 0{,}05$. Trong đồ án, một chênh lệch
 chỉ được gọi là \emph{có ý nghĩa thống kê} khi $p^{\text{Holm}} < 0{,}05$; chênh lệch có khoảng tin cậy
-không chứa 0 nhưng không qua hiệu chỉnh được ghi là ``gợi ý''.
+không chứa 0 nhưng không qua hiệu chỉnh được nêu rõ như vậy và không được dùng làm căn cứ kết luận.
 
 \subsection{Kiểm định non-inferiority}
 

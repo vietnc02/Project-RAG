@@ -31,14 +31,14 @@ Bản sao cơ sở dữ liệu vector được đóng gói kèm mã băm SHA-256
 
 \subsection{Tập 30 bài chủ đề lượng tử cho Y2--Y4}
 
-Để các bài trong KG có thực thể và khái niệm chung, Y2--Y4 dùng một chủ đề chính là lượng tử, gồm hai
+Để các bài trong KG có chung thực thể và khái niệm, Y2--Y4 dùng các bài thuộc chủ đề lượng tử, gồm hai
 nhánh gần nhau: an toàn thông tin lượng tử (21 bài) và học máy lượng tử (9 bài). Sau khi loại bài trùng,
 kho 95 bài có 23 bài thuộc chủ đề này; đồ án bổ sung 7 bài truy cập mở trên arXiv là bài gốc của các khái
 niệm mà 23 bài kia nhắc đến nhiều nhất (thuật toán Shor, giao thức BB84, QKD decoy-state, phân tích RSA-2048,
 barren plateau, thuật toán lượng tử biến phân và kỷ nguyên NISQ). Bảy bài này được chia đoạn cùng cách và
 lưu trong chỉ mục riêng, nên dữ liệu của Y1 không thay đổi.
 
-Ba mươi bài được sắp theo một thứ tự phân tầng theo chủ đề, để $k$ bài đầu tiên giữ tỉ lệ hai nhánh;
+Ba mươi bài được sắp theo thứ tự phân tầng theo nhánh, để $k$ bài đầu tiên giữ tỉ lệ giữa hai nhánh;
 KG10, KG20 là KG dựng từ 10, 20 bài đầu theo thứ tự này. Để kiểm tra kết quả Y3 có phụ thuộc vào việc chọn
 bài nào vào KG hay không, đồ án dùng thêm hai thứ tự khác, ký hiệu o1 và o2.
 
@@ -102,7 +102,8 @@ GraphRAG (\texttt{rag\_graphrag.py}) cài đặt local search không gọi thêm
   \item Khớp câu hỏi với thực thể bằng cosine giữa embedding và bằng tên thực thể xuất hiện nguyên văn
         trong câu hỏi; chọn 8 thực thể hạt giống.
   \item Mở rộng một bước trên đồ thị, chọn 12 quan hệ liên quan nhất.
-  \item Chọn 4 đoạn văn gắn với nhiều thực thể, quan hệ đã chọn nhất.
+  \item Chấm điểm mỗi đoạn văn bằng tổng điểm của các thực thể và quan hệ đã chọn có nguồn tại đoạn đó, rồi
+        chọn 4 đoạn có điểm cao nhất; nội dung đoạn không được so trực tiếp với câu hỏi.
   \item Ngữ cảnh gồm mô tả thực thể, mô tả quan hệ và 4 đoạn văn.
 \end{enumerate}
 Như vậy GraphRAG và Vector RAG có cùng số đoạn văn trong ngữ cảnh; GraphRAG có thêm phần mô tả KG.
@@ -174,9 +175,16 @@ khi duyệt tay, 99 câu được giữ nguyên, 93 câu được giữ có sử
 Với Y3, mỗi câu được gắn tập bài nguồn để xác định câu có thuộc phạm vi của KG$k$ hay không. Tập cố định
 S10 gồm 83 câu có mọi bài nguồn thuộc 10 bài đầu; S20 gồm 161 câu thuộc 20 bài đầu.
 
-Đồ án cũng đã sinh hai nhóm câu bổ sung: câu multi-hop nối hai bài qua một thực thể chung (12 câu qua
-bộ lọc tự động sau khi đã thử hết 2\,826 cặp đoạn ứng viên) và câu ngoài kho nhưng gần chủ đề (35 câu).
-Hai nhóm này đang chờ duyệt tay, nên \emph{không} có trong các kết quả của Chương~\ref{ch:ketqua}.
+Ngoài bộ 277 câu, đồ án sinh thêm hai nhóm câu cho những trường hợp bộ chính chưa bao quát: câu multi-hop
+nối hai bài qua một thực thể chung, vốn thuận lợi cho truy xuất qua đồ thị (12 câu vượt qua bộ lọc tự động
+trong số 2\,826 cặp đoạn ứng viên), và câu ngoài kho nhưng gần chủ đề của kho (35 câu). Hai nhóm này được
+duyệt tay sau khi các lượt chạy chính đã hoàn tất. Ở nhóm thứ nhất, 8 câu được giữ nguyên, 2 câu được giữ
+có sửa và 2 câu bị loại, còn 10 câu. Ở nhóm thứ hai, 29 câu được giữ nguyên, 2 câu được sửa và 4 câu bị
+loại; trong hai câu được sửa, một câu được viết lại để kho 30 bài thực sự không chứa đáp án, còn câu kia trả
+lời được bằng một công thức trong kho nên được chuyển thành câu single-hop. Nhóm này vì vậy còn 30 câu ngoài
+kho. Các câu mới (10 câu multi-hop, 30 câu ngoài kho và 1 câu single-hop, tổng 41 câu) được đánh giá riêng với
+một lượt chấm (mục~\ref{sec:s3extra}); các kết quả chính của Chương~\ref{ch:ketqua} vẫn được tính trên 277
+câu.
 
 \section{Khung đánh giá}
 \label{sec:khungdanhgia}
@@ -276,6 +284,7 @@ Hai biên non-inferiority được đặt trước: 10 điểm phần trăm answ
     Ollama server & 0.40.4 \\
     Mô hình sinh & \texttt{qwen2.5:7b}, lượng tử Q4\_K\_M \\
     Judge & \texttt{llama3.1:8b}, lượng tử Q4\_K\_M \\
+    Judge thứ hai & \texttt{mistral:7b-instruct-v0.3}, lượng tử Q4\_K\_M \\
     Embedding & \texttt{nomic-embed-text}, F16 \\
     Cửa sổ ngữ cảnh & 4\,096 token \\
     \bottomrule

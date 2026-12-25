@@ -12,12 +12,13 @@
 \usepackage{mathptmx}                 % Times
 \usepackage[fontsize=13pt]{scrextend} % cỡ chữ 13
 \usepackage{setspace}
-\setstretch{1.2}
+\setstretch{1.45}                     % tương đương giãn dòng 1,5 lines của Word với Times 13
 
-% ---------- Trang ----------
-\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2cm]{geometry}
+% ---------- Trang: theo quy định trình bày luận án (lề trên 3,5; dưới 3; trái 3,5; phải 2 cm) ----------
+\usepackage[a4paper,top=3.5cm,bottom=3cm,left=3.5cm,right=2cm,headheight=24pt,headsep=0.8cm]{geometry}
 \setlength{\parindent}{1cm}
 \setlength{\parskip}{4pt}
+\usepackage{indentfirst}              % thụt đầu dòng cả đoạn đầu tiên sau tiêu đề
 
 % ---------- Gói khác ----------
 \usepackage{amsmath,amssymb}
@@ -37,8 +38,14 @@
 \setlength{\emergencystretch}{3em}     % tránh chữ tràn lề
 
 \newcommand{\dien}[1]{\textcolor{red}{#1}}  % chỗ cần sinh viên điền
+% Thông tin bài báo: điền một lần, dùng ở Chương 1 và Danh mục công trình khoa học của tác giả
+\newcommand{\tenhoinghi}{\textit{2027 9th International Seminar on Research of Information Technology and
+  Intelligent Systems} (ISRITI~2027)}
+\newcommand{\tacgiabaibao}{Nong Thi Oanh, Nguyen Cuong Viet, Nguyen Duc Toan}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\ohaidong}[1]{\begin{tabular}[c]{@{}l@{}}#1\end{tabular}}  % ô bảng nhiều dòng
+\newcommand{\tieude}[1]{\begin{tabular}[b]{@{}c@{}}#1\end{tabular}}     % tiêu đề cột nhiều dòng
 
 % ---------- Tiêu đề chương / mục ----------
 \titleformat{\chapter}[block]{\centering\bfseries\fontsize{15}{18}\selectfont}{CHƯƠNG \thechapter.}{0.5em}{}
@@ -73,11 +80,12 @@
 \renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{15}{18}\selectfont}
 \renewcommand{\cftafterlottitle}{\hfill}
 
+% Số trang ở giữa, phía trên đầu mỗi trang
 \pagestyle{fancy}
 \fancyhf{}
-\fancyfoot[C]{\thepage}
+\fancyhead[C]{\thepage}
 \renewcommand{\headrulewidth}{0pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
 
 % Chương không đánh số (lời cảm ơn, tóm tắt, ...) nhưng có trong mục lục
 \newcommand{\chuongkhongso}[1]{%
@@ -91,14 +99,14 @@
 \input{dau_quyen}
 
 \tableofcontents
-\clearpage\phantomsection
-\addcontentsline{toc}{chapter}{DANH MỤC HÌNH VẼ}
-\listoffigures
+\clearpage
+\input{thuat_ngu}
 \clearpage\phantomsection
 \addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
 \listoftables
-\clearpage
-\input{thuat_ngu}
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC HÌNH VẼ}
+\listoffigures
 
 \clearpage
 \pagenumbering{arabic}
@@ -109,9 +117,15 @@
 \input{chuong5}
 \input{chuong6}
 
+\chuongkhongso{DANH MỤC CÔNG TRÌNH KHOA HỌC CỦA TÁC GIẢ}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1cm]
+  \item \tacgiabaibao, ``Behavior of RAG Architectures under Small Model Constraints'', \tenhoinghi,
+        Yogyakarta, Indonesia, 01/2027 (đã được chấp nhận).
+\end{enumerate}
+
 \clearpage\phantomsection
 \addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
-\bibliographystyle{IEEEtran}
+\bibliographystyle{IEEEtranS}                % IEEE, xếp theo thứ tự ABC tên tác giả
 \bibliography{tailieu}
 
 \appendix
