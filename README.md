@@ -3,6 +3,16 @@
 So sánh các kiến trúc RAG (RAG thuần, Self-RAG, GraphRAG) trên 95 bài báo khoa học, chạy hoàn toàn cục bộ bằng Ollama
 (LLM `qwen2.5:7b`, judge `llama3.1:8b`, embedding `nomic-embed-text`). Mỗi nội dung có báo cáo PDF riêng trong `report/`.
 
+## Bài báo
+
+Kết quả của bốn nội dung được trình bày trong bài báo:
+
+> Nong Thi Oanh, Nguyen Cuong Viet, Nguyen Duc Toan, "Behavior of RAG Architectures under Small Model Constraints",
+> *2027 9th International Seminar on Research of Information Technology and Intelligent Systems (ISRITI 2027)*,
+> Yogyakarta, Indonesia, 30/01/2027.
+
+Bài báo đã được chấp nhận; link sẽ được bổ sung khi bài được xuất bản.
+
 ## Tóm tắt 4 nội dung
 
 | | Câu hỏi | Kết quả chính | Báo cáo |

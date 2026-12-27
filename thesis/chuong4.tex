@@ -1,11 +1,177 @@
-\chapter{KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ}
+\chapter{THỰC NGHIỆM VÀ ĐÁNH GIÁ}
 \label{ch:ketqua}
 
-Chương này trình bày kết quả của bốn nội dung Y1--Y4 (mục~\ref{sec:y1}--\ref{sec:y4}), độ tin cậy của
-LLM-judge so với người chấm (mục~\ref{sec:judge}) và các khuyến nghị triển khai rút ra từ kết quả
-(mục~\ref{sec:khuyennghi}). Trừ khi có ghi chú khác, mọi số liệu là điểm gộp ba lượt chấm của judge, khoảng
-trong ngoặc vuông là CI 95\% và ``có ý nghĩa'' được hiểu là còn ý nghĩa thống kê sau hiệu chỉnh Holm. Chênh lệch
-tỉ lệ được ghi bằng điểm phần trăm (đpt).
+Chương này trình bày môi trường thực nghiệm (mục~\ref{sec:moitruong}), kịch bản thí nghiệm
+(mục~\ref{sec:kichban}) và tiêu chí đánh giá (mục~\ref{sec:khungdanhgia}), sau đó là kết quả của bốn nội dung
+Y1--Y4 (mục~\ref{sec:y1}--\ref{sec:y4}), độ tin cậy của LLM-judge so với người chấm (mục~\ref{sec:judge}) và
+các khuyến nghị triển khai rút ra từ kết quả (mục~\ref{sec:khuyennghi}).
+
+\section{Môi trường thực nghiệm}
+\label{sec:moitruong}
+
+Mọi thí nghiệm chạy trên một máy tính cá nhân, không dùng dịch vụ LLM trên đám mây (Bảng~\ref{tab:moitruong}).
+Mô hình sinh, judge và mô hình embedding được phục vụ qua cùng một Ollama server trên một GPU; các công việc
+sinh câu trả lời và chấm điểm chạy tuần tự.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Môi trường thực nghiệm}
+  \label{tab:moitruong}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y@{}}
+    \toprule
+    Thành phần & Phiên bản / cấu hình \\
+    \midrule
+    Phần cứng & Intel Core i3-12100F, RAM 16\,GB, NVIDIA GTX 1660 Ti 6\,GB \\
+    Python & 3.14.6 \\
+    LangChain / LangChain Core & 1.4.3 / 1.6.6 \\
+    LangGraph & 1.2.12 \\
+    langchain-ollama / langchain-chroma & 1.1.0 / 1.1.0 \\
+    ChromaDB & 1.5.9 \\
+    Ollama server & 0.40.4 \\
+    Mô hình sinh & \texttt{qwen2.5:7b}, lượng tử Q4\_K\_M \\
+    Judge & \texttt{llama3.1:8b}, lượng tử Q4\_K\_M \\
+    Judge thứ hai & \texttt{mistral:7b-instruct-v0.3}, lượng tử Q4\_K\_M \\
+    Embedding & \texttt{nomic-embed-text}, F16 \\
+    Cửa sổ ngữ cảnh & 4\,096 token \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Để kết quả tái lập được, mỗi lần chạy ghi lại phiên bản thư viện, phiên bản Ollama, mã băm (digest) của
+từng mô hình và mã băm của bộ câu hỏi. Trình điều phối (\texttt{run\_stage3.py}) chạy tuần tự các công
+việc sinh câu trả lời và chấm điểm, dùng khoá để tránh chạy trùng, chặn việc đổi bộ câu hỏi hay mô hình
+giữa chừng, và cho phép chạy tiếp từ câu đã lưu khi bị gián đoạn. Toàn bộ mã nguồn, dữ liệu đã xử lý và
+kết quả được lưu trong kho mã của đồ án (Phụ lục~\ref{pl:chaylai}).
+
+\section{Kịch bản thí nghiệm}
+\label{sec:kichban}
+
+Bốn nội dung Y1--Y4 dùng chung một khuôn thí nghiệm: giữ cố định mọi thành phần trừ thành phần đang được
+đánh giá, chạy các cấu hình trên cùng bộ câu hỏi và so sánh ghép cặp theo từng câu. Các thành phần cố định gồm
+mô hình sinh \texttt{qwen2.5:7b} (temperature 0, seed 42), prompt sinh câu trả lời, số đoạn văn trong ngữ cảnh
+($k = 4$) và cửa sổ ngữ cảnh 4\,096 token. Bảng~\ref{tab:kichban} tóm tắt kịch bản của từng nội dung.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kịch bản thí nghiệm của bốn nội dung}
+  \label{tab:kichban}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}l Y Y Y Y@{}}
+    \toprule
+    & Yếu tố thay đổi & Cấu hình so sánh & Dữ liệu và câu hỏi & Tiêu chí kết luận \\
+    \midrule
+    Y1 & Vòng tự kiểm tra của Self-RAG & RAG thuần, Self-RAG; đối chứng: trả lời không truy xuất, RAG thuần kèm
+         ngưỡng cosine; thí nghiệm phụ: top-$k = 8$, ngữ cảnh nhiễu & Kho 95 bài; 144 câu (86 single-hop, 35
+         multi-hop, 23 ngoài kho) & Chênh lệch theo loại câu; nhóm kết cục; rủi ro ở cùng độ phủ; số lần gọi LLM \\
+    \addlinespace
+    Y2 & Cách truy xuất & Vector RAG, GraphRAG (KG30) & 30 bài; 277 câu (199 single-hop, 55 multi-hop, 23 ngoài
+         kho) và 41 câu bổ sung & Chênh lệch GraphRAG $-$ Vector RAG; chỉ số theo gold chunk; nhãn người chấm \\
+    \addlinespace
+    Y3 & Số bài của KG & GraphRAG với KG10, KG20, KG30 theo ba thứ tự bài; Vector RAG trong cùng $k$ bài &
+         277 câu; tập S10 (83 câu) và S20 (161 câu) & Non-inferiority của answer correctness so với KG30 (biên
+         10\,đpt); chất lượng KG trên bộ chuẩn \\
+    \addlinespace
+    Y4 & Mức nén ngữ cảnh & GraphRAG (KG30) ở bốn chế độ nén; xoá ngẫu nhiên và cắt đầu cùng ngân sách token;
+         hai mức nén nhẹ hơn & 277 câu & Mức giảm token trong khoảng 19--53\%; non-inferiority của faithfulness
+         (biên 0,05); chênh lệch so với baseline \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Ở mỗi nội dung, câu trả lời của mọi cấu hình được chấm bởi cùng judge theo cùng quy trình
+(mục~\ref{sec:khungdanhgia}). Các cấu hình chính được chấm ba lượt; một số thí nghiệm phụ, baseline bổ sung và
+41 câu bổ sung chỉ được chấm một lượt, và số lượt chấm được ghi rõ khi trình bày kết quả. Một phần câu trả lời
+của mỗi nội dung được người chấm đánh giá mù để kiểm chứng kết luận của judge (mục~\ref{sec:nguoicham}).
+
+\section{Tiêu chí đánh giá}
+\label{sec:khungdanhgia}
+
+\subsection{Chỉ số}
+
+Bảng~\ref{tab:chiso} tóm tắt các chỉ số chính. Faithfulness chỉ tính trên câu không bị từ chối; các chỉ
+số còn lại tính trên mọi câu có đáp án. Ở Y1, faithfulness và hallucination của \emph{cả hai} hệ được chấm
+trên cùng một ngữ cảnh: 4 đoạn truy xuất ban đầu của câu hỏi gốc. Nếu chấm Self-RAG trên tập tài liệu đã
+lọc, hệ này sẽ có lợi thế không công bằng. Ở Y2--Y4, các chỉ số được chấm trên đúng ngữ cảnh đưa vào LLM.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các chỉ số đánh giá}
+  \label{tab:chiso}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c Y@{}}
+    \toprule
+    Chỉ số & Hướng tốt & Cách tính \\
+    \midrule
+    Faithfulness & $\uparrow$ & Số claim được ngữ cảnh hỗ trợ / số claim \\
+    Answer relevancy & $\uparrow$ & Trung bình cosine giữa câu hỏi gốc và 3 câu hỏi sinh ngược từ câu trả lời; từ chối = 0 \\
+    Hallucination rate & $\downarrow$ & \% câu hỏi có câu trả lời chứa $\ge 1$ claim không được hỗ trợ \\
+    Answer correctness & $\uparrow$ & \% câu trả lời được judge xác nhận khớp đáp án chuẩn \\
+    Retrieval precision & $\uparrow$ & Tỉ lệ đoạn (trong 4 đoạn) giúp suy ra đáp án chuẩn \\
+    Context recall & $\uparrow$ & Tỉ lệ claim của đáp án chuẩn có trong ngữ cảnh \\
+    Refusal rate & tuỳ loại câu & \% câu hệ từ chối; cao là tốt ở câu ngoài kho, thấp là tốt ở câu có đáp án \\
+    Token reduction & $\uparrow$ & $1 - $ số token ngữ cảnh nén / số token ngữ cảnh gốc (tokenizer của \texttt{qwen2.5:7b}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Để tách hallucination khỏi việc từ chối, mỗi câu có đáp án còn được xếp vào một nhóm kết cục: đúng và có
+căn cứ; đúng nhưng có claim không được hỗ trợ; sai; từ chối nhầm. Một hệ giảm tỉ lệ hallucination chỉ vì
+từ chối nhiều hơn sẽ thể hiện rõ ở nhóm ``từ chối nhầm''.
+
+\subsection{Chất lượng KG (Y3)}
+
+Chất lượng KG được đo trên bộ chuẩn gồm 262 thực thể và 250 quan hệ cần thiết để trả lời 62 câu có đáp án
+của bộ ban đầu, được judge trích từ câu hỏi và đáp án rồi duyệt tay:
+\begin{itemize}
+  \item \textbf{Entity coverage}: tỉ lệ thực thể chuẩn có trong KG, khớp theo tên sau chuẩn hoá (cùng quy
+        tắc gộp thực thể của bước dựng KG).
+  \item \textbf{Relation completeness}: tỉ lệ quan hệ chuẩn có cạnh trực tiếp trong KG nối hai thực thể đã
+        khớp. Bản hiệu chỉnh nhân thêm tỉ lệ cạnh nói đúng quan hệ chuẩn, ước lượng bằng kiểm tra tay 40
+        cạnh mỗi KG.
+  \item \textbf{Fact retention} (theo MINE~\cite{mo2025kggen}): tỉ lệ sự kiện trong văn bản gốc suy ra được
+        từ phần KG mà local search lấy ra, hiệu chỉnh theo 60 cặp chấm tay.
+\end{itemize}
+
+\subsection{Quy trình chấm bằng LLM-judge}
+
+Judge \texttt{llama3.1:8b} chạy với temperature 0 và cửa sổ ngữ cảnh 4\,096 token. Mỗi câu trả lời được
+chấm ba lượt độc lập: nhãn nhị phân lấy theo đa số, điểm liên tục lấy trung bình. Một lần gọi judge bị coi
+là lỗi khi đầu ra không phải JSON hợp lệ, Ollama huỷ lần sinh (thường do lặp token) hoặc thiếu kết luận
+cho một mục; lần gọi lỗi được thử lại tối đa 3 lần với seed khác. Mục vẫn thiếu kết luận sau khi thử lại
+bị loại khỏi mẫu số, không bị tính là ``không''. Mọi lần gọi judge được ghi nhật ký (trạng thái, số mục
+thiếu, số token của prompt) để phát hiện prompt bị cắt do vượt cửa sổ ngữ cảnh.
+
+\subsection{Đánh giá của người chấm}
+\label{sec:nguoicham}
+
+Để kiểm chứng judge, người chấm (tác giả đồ án) chấm mù trên phiếu HTML, không biết câu trả lời thuộc hệ
+nào và không xem nhãn của judge:
+\begin{itemize}
+  \item Y2: 40 câu hỏi (20 single-hop, 20 multi-hop) $\times$ 2 hệ = 80 câu trả lời, chấm từng đoạn có hữu
+        ích không, câu trả lời có đúng không và có claim không được hỗ trợ không.
+  \item Y1, Y3, Y4: 100 câu trả lời, chấm từng claim và độ đúng.
+  \item Y4: 30 cặp câu trả lời (ngữ cảnh gốc và ngữ cảnh nén cả hai).
+  \item Chấm lại mù 10 câu trả lời của Y2 để đo độ nhất quán của chính người chấm.
+\end{itemize}
+
+\subsection{Phân tích thống kê và tiêu chí kết luận}
+
+Mọi chênh lệch giữa hai cấu hình được tính ghép cặp trên cùng câu hỏi, kèm CI 95\% bootstrap (5\,000 lần,
+seed cố định 42) và $p$ hai phía (mục~\ref{sec:thongke}). Mỗi bảng chênh lệch là một họ so sánh, $p$ được hiệu
+chỉnh theo Holm. Kết luận được đưa ra theo ba quy tắc đặt trước:
+\begin{itemize}
+  \item Một cấu hình được kết luận tốt hơn hoặc kém hơn cấu hình kia khi CI 95\% của chênh lệch không chứa 0 và
+        $p^{\text{Holm}} < 0{,}05$. Chênh lệch có CI không chứa 0 nhưng không qua hiệu chỉnh được nêu rõ và không
+        dùng làm căn cứ kết luận.
+  \item Một cấu hình được kết luận không kém hơn (non-inferior) khi cận dưới CI 95\% của chênh lệch lớn hơn
+        $-\delta$, với $\delta = 10$ điểm phần trăm answer correctness (Y3) và $\delta = 0{,}05$ faithfulness (Y4).
+  \item Kết luận của judge được đối chiếu với nhãn của người chấm; khi hai nguồn ngược chiều, kết luận được nêu
+        kèm cả hai.
+\end{itemize}
+Trừ khi có ghi chú khác, mọi số liệu trong các mục sau là điểm gộp ba lượt chấm của judge, khoảng trong ngoặc
+vuông là CI 95\% và ``có ý nghĩa'' được hiểu là còn ý nghĩa thống kê sau hiệu chỉnh Holm. Chênh lệch tỉ lệ được
+ghi bằng điểm phần trăm (đpt).
 
 \section{Y1: LangChain RAG thuần và LangGraph Self-RAG}
 \label{sec:y1}
@@ -229,7 +395,9 @@ hệ. Khoảng cách GraphRAG $-$ Vector RAG gần như bằng nhau ở hai nhó
 $-0{,}194$ $[-0{,}296;\ -0{,}092]$; hiệu của hai khoảng cách là $-0{,}001$ $[-0{,}136;\ +0{,}128]$. Dữ liệu
 vì vậy không ủng hộ giả thuyết thực thể phổ biến lấn át bước chọn đoạn. Nguyên nhân nhiều khả năng nằm ở
 chính quy tắc chấm điểm đoạn theo sự có mặt của thực thể thay vì theo nội dung; giả thuyết này chưa được kiểm
-định trực tiếp, chẳng hạn bằng một điểm lai có thêm độ tương đồng giữa đoạn và câu hỏi.
+định trực tiếp, chẳng hạn bằng một điểm lai có thêm độ tương đồng giữa đoạn và câu hỏi. Một yếu tố khác là
+quy mô dữ liệu: ở KG30, chỉ 2,4\% quan hệ xuất hiện ở từ hai bài trở lên (Bảng~\ref{tab:y3struct}), nên đồ
+thị có ít đường nối giữa các bài để GraphRAG tận dụng.
 
 \subsection{Đối chiếu với nhãn của người chấm}
 
@@ -437,10 +605,49 @@ phải đặc điểm của KG.
   \label{fig:y3vector}
 \end{figure}
 
+\subsection{Ảnh hưởng của tài liệu nhiễu khi kho lớn dần}
+\label{sec:nhieu}
+
+Các phép so sánh trên thay đổi phạm vi tài liệu. Để tách riêng tác động của việc kho lớn hơn, đồ án so sánh
+ghép cặp các câu của S10 và S20, vốn có mọi bài nguồn nằm trong chỉ mục nhỏ, khi chỉ mục chứa đúng $k$ bài và
+khi chỉ mục chứa cả 30 bài (Bảng~\ref{tab:y3nhieu}). Các bài thêm vào không chứa đoạn nguồn của những câu này
+nhưng cùng chủ đề lượng tử, nên đóng vai trò tài liệu nhiễu gần chủ đề.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chỉ mục $k$ bài và chỉ mục 30 bài trên cùng câu hỏi có nguồn thuộc $k$ bài (Holm cho 8 so sánh)}
+  \label{tab:y3nhieu}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l l C C@{}}
+    \toprule
+    Hệ & Chỉ số & S10: 10 $\to$ 30 bài ($n=83$) & S20: 20 $\to$ 30 bài ($n=161$) \\
+    \midrule
+    Vector RAG & Recall@4 & 0,771 $\to$ 0,735 \newline $-0{,}036$ $[-0{,}078;\ -0{,}006]$ & 0,727 $\to$ 0,693 \newline $-0{,}034$ $[-0{,}065;\ -0{,}009]$* \\
+               & Retr. precision & 0,429 $\to$ 0,443 \newline $+0{,}014$ $[-0{,}019;\ +0{,}048]$ & 0,487 $\to$ 0,495 \newline $+0{,}008$ $[-0{,}010;\ +0{,}026]$ \\
+    \midrule
+    GraphRAG   & Recall@4 & 0,608 $\to$ 0,542 \newline $-0{,}066$ $[-0{,}133;\ -0{,}006]$ & 0,528 $\to$ 0,500 \newline $-0{,}028$ $[-0{,}053;\ -0{,}006]$ \\
+               & Retr. precision & 0,363 $\to$ 0,391 \newline $+0{,}028$ $[-0{,}015;\ +0{,}074]$ & 0,409 $\to$ 0,429 \newline $+0{,}020$ $[-0{,}004;\ +0{,}045]$ \\
+    \bottomrule
+    \multicolumn{4}{@{}p{\linewidth}@{}}{\footnotesize Recall@4 theo gold chunk, không qua judge. Retrieval
+    precision tính trên các câu judge có kết luận ở cả hai chỉ mục (bỏ tối đa 2 câu mỗi ô). * có ý nghĩa thống
+    kê sau hiệu chỉnh Holm.}
+  \end{tabularx}
+\end{table}
+
+Khi chỉ mục lớn hơn 1,5--3 lần, recall@4 theo gold chunk giảm ở cả hai hệ và cả hai tập câu, từ 2,8 đến
+6,6\,đpt, với CI không chứa 0 ở cả bốn trường hợp; sau hiệu chỉnh Holm cho 8 so sánh của bảng, chỉ mức giảm
+của Vector RAG trên S20 còn có ý nghĩa thống kê. Retrieval precision do judge chấm không giảm, tức là các đoạn
+từ bài khác chiếm chỗ gold chunk thường vẫn được judge đánh giá là có ích; vì vậy mức giảm recall theo gold
+chunk có thể lớn hơn mức giảm thực về thông tin hữu ích trong ngữ cảnh. Dù nhỏ ở quy mô 30 bài, xu hướng này
+cho thấy khi kho tăng lên hàng nghìn bài, đoạn nguồn sẽ phải cạnh tranh với nhiều đoạn tương tự hơn, và truy
+xuất cần thêm bước lọc hoặc xếp hạng lại (mục~\ref{sec:morong}).
+
 \textbf{Kết luận Y3.} KG dựng từ $k$ bài đủ cho câu hỏi về chính $k$ bài đó (đạt non-inferiority với biên
 10\,đpt ở $k = 10$ và $k = 20$, trên cả ba thứ tự bài), nhưng không đủ cho câu hỏi về cả chủ đề. Điểm yếu
 chung ở mọi $k$ là quan hệ: chỉ khoảng 32--37\% quan hệ cần thiết có trong KG sau hiệu chỉnh. Thêm bài vào
-KG mở rộng phạm vi trả lời được, còn cải thiện chất lượng quan hệ cần một mô hình trích xuất tốt hơn.
+KG mở rộng phạm vi trả lời được, còn cải thiện chất lượng quan hệ cần một mô hình trích xuất tốt hơn. Khi
+chỉ mục được mở rộng bằng các bài cùng chủ đề, recall theo gold chunk của cả hai hệ có xu hướng giảm 3--7\,đpt
+trên cùng câu hỏi, nên kho lớn hơn cần thêm bước lọc hoặc xếp hạng lại khi truy xuất.
 
 \section{Y4: Nén ngữ cảnh cho GraphRAG}
 \label{sec:y4}
@@ -578,11 +785,41 @@ Trên 30 cặp câu trả lời (ngữ cảnh gốc và nén cả hai) do ngư�
 gần như không đổi (0,497 và 0,488). Theo người chấm, chỉ 20\% câu trả lời nêu đủ ý bắt buộc, trong khi judge
 cho đúng 90\%.
 
+\subsection{Hiệu quả của mức giữ 50\%}
+\label{sec:y4hieuqua}
+
+Mức 50\% của bộ nén là tỉ lệ số mục được giữ (thực thể, quan hệ, câu), không phải tỉ lệ token. Vì mỗi thành
+phần chỉ chiếm một phần ngữ cảnh và các dòng mô tả KG còn bị cắt ngắn, mức giảm token thực tế là 22,6\% khi nén
+KG, 25,2\% khi nén đoạn văn và 47,8\% khi nén cả hai. Tổng hợp các kết quả trên, hiệu quả của mức nén này được
+xét theo ba khía cạnh:
+\begin{itemize}
+  \item \textbf{Chất lượng.} Nén từng thành phần giữ được faithfulness theo tiêu chí non-inferiority, nhưng
+        answer correctness giảm 3--5\,đpt và tỉ lệ từ chối tăng 2--5\,đpt. Ở chế độ nén cả hai, mức giữ 75\%
+        (giảm 26,7\% token) không làm chỉ số nào giảm có ý nghĩa thống kê, trong khi mức giữ 50\% làm tỉ lệ từ
+        chối tăng có ý nghĩa và chưa đạt non-inferiority về faithfulness. Như vậy, nếu ưu tiên giữ chất lượng,
+        mức giữ 75\% an toàn hơn mức 50\%; mức 50\% chỉ phù hợp khi cần giảm gần một nửa số token.
+  \item \textbf{Tiêu chí chọn.} Ở cùng ngân sách token, chọn câu theo độ liên quan cho context recall cao hơn
+        3,2--6,8\,đpt so với xoá ngẫu nhiên và cắt đầu; với mô tả KG, tiêu chí chọn không tạo khác biệt. Lợi ích
+        của cách chọn vì vậy chỉ đến từ phần đoạn văn.
+  \item \textbf{Độ trễ.} Độ trễ trung bình chỉ giảm rõ ở chế độ nén cả hai, từ 14,0 xuống 11,1 giây mỗi câu;
+        nén KG và nén đoạn văn có độ trễ 14,6 và 14,1 giây, tương đương ngữ cảnh gốc. Các giá trị này được đo ở
+        những lượt chạy khác nhau nên chỉ có tính tham khảo. Ngữ cảnh gốc chỉ khoảng 1\,500 token và GPU xử lý
+        prompt với tốc độ khoảng 300 token mỗi giây, nên bớt 350--730 token chỉ tiết kiệm khoảng 1--2,5 giây;
+        phần lớn thời gian còn lại dành cho việc sinh câu trả lời.
+\end{itemize}
+Trong điều kiện của đồ án, nén giảm được số token mà vẫn giữ faithfulness, nhưng lợi ích về tốc độ nhỏ vì ngữ
+cảnh vốn ngắn. Lợi ích này sẽ lớn hơn khi ngữ cảnh dài, chẳng hạn khi tăng top-$k$ để bù cho truy xuất kém ở
+kho lớn (mục~\ref{sec:morong}). Đồ án chưa so sánh bộ nén với các phương pháp nén học máy như
+LLMLingua-2~\cite{pan2024llmlingua2}, nên chưa thể kết luận bộ nén trích xuất này tốt hơn hay kém hơn các
+phương pháp đó.
+
 \textbf{Kết luận Y4.} Cả ba chế độ nén đạt mục tiêu giảm 19--53\% token. Nén KG (22,6\%) và nén đoạn văn
 (25,2\%) giữ được faithfulness theo tiêu chí non-inferiority; nén cả hai (47,8\%) chưa chứng minh được
 theo judge, nhưng đạt theo người chấm trên 30 cặp. Nén làm tăng tỉ lệ từ chối ở câu có đáp án, rõ nhất khi
 nén mô tả KG. Ở phần đoạn văn, chọn câu theo độ liên quan giữ được nhiều thông tin hơn so với xoá ngẫu nhiên
-hoặc cắt đầu ở cùng ngân sách token; ở phần mô tả KG, tiêu chí chọn không tạo khác biệt.
+hoặc cắt đầu ở cùng ngân sách token; ở phần mô tả KG, tiêu chí chọn không tạo khác biệt. Nếu ưu tiên chất
+lượng, mức giữ 75\% (giảm 26,7\% token) an toàn hơn mức 50\%. Do ngữ cảnh gốc ngắn, độ trễ chỉ giảm rõ khi nén
+cả hai (mục~\ref{sec:y4hieuqua}).
 
 \section{Độ tin cậy của LLM-judge}
 \label{sec:judge}
@@ -695,8 +932,8 @@ khuyến nghị cho người xây dựng hệ hỏi đáp trên tài liệu riê
         bài.} KG đủ cho câu hỏi về chính các bài nó chứa; nhưng với mô hình trích xuất 7B, chỉ khoảng một
         phần ba quan hệ cần thiết có trong KG.
   \item \textbf{Nén đoạn văn khoảng 25\% nếu cần giảm chi phí; tránh nén mô tả KG.} Nén đoạn văn giữ được
-        faithfulness; nén mô tả KG làm hệ từ chối nhiều hơn. Nén cả hai (khoảng 48\%) chỉ nên dùng khi tốc độ
-        quan trọng hơn độ đúng. Khi nén đoạn văn, chọn câu theo độ liên quan với câu hỏi thay vì cắt đầu hay
+        faithfulness; nén mô tả KG làm hệ từ chối nhiều hơn. Với ngữ cảnh khoảng 1\,500 token, độ trễ chỉ giảm
+        rõ khi nén cả hai (khoảng 48\%), và chế độ này chỉ nên dùng khi tốc độ quan trọng hơn độ đúng. Khi nén đoạn văn, chọn câu theo độ liên quan với câu hỏi thay vì cắt đầu hay
         xoá ngẫu nhiên: cách chọn này giữ context recall cao hơn 3--7\,đpt ở cùng ngân sách token.
   \item \textbf{Đánh giá riêng câu multi-hop và câu thuộc chủ đề nhưng nguồn không có trong kho.} Đây là hai nhóm
         có tỉ lệ hallucination cao nhất; ở câu ngoài phạm vi, mô hình vẫn trả lời bằng kiến thức có sẵn thay
@@ -710,3 +947,11 @@ khuyến nghị cho người xây dựng hệ hỏi đáp trên tài liệu riê
         từ tài liệu, câu trả lời dựa trên kiến thức có sẵn của mô hình và câu từ chối; nếu không, một hệ từ chối
         nhiều hơn có thể bị hiểu nhầm là ít hallucination hơn.
 \end{enumerate}
+
+Các khuyến nghị trên rút ra từ một kho nhỏ và cần được hiểu trong phạm vi đó. Phương pháp dựa trên đồ thị cần
+nhiều liên kết giữa các tài liệu để phát huy lợi thế, trong khi ở KG30 chỉ 2,4\% quan hệ xuất hiện ở từ hai bài
+trở lên; GraphRAG-Bench~\cite{xiang2025graphragbench} cũng ghi nhận lợi ích của đồ thị phụ thuộc vào quy mô và
+chất lượng KG. Do đó, kết quả Y2--Y3 cho thấy GraphRAG không có lợi thế trên kho nhỏ với mô hình trích xuất 7B,
+nhưng chưa đủ để kết luận cho kho hàng nghìn bài. Ở chiều ngược lại, truy xuất của cả hai hệ chịu nhiễu nhiều
+hơn khi kho lớn (mục~\ref{sec:nhieu}), nên chênh lệch giữa hai hệ ở kho lớn cần được đo lại; những thay đổi cần
+thiết của từng thành phần được phân tích ở mục~\ref{sec:morong}.

@@ -103,8 +103,11 @@ có một bộ nén trích xuất chọn câu theo độ liên quan với câu h
 và LLMLingua-2~\cite{pan2024llmlingua2} xoá token dựa trên mô hình ngôn ngữ nhỏ. \emph{Nén trừu tượng}
 (abstractive) viết lại ngữ cảnh thành bản tóm tắt, có thể nén mạnh hơn nhưng có nguy cơ thêm nội dung
 không có trong nguồn. KG-RAG~\cite{soman2024kgrag} cắt tỉa ngữ cảnh lấy từ đồ thị tri thức theo độ tương
-đồng với câu hỏi và báo cáo giảm đáng kể số token. Đồ án dùng nén trích xuất để ngữ cảnh nén luôn là tập
-con của ngữ cảnh gốc.
+đồng với câu hỏi và báo cáo giảm đáng kể số token. Các phương pháp xoá token như LongLLMLingua và
+LLMLingua-2 cần chạy thêm một mô hình ngôn ngữ để chấm từng token, còn nén trừu tượng cần thêm lời gọi LLM cho
+mỗi câu hỏi. Đồ án chọn nén trích xuất theo câu và theo dòng mô tả KG, dùng lại mô hình embedding sẵn có, để
+không phải huấn luyện hay chạy thêm mô hình và để ngữ cảnh nén luôn là tập con của ngữ cảnh gốc
+(mục~\ref{sec:thietkenen}).
 
 Một khía cạnh liên quan là \emph{ngữ cảnh đủ} (sufficient context)~\cite{joren2025sufficient}: khi ngữ
 cảnh thiếu thông tin, mô hình có thể từ chối, hoặc vẫn trả lời bằng kiến thức có sẵn. Vì vậy, khi
@@ -193,5 +196,6 @@ rộng.
 Chương này đã trình bày nền tảng về RAG và ba nhóm biến thể được đánh giá trong đồ án, các chỉ số đánh
 giá theo RAGAS, vai trò và hạn chế của LLM-judge, cùng các công cụ thống kê dùng để so sánh. Các nghiên
 cứu liên quan cho thấy lợi ích của GraphRAG và Self-RAG phụ thuộc vào loại câu hỏi và chất lượng thành
-phần, và phần lớn được đo với mô hình lớn. Chương tiếp theo mô tả cách đồ án thiết kế hệ thống và thực
-nghiệm để kiểm tra các biến thể này trong điều kiện mô hình nhỏ chạy cục bộ.
+phần, và phần lớn được đo với mô hình lớn. Chương~\ref{ch:thietke} mô tả dữ liệu và các hệ thống được xây
+dựng; Chương~\ref{ch:ketqua} trình bày thực nghiệm kiểm tra các biến thể này trong điều kiện mô hình nhỏ chạy
+cục bộ.

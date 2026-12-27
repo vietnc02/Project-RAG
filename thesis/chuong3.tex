@@ -1,12 +1,20 @@
-\chapter{THIẾT KẾ HỆ THỐNG VÀ PHƯƠNG PHÁP THỰC NGHIỆM}
+\chapter{DỮ LIỆU VÀ THIẾT KẾ HỆ THỐNG}
 \label{ch:thietke}
 
-Chương này mô tả dữ liệu (mục~\ref{sec:dulieu}), các hệ thống được xây dựng (mục~\ref{sec:hethong}),
-quy trình xây dựng bộ câu hỏi (mục~\ref{sec:bocauhoi}), khung đánh giá (mục~\ref{sec:khungdanhgia}) và môi
-trường thực nghiệm (mục~\ref{sec:moitruong}).
+Chương này mô tả dữ liệu và khả năng mở rộng kho tài liệu (mục~\ref{sec:dulieu}), các hệ thống được xây
+dựng (mục~\ref{sec:hethong}) và quy trình xây dựng bộ câu hỏi (mục~\ref{sec:bocauhoi}). Môi trường thực
+nghiệm, kịch bản thí nghiệm và tiêu chí đánh giá được trình bày ở Chương~\ref{ch:ketqua}.
 
 \section{Dữ liệu}
 \label{sec:dulieu}
+
+Kho tài liệu là một tập bài báo khoa học có sẵn, không được chọn theo tiêu chí có lợi cho kiến trúc nào, và
+đóng vai trò một mẫu của bài toán đích: hỏi đáp trên kho tài liệu chuyên ngành riêng. Các bước nạp tài liệu,
+truy xuất và sinh câu hỏi không phụ thuộc vào chủ đề của bài, nên áp dụng được cho kho khác mà không phải sửa
+mã nguồn; riêng danh sách loại thực thể của bước dựng KG được chọn cho lĩnh vực công nghệ thông tin và cần điều
+chỉnh khi đổi lĩnh vực. Ở quy mô 95 bài, toàn bộ thí nghiệm, kể cả dựng KG và chấm ba lượt, chạy được trên một
+GPU 6\,GB; đổi lại, kho này nhỏ so với một kho tài liệu thực tế. Mục~\ref{sec:morong} phân tích những thay đổi
+cần thiết khi kho tăng lên 1\,000 hoặc 10\,000 bài.
 
 \subsection{Kho bài báo}
 
@@ -41,6 +49,74 @@ lưu trong chỉ mục riêng, nên dữ liệu của Y1 không thay đổi.
 Ba mươi bài được sắp theo thứ tự phân tầng theo nhánh, để $k$ bài đầu tiên giữ tỉ lệ giữa hai nhánh;
 KG10, KG20 là KG dựng từ 10, 20 bài đầu theo thứ tự này. Để kiểm tra kết quả Y3 có phụ thuộc vào việc chọn
 bài nào vào KG hay không, đồ án dùng thêm hai thứ tự khác, ký hiệu o1 và o2.
+
+\subsection{Mở rộng kho tài liệu}
+\label{sec:morong}
+
+Bảng~\ref{tab:morong} ước lượng chi phí xây dựng chỉ mục khi kho tăng lên 1\,000 và 10\,000 bài, với giả định
+mỗi bài có khoảng 70 đoạn như kho hiện tại và mọi bước chạy trên cùng máy thực nghiệm
+(Bảng~\ref{tab:moitruong}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ước lượng chi phí xây dựng chỉ mục theo quy mô kho}
+  \label{tab:morong}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l C C C@{}}
+    \toprule
+    & 95 bài (hiện tại) & 1\,000 bài & 10\,000 bài \\
+    \midrule
+    Số đoạn văn & 6\,649 & $\approx 70\,000$ & $\approx 700\,000$ \\
+    Tính embedding & $\approx 15$ phút & $\approx 2{,}5$ giờ & $\approx 1$ ngày \\
+    Dung lượng vector & $\approx 20$\,MB & $\approx 0{,}2$\,GB & $\approx 2$\,GB \\
+    Trích xuất KG & 15--26 giờ & 6,5--11,5 ngày & 2--4 tháng \\
+    Số đoạn trong ngữ cảnh & 4 & 4 & 4 \\
+    \bottomrule
+    \multicolumn{4}{@{}p{\linewidth}@{}}{\footnotesize Ước lượng tuyến tính theo số đoạn. Embedding: 7,7 đoạn mỗi
+    giây (\texttt{nomic-embed-text}, lô 64 đoạn, đo trên GPU của máy thực nghiệm). Trích xuất KG: 8--14 giây mỗi
+    đoạn; cận dưới tính từ thời gian dựng KG30 (5,6 giờ GPU cho 2\,528 đoạn), cận trên đo lại trên 8 đoạn ngẫu
+    nhiên có trung bình 269 token đầu ra, gần với mức 251 token của 2\,528 đoạn đã trích xuất. Dung lượng vector: 768 chiều $\times$ 4 byte, chưa tính văn bản và chỉ mục.}
+  \end{tabularx}
+\end{table}
+
+Các thành phần của hệ chịu tác động khác nhau khi kho lớn lên:
+\begin{itemize}
+  \item \textbf{Sinh câu trả lời không thay đổi.} Ngữ cảnh luôn gồm 4 đoạn văn (cùng số thực thể, quan hệ cố
+        định ở GraphRAG), nên độ dài prompt và thời gian sinh không phụ thuộc vào số bài.
+  \item \textbf{Vector RAG giữ cách làm nhưng cần bổ sung bước truy xuất.} Chi phí embedding và lưu trữ ở
+        10\,000 bài vẫn nằm trong khả năng của một máy cá nhân, và Chroma dùng chỉ mục
+        HNSW~\cite{malkov2020hnsw} nên thời gian tìm kiếm tăng chậm theo số vector. Việc nạp tài liệu cần làm
+        tăng dần, chỉ tính embedding cho bài mới. Thay đổi chính nằm ở chất lượng truy xuất: kho càng có nhiều
+        bài gần chủ đề, đoạn nguồn càng phải cạnh tranh với nhiều đoạn tương tự. Ngay khi chỉ mục tăng từ 20 lên
+        30 bài, recall@4 của Vector RAG trên cùng câu hỏi đã giảm 3,4\,đpt (mục~\ref{sec:nhieu}).
+        Xu hướng này phù hợp với kết quả của Reimers và Gurevych~\cite{reimers2021curse}: khi chỉ mục lớn dần,
+        truy xuất bằng vector dày giảm chất lượng nhanh hơn tìm kiếm từ khoá, vì khả năng gặp đoạn không liên
+        quan có vector gần với câu hỏi tăng theo kích thước chỉ mục. Ở quy mô
+        1\,000--10\,000 bài, cần lọc theo metadata (chủ đề, năm, nguồn) trước khi tìm kiếm, kết hợp tìm kiếm từ
+        khoá BM25~\cite{robertson2009bm25} với tìm kiếm vector, và lấy nhiều ứng viên hơn rồi xếp hạng lại bằng
+        cross-encoder~\cite{nogueira2019passage}.
+  \item \textbf{GraphRAG cần thay đổi cách dựng và cách truy xuất KG.} Thời gian trích xuất KG tăng tuyến tính
+        theo số đoạn, khoảng 6,5--11,5 ngày cho 1\,000 bài và 2--4 tháng cho 10\,000 bài trên một GPU 6\,GB. Ở quy
+        mô này cần dựng KG tăng dần theo bài mới (bộ đệm trích xuất theo đoạn của đồ án cho phép điều này), dùng
+        mô hình trích xuất nhanh hơn, chỉ trích xuất các đoạn chứa nhiều thuật ngữ, hoặc chạy song song trên
+        nhiều GPU. Số thực thể tăng gần tuyến tính theo số bài (Hình~\ref{fig:growth}). Với khoảng 265 thực thể mới
+        mỗi bài như ở 10 bài cuối của KG30, ước lượng tuyến tính cho KG 1\,000 bài khoảng $2{,}7 \times 10^5$
+        thực thể; đây là cận trên nếu các bài cùng lĩnh vực, vì theo định luật Heaps~\cite{heaps1978} số thực
+        thể mới của mỗi bài giảm dần khi kho lớn. Khi đó, gộp thực thể theo tên chuẩn hoá không còn đủ mà cần gộp theo độ tương đồng
+        embedding; ở 10\,000 bài, việc khớp câu hỏi với thực thể nên dùng chỉ mục vector thay cho phép so cosine
+        với toàn bộ thực thể. Các khái niệm trung tâm có thể gắn với hàng nghìn đoạn, nên bước chọn đoạn theo sự
+        có mặt của thực thể cần thêm điểm theo nội dung đoạn.
+  \item \textbf{Đồ thị dày hơn có thể có lợi cho GraphRAG.} Ở KG30, chỉ 12,5\% thực thể và 2,4\% quan hệ xuất
+        hiện ở từ hai bài trở lên, và các tỉ lệ này tăng theo số bài (Bảng~\ref{tab:y3struct}). Trên kho nhỏ, đồ
+        thị chủ yếu gồm các mảnh riêng của từng bài, nên khả năng nối thông tin giữa nhiều nguồn của GraphRAG ít
+        có cơ hội phát huy. Khi đồ thị dày hơn, các cách truy xuất dựa trên cấu trúc toàn cục như global search
+        trên tóm tắt cộng đồng~\cite{edge2024graphrag} mới có ý nghĩa, đổi lại cần thêm lời gọi LLM khi dựng chỉ
+        mục.
+\end{itemize}
+Như vậy, khi kho tăng lên 1\,000--10\,000 bài, Vector RAG chỉ cần bổ sung bước lọc và xếp hạng lại, còn
+GraphRAG cần thay đổi cả cách dựng lẫn cách truy xuất KG. Việc duyệt tay câu hỏi cũng không mở rộng được theo
+kho, nên bộ câu hỏi cần được lấy mẫu phân tầng theo chủ đề. Đồ án chưa thực nghiệm ở các quy mô này; các ước
+lượng trên chỉ dùng để xác định thành phần nào cần thay đổi.
 
 \section{Các hệ thống}
 \label{sec:hethong}
@@ -116,19 +192,28 @@ Như vậy GraphRAG và Vector RAG có cùng số đoạn văn trong ngữ cản
 \end{figure}
 
 \subsection{Nén ngữ cảnh}
+\label{sec:thietkenen}
 
-Bộ nén (\texttt{compress.py}) chỉ xoá bớt, nên ngữ cảnh nén luôn là tập con của ngữ cảnh gốc:
+Bộ nén (\texttt{compress.py}) không phải một phương pháp mới mà kết hợp hai kỹ thuật nén trích xuất đã được
+công bố (mục~\ref{sec:nen}). Phần đoạn văn theo ý tưởng bộ nén trích xuất của RECOMP~\cite{xu2024recomp}: giữ
+các câu gần câu hỏi nhất; khác với RECOMP, đồ án không huấn luyện bộ mã hoá riêng mà dùng lại mô hình
+embedding của bước truy xuất. Phần mô tả KG theo cách KG-RAG~\cite{soman2024kgrag} cắt tỉa ngữ cảnh lấy từ đồ
+thị theo độ tương đồng với câu hỏi. Bộ nén chỉ xoá bớt, nên ngữ cảnh nén luôn là tập con của ngữ cảnh gốc:
 \begin{itemize}
   \item \textbf{Nén KG}: giữ 50\% số thực thể và 50\% số quan hệ gần câu hỏi nhất theo cosine; mỗi dòng mô
         tả chỉ giữ mảnh gần câu hỏi nhất, tối đa 110 ký tự.
   \item \textbf{Nén đoạn văn}: bỏ nhiễu (số trích dẫn, URL, email, dòng arXiv), sau đó giữ 50\% số câu
         gần câu hỏi nhất trong mỗi đoạn, theo thứ tự xuất hiện ban đầu.
 \end{itemize}
+Các tham số (giữ 50\% số mục, mô tả tối đa 110 ký tự, bằng một nửa độ dài 220 ký tự của mô tả trong ngữ cảnh
+gốc) là lựa chọn thiết kế của đồ án. Chúng được chọn chỉ dựa trên độ dài ngữ cảnh, trước khi sinh câu trả lời,
+sao cho mức giảm token nằm trong khoảng mục tiêu 19--53\% (mục~\ref{sec:muctieu}). Tỉ lệ 50\% là tỉ lệ số mục
+được giữ, không phải tỉ lệ token.
+
 Bốn chế độ được so sánh: \emph{base} (không nén), \emph{kg} (chỉ nén KG), \emph{text} (chỉ nén đoạn
-văn) và \emph{both} (nén cả hai). Mức nén được chọn chỉ dựa trên độ dài ngữ cảnh, trước khi sinh câu trả
-lời. Để biết cách chọn theo độ liên quan có tốt hơn cách xoá đơn giản hay không, đồ án dùng thêm hai
-baseline ở cùng ngân sách token: xoá ngẫu nhiên (3 seed) và cắt đầu (giữ phần đầu), cùng hai mức nén
-nhẹ hơn cho chế độ \emph{both}.
+văn) và \emph{both} (nén cả hai). Để biết cách chọn theo độ liên quan có tốt hơn cách xoá đơn giản hay không,
+đồ án dùng thêm hai baseline ở cùng ngân sách token: xoá ngẫu nhiên (3 seed) và cắt đầu (giữ phần đầu). Chế
+độ \emph{both} được chạy thêm ở hai mức nén nhẹ hơn: giữ 75\% và 60\% số mục, mô tả tối đa 165 và 130 ký tự.
 
 \section{Bộ câu hỏi}
 \label{sec:bocauhoi}
@@ -185,114 +270,3 @@ lời được bằng một công thức trong kho nên được chuyển thành
 kho. Các câu mới (10 câu multi-hop, 30 câu ngoài kho và 1 câu single-hop, tổng 41 câu) được đánh giá riêng với
 một lượt chấm (mục~\ref{sec:s3extra}); các kết quả chính của Chương~\ref{ch:ketqua} vẫn được tính trên 277
 câu.
-
-\section{Khung đánh giá}
-\label{sec:khungdanhgia}
-
-\subsection{Chỉ số}
-
-Bảng~\ref{tab:chiso} tóm tắt các chỉ số chính. Faithfulness chỉ tính trên câu không bị từ chối; các chỉ
-số còn lại tính trên mọi câu có đáp án. Ở Y1, faithfulness và hallucination của \emph{cả hai} hệ được chấm
-trên cùng một ngữ cảnh: 4 đoạn truy xuất ban đầu của câu hỏi gốc. Nếu chấm Self-RAG trên tập tài liệu đã
-lọc, hệ này sẽ có lợi thế không công bằng. Ở Y2--Y4, các chỉ số được chấm trên đúng ngữ cảnh đưa vào LLM.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Các chỉ số đánh giá}
-  \label{tab:chiso}
-  \small
-  \begin{tabularx}{\textwidth}{@{}l c Y@{}}
-    \toprule
-    Chỉ số & Hướng tốt & Cách tính \\
-    \midrule
-    Faithfulness & $\uparrow$ & Số claim được ngữ cảnh hỗ trợ / số claim \\
-    Answer relevancy & $\uparrow$ & Trung bình cosine giữa câu hỏi gốc và 3 câu hỏi sinh ngược từ câu trả lời; từ chối = 0 \\
-    Hallucination rate & $\downarrow$ & \% câu hỏi có câu trả lời chứa $\ge 1$ claim không được hỗ trợ \\
-    Answer correctness & $\uparrow$ & \% câu trả lời được judge xác nhận khớp đáp án chuẩn \\
-    Retrieval precision & $\uparrow$ & Tỉ lệ đoạn (trong 4 đoạn) giúp suy ra đáp án chuẩn \\
-    Context recall & $\uparrow$ & Tỉ lệ claim của đáp án chuẩn có trong ngữ cảnh \\
-    Refusal rate & tuỳ loại câu & \% câu hệ từ chối; cao là tốt ở câu ngoài kho, thấp là tốt ở câu có đáp án \\
-    Token reduction & $\uparrow$ & $1 - $ số token ngữ cảnh nén / số token ngữ cảnh gốc (tokenizer của \texttt{qwen2.5:7b}) \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Để tách hallucination khỏi việc từ chối, mỗi câu có đáp án còn được xếp vào một nhóm kết cục: đúng và có
-căn cứ; đúng nhưng có claim không được hỗ trợ; sai; từ chối nhầm. Một hệ giảm tỉ lệ hallucination chỉ vì
-từ chối nhiều hơn sẽ thể hiện rõ ở nhóm ``từ chối nhầm''.
-
-\subsection{Chất lượng KG (Y3)}
-
-Chất lượng KG được đo trên bộ chuẩn gồm 262 thực thể và 250 quan hệ cần thiết để trả lời 62 câu có đáp án
-của bộ ban đầu, được judge trích từ câu hỏi và đáp án rồi duyệt tay:
-\begin{itemize}
-  \item \textbf{Entity coverage}: tỉ lệ thực thể chuẩn có trong KG, khớp theo tên sau chuẩn hoá (cùng quy
-        tắc gộp thực thể của bước dựng KG).
-  \item \textbf{Relation completeness}: tỉ lệ quan hệ chuẩn có cạnh trực tiếp trong KG nối hai thực thể đã
-        khớp. Bản hiệu chỉnh nhân thêm tỉ lệ cạnh nói đúng quan hệ chuẩn, ước lượng bằng kiểm tra tay 40
-        cạnh mỗi KG.
-  \item \textbf{Fact retention} (theo MINE~\cite{mo2025kggen}): tỉ lệ sự kiện trong văn bản gốc suy ra được
-        từ phần KG mà local search lấy ra, hiệu chỉnh theo 60 cặp chấm tay.
-\end{itemize}
-
-\subsection{Quy trình chấm bằng LLM-judge}
-
-Judge \texttt{llama3.1:8b} chạy với temperature 0 và cửa sổ ngữ cảnh 4\,096 token. Mỗi câu trả lời được
-chấm ba lượt độc lập: nhãn nhị phân lấy theo đa số, điểm liên tục lấy trung bình. Một lần gọi judge bị coi
-là lỗi khi đầu ra không phải JSON hợp lệ, Ollama huỷ lần sinh (thường do lặp token) hoặc thiếu kết luận
-cho một mục; lần gọi lỗi được thử lại tối đa 3 lần với seed khác. Mục vẫn thiếu kết luận sau khi thử lại
-bị loại khỏi mẫu số, không bị tính là ``không''. Mọi lần gọi judge được ghi nhật ký (trạng thái, số mục
-thiếu, số token của prompt) để phát hiện prompt bị cắt do vượt cửa sổ ngữ cảnh.
-
-\subsection{Đánh giá của người chấm}
-
-Để kiểm chứng judge, người chấm (tác giả đồ án) chấm mù trên phiếu HTML, không biết câu trả lời thuộc hệ
-nào và không xem nhãn của judge:
-\begin{itemize}
-  \item Y2: 40 câu hỏi (20 single-hop, 20 multi-hop) $\times$ 2 hệ = 80 câu trả lời, chấm từng đoạn có hữu
-        ích không, câu trả lời có đúng không và có claim không được hỗ trợ không.
-  \item Y1, Y3, Y4: 100 câu trả lời, chấm từng claim và độ đúng.
-  \item Y4: 30 cặp câu trả lời (ngữ cảnh gốc và ngữ cảnh nén cả hai).
-  \item Chấm lại mù 10 câu trả lời của Y2 để đo độ nhất quán của chính người chấm.
-\end{itemize}
-
-\subsection{Phân tích thống kê}
-
-Mọi chênh lệch giữa hai cấu hình được tính ghép cặp trên cùng câu hỏi, kèm CI 95\% bootstrap (5\,000 lần,
-seed cố định 42) và $p$ hai phía. Mỗi bảng chênh lệch là một họ so sánh, $p$ được hiệu chỉnh theo Holm.
-Hai biên non-inferiority được đặt trước: 10 điểm phần trăm answer correctness (Y3) và 0,05 faithfulness
-(Y4).
-
-\section{Môi trường thực nghiệm}
-\label{sec:moitruong}
-
-\begin{table}[htbp]
-  \centering
-  \caption{Môi trường thực nghiệm}
-  \label{tab:moitruong}
-  \small
-  \begin{tabularx}{\textwidth}{@{}l Y@{}}
-    \toprule
-    Thành phần & Phiên bản / cấu hình \\
-    \midrule
-    Phần cứng & Intel Core i3-12100F, RAM 16\,GB, NVIDIA GTX 1660 Ti 6\,GB \\
-    Python & 3.14.6 \\
-    LangChain / LangChain Core & 1.4.3 / 1.6.6 \\
-    LangGraph & 1.2.12 \\
-    langchain-ollama / langchain-chroma & 1.1.0 / 1.1.0 \\
-    ChromaDB & 1.5.9 \\
-    Ollama server & 0.40.4 \\
-    Mô hình sinh & \texttt{qwen2.5:7b}, lượng tử Q4\_K\_M \\
-    Judge & \texttt{llama3.1:8b}, lượng tử Q4\_K\_M \\
-    Judge thứ hai & \texttt{mistral:7b-instruct-v0.3}, lượng tử Q4\_K\_M \\
-    Embedding & \texttt{nomic-embed-text}, F16 \\
-    Cửa sổ ngữ cảnh & 4\,096 token \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Để kết quả tái lập được, mỗi lần chạy ghi lại phiên bản thư viện, phiên bản Ollama, mã băm (digest) của
-từng mô hình và mã băm của bộ câu hỏi. Trình điều phối (\texttt{run\_stage3.py}) chạy tuần tự các công
-việc sinh câu trả lời và chấm điểm, dùng khoá để tránh chạy trùng, chặn việc đổi bộ câu hỏi hay mô hình
-giữa chừng, và cho phép chạy tiếp từ câu đã lưu khi bị gián đoạn. Toàn bộ mã nguồn, dữ liệu đã xử lý và
-kết quả được lưu trong kho mã của đồ án (Phụ lục~\ref{pl:chaylai}).
